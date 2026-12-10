@@ -1,13 +1,14 @@
-// 洗腎室自建表單：只定義洗腎室專屬區塊，其餘（機構基本資料 / 業務與工時共用欄 /
+// 洗腎室自建表單：只定義洗腎室專屬區塊，其餘（機構基本資料 / 加班情況 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
   SALARY_SECTION,
   EVALUATION_SECTION,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 // 護病比刻度：常態 / 最忙時 各自的乾淨比例選擇（比照 ICU；非該類選「不適用」）
 // HD＝血液透析，床護比（1 名護理師顧幾床，評鑑基準 1:4）；
@@ -50,15 +51,15 @@ const DIALYSIS_FORM_SCHEMA = [
     options: ['有', '無'] },
   { name: 'onCallPay', label: '未出勤值班費', type: 'radio',
     options: ['無', '200-250 元', '250-300 元', '300 元以上', '其他'] },
-  { name: 'batchShift', label: '單位有無「批班」制度', type: 'radio',
-    options: ['有', '無'],
-    help: '批班＝病患減少時提前下班的制度' },
 
-  { section: '業務與工時' },
+  { section: '業務內容' },
   { name: 'workDuties', label: '業務內容', type: 'checkbox',
     options: ['病人抽血', '病人輸血', '病人給藥', '搬運病人量體重', 'BCM 量測', '紅外線理療協助', '其他'],
     help: '可複選' },
-  ...WORKHOURS_FIELDS,
+
+  ...OVERTIME_SECTION,
+
+  ...buildSafetySection(),
 
   ...SALARY_SECTION,
   ...EVALUATION_SECTION,

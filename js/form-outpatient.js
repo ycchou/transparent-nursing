@@ -1,13 +1,14 @@
-// 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 業務與工時共用欄 /
+// 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 加班情況 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
   SALARY_SECTION,
   EVALUATION_SECTION,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 // 選擇門診工作的原因（可複選）
 const CLINIC_REASONS = [
@@ -39,23 +40,17 @@ const OUTPATIENT_FORM_SCHEMA = [
   { name: 'pShift', label: 'P 班（PRN／需要時才上班）', type: 'radio',
     options: ['是（PRN，需要時才上班）', '否（固定班表）', '部分 PRN'],
     help: 'P 班＝PRN，有需要時才來上班、不需要時放假' },
-  { name: 'lunchBreak', label: '是否有休息一個小時', type: 'radio', required: true,
-    options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'],
-    help: '中午（或診間空檔）是否有完整休息時間' },
   { name: 'clinicOvertimeWeekly', label: '門診逾時週平均', type: 'radio',
     options: ['幾乎不', '每週 1-2 次', '每週 3-4 次', '幾乎每診都逾時'],
     help: '門診超過表定結束時間（延遲下診）的頻率' },
 
-  { section: '業務與工時' },
-  ...WORKHOURS_FIELDS,
+  ...OVERTIME_SECTION,
 
-  { section: '職業風險' },
-  { name: 'patientComplaints', label: '被申訴頻率', type: 'radio', required: true,
-    options: ['經常', '偶爾', '罕見', '幾乎沒有'],
-    help: '被病人／家屬申訴的頻率' },
-  { name: 'violenceRisk', label: '暴力風險', type: 'radio', required: true,
-    options: ['高', '中', '低', '無'],
-    help: '面對病人／家屬肢體或言語暴力的風險程度' },
+  ...buildSafetySection({
+    extra: [{ name: 'patientComplaints', label: '被申訴頻率', type: 'radio', required: true,
+      options: ['經常', '偶爾', '罕見', '幾乎沒有'],
+      help: '被病人／家屬申訴的頻率' }],
+  }),
 
   ...SALARY_SECTION,
   { name: 'salaryGrowth', label: '薪資是否依年資增加', type: 'radio',

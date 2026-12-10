@@ -1,15 +1,16 @@
 // 多元護理職場（其他類別）自建表單：涵蓋職護／廠護、居家護理、長照、學校護理師、
 // 月子中心、藥廠／醫材（CRA/CRC）、公共衛生等非傳統臨床場域。
-// 只定義本類別專屬區塊，其餘（機構基本資料 / 業務與工時共用欄 / 薪資與年資 / 整體評價）
+// 只定義本類別專屬區塊，其餘（機構基本資料 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價）
 // 沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
   SALARY_SECTION,
   EVALUATION_SECTION,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 // 職場類型：多元護理職涯的常見場域（選最接近者，可於短評補充）
 // 專科護理師（NP）等院內進階護理職務未被前 8 類收錄，於此類分享。
@@ -49,14 +50,13 @@ const OTHER_FORM_SCHEMA = [
   { name: 'shiftPattern', label: '輪班型態', type: 'radio',
     options: ['純白班', '需輪小夜', '需輪三班', '其他'] },
 
-  { section: '業務與工時' },
+  { section: '業務內容' },
   { name: 'fieldWork', label: '是否需外出值勤', type: 'radio', required: true,
     options: ['是', '否'], help: '例：居家訪視、廠區／校外巡檢、外展服務' },
-  { name: 'violenceRisk', label: '暴力風險', type: 'radio', required: true,
-    options: ['高', '中', '低', '無'], help: '工作中面對肢體／言語暴力的風險程度' },
-  { name: 'dailyOvertime', label: '每日平均加班時間', type: 'radio',
-    options: ['無', '1 小時內', '1-2 小時', '2-3 小時', '3 小時以上'] },
-  ...WORKHOURS_FIELDS,
+
+  ...OVERTIME_SECTION,
+
+  ...buildSafetySection(),
 
   ...SALARY_SECTION,
   ...EVALUATION_SECTION,

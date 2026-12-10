@@ -1,21 +1,20 @@
 // 檢查/介入自建表單（心導管、電燒、內視鏡、血管攝影、介入治療、高壓氧…）：只定義專屬區塊，
-// 其餘（機構基本資料 / 證照公假公費 / 休息一小時 / 業務與工時共用欄 / 薪資與年資 / 整體評價）沿用 form-sections.js。
+// 其餘（機構基本資料 / 證照公假公費 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 這類單位多半只上白班、以 on call 被叫回支援急做，且常有輻射暴露——所以不問三班護病比與夜班津貼，
 // 改問 on call 值班與輻射防護。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
-  DAILY_OVERTIME_FIELD,
   SALARY_SECTION,
   EVALUATION_SECTION,
   scale,
   certFields,
-  lunchBreakField,
   ON_CALL_FIELDS,
   RADIATION_PROTECTION_FIELD,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 const SPECIAL_FORM_SCHEMA = [
   ...buildInstitutionSection({
@@ -60,10 +59,9 @@ const SPECIAL_FORM_SCHEMA = [
     options: ['1 個月內', '1-3 個月', '3-6 個月', '6 個月以上', '不一定'] },
   ...certFields('專業證照或訓練'),
 
-  { section: '業務與工時' },
-  DAILY_OVERTIME_FIELD,
-  lunchBreakField('檢查／介入是否常延誤到用餐與休息時間'),
-  ...WORKHOURS_FIELDS,
+  ...OVERTIME_SECTION,
+
+  ...buildSafetySection(),
 
   ...SALARY_SECTION,
   ...EVALUATION_SECTION,

@@ -1,13 +1,14 @@
-// 診所自建表單：只定義診所專屬區塊，其餘（機構基本資料 / 業務與工時共用欄 /
+// 診所自建表單：只定義診所專屬區塊，其餘（機構基本資料 / 加班情況 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
   SALARY_SECTION,
   EVALUATION_SECTION,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 // 診所科別（含醫美、洗腎診所等——皆為獨立基層診所）
 const CLINIC_SPECIALTIES = [
@@ -47,12 +48,8 @@ const CLINIC_FORM_SCHEMA = [
   { name: 'dailyPatients', label: '每日看診人次', type: 'radio',
     options: ['30 以下', '30–60', '60–100', '100–150', '150 以上'],
     help: '你負責的診每天大約看多少人次' },
-  { name: 'lunchBreak', label: '是否有休息一個小時', type: 'radio', required: true,
-    options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'],
-    help: '中午（或診間空檔）是否有完整休息時間' },
 
-  { section: '業務與工時' },
-  ...WORKHOURS_FIELDS,
+  ...OVERTIME_SECTION,
 
   { section: '勞動權益' },
   { name: 'laborInsurance', label: '勞健保投保', type: 'radio',
@@ -64,13 +61,11 @@ const CLINIC_FORM_SCHEMA = [
   { name: 'annualLeave', label: '特休給假', type: 'radio',
     options: ['依法給足', '打折', '幾乎無'] },
 
-  { section: '職業風險' },
-  { name: 'patientComplaints', label: '被申訴頻率', type: 'radio',
-    options: ['經常', '偶爾', '罕見', '幾乎沒有'],
-    help: '被病人／家屬申訴的頻率' },
-  { name: 'violenceRisk', label: '暴力風險', type: 'radio', required: true,
-    options: ['高', '中', '低', '無'],
-    help: '面對病人／家屬肢體或言語暴力的風險程度' },
+  ...buildSafetySection({
+    extra: [{ name: 'patientComplaints', label: '被申訴頻率', type: 'radio',
+      options: ['經常', '偶爾', '罕見', '幾乎沒有'],
+      help: '被病人／家屬申訴的頻率' }],
+  }),
 
   ...SALARY_SECTION,
   { name: 'salaryStructure', label: '薪資結構', type: 'radio',

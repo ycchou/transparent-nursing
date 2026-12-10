@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=5c357bee84';
-import { csvUrlFor } from './env.js?v=5c357bee84';
+import { C } from './theme.js?v=d08e48377b';
+import { csvUrlFor } from './env.js?v=d08e48377b';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -27,10 +27,27 @@ export const COMMON_FIELDS = [
     options: ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'] },
   { key: 'overtimePolicy', label: '加班費合規', type: 'enum',
     options: ['一律給', '合理範圍給', '主管判斷', '一律不給'] },
+  { key: 'earlyArrival', label: '提早到單位', type: 'enum',
+    options: ['基本不用', '15 分鐘', '30 分鐘', '60 分鐘'] },
+  { key: 'lateLeave', label: '延遲下班', type: 'enum',
+    options: ['基本不用', '30 分鐘', '60 分鐘', '90 分鐘', '120 分鐘以上'] },
+  { key: 'mealBreak', label: '可以吃飯', type: 'enum', options: ['通常可以', '不一定', '通常不行'] },
+  { key: 'leaveRequestDays', label: '每月預假天數', type: 'enum', options: ['3 天內', '4-5 天', '6 天以上'] },
+  { key: 'rosterNotice', label: '出班表時間', type: 'enum', options: ['兩週前', '一週前', '快到才出'] },
+  { key: 'rosterChange', label: '批班／刪人／換休', type: 'enum',
+    options: ['不會', '會，但詢問意願', '會，但不詢問意見'] },
+  { key: 'violenceFreq', label: '每月暴力事件頻率', type: 'enum',
+    options: ['完全沒有', '1-5 次', '6-10 次', '11-20 次', '幾乎每天'] },
+  { key: 'securitySupport', label: '警衛／防護班協助', type: 'enum',
+    options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
+  { key: 'postIncidentSupport', label: '暴力事件後支持', type: 'enum',
+    options: ['非常完善', '良好', '普通', '不太足夠', '非常不足'] },
   { key: 'yearsCurrent', label: '現職年資', type: 'number' },
   { key: 'yearsTotal', label: '累計年資', type: 'number' },
   { key: 'annualSalary', label: '近一年年薪 (萬)', type: 'number' },
   { key: 'monthlyBase', label: '月底薪+津貼 (千)', type: 'number' },
+  { key: 'perfBonusMin', label: '每月績效獎金下限 (元)', type: 'number' },
+  { key: 'perfBonusMax', label: '每月績效獎金上限 (元)', type: 'number' },
   { key: 'annualBonus', label: '全年獎金 (萬)', type: 'number' },
   { key: 'workAtmosphere', label: '工作氣氛 (1-5)', type: 'number' },
   { key: 'promotion', label: '升遷前景', type: 'enum',
@@ -44,6 +61,8 @@ export const COMMON_FIELDS = [
 export const NUMERIC_RANGES = {
   annualSalary: [36, 200],   // 萬
   monthlyBase: [30, 150],    // 千
+  perfBonusMin: [0, 100000], // 元
+  perfBonusMax: [0, 100000], // 元
   yearsCurrent: [0, 50],
   yearsTotal: [0, 50],
 };
@@ -181,13 +200,7 @@ export const CATEGORIES = [
         options: ['全額公費', '部分補助', '完全自費'] },
       { key: 'dailyOvertime', label: '每日平均加班時間', type: 'enum',
         options: ['無', '1 小時內', '1-2 小時', '2-3 小時', '4 小時'] },
-      { key: 'violenceFreq', label: '每月暴力事件頻率', type: 'enum',
-        options: ['完全沒有', '1-5 次', '6-10 次', '11-20 次', '幾乎每天'] },
       { key: 'violenceRiskFeeling', label: '處理暴力危險感 (1-5)', type: 'number' },
-      { key: 'securitySupport', label: '警衛／保全協助', type: 'enum',
-        options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
-      { key: 'postIncidentSupport', label: '暴力事件後支持', type: 'enum',
-        options: ['非常完善', '良好', '普通', '不太足夠', '非常不足'] },
       { key: 'specialBenefits', label: '特殊福利', type: 'text' },
     ],
   },
@@ -393,14 +406,8 @@ export const CATEGORIES = [
       { key: 'medicalPhysician', label: '內外科醫師支援', type: 'enum',
         options: ['院內有內外科醫師', '定期駐診', '僅能會診／轉外院', '無'] },
       { key: 'transferDifficulty', label: '後送困難度 (1-5)', type: 'number' },
-      { key: 'violenceFreq', label: '每月暴力事件頻率', type: 'enum',
-        options: ['完全沒有', '1-5 次', '6-10 次', '11-20 次', '幾乎每天'] },
       { key: 'incidentFreq', label: '一個月內自傷／逃跑事件', type: 'enum',
         options: ['無', '1-2 次', '3-5 次', '6 次以上'] },
-      { key: 'securitySupport', label: '防護班／警衛協助', type: 'enum',
-        options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
-      { key: 'postIncidentSupport', label: '暴力事件後支持', type: 'enum',
-        options: ['非常完善', '良好', '普通', '不太足夠', '非常不足'] },
       { key: 'protectionRoomCount', label: '保護室數量', type: 'enum',
         options: ['0', '1', '2', '3 間以上'] },
       { key: 'specialBenefits', label: '特殊福利', type: 'text' },

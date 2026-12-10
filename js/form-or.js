@@ -1,21 +1,20 @@
 // 手術房自建表單：只定義手術房專屬區塊，其餘（機構基本資料 / 夜班津貼 / on call 值班 / 輻射防護 /
-// 證照公假公費 / 休息一小時 / 業務與工時共用欄 / 薪資與年資 / 整體評價）沿用 form-sections.js。
+// 證照公假公費 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 手術房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
   SHIFT_ALLOWANCE_SECTION,
-  DAILY_OVERTIME_FIELD,
   SALARY_SECTION,
   EVALUATION_SECTION,
   scale,
   certFields,
-  lunchBreakField,
   ON_CALL_FIELDS,
   RADIATION_PROTECTION_FIELD,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 // 值班型態：三班輪值或白班＋輪值夜間刀，才問小夜／大夜津貼
 const OR_SHIFTS = ['固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班', '其他'];
@@ -54,14 +53,11 @@ const OR_FORM_SCHEMA = [
   ...ALLOWANCE_FIELDS,
   ...ON_CALL_FIELDS,
 
-  { section: '超時與休息' },
+  ...OVERTIME_SECTION,
   { name: 'lateCaseFreq', label: '因接刀或晚刀而延後下班的頻率', type: 'radio', required: true,
     options: ['幾乎每天', '每週數次', '偶爾', '很少'] },
-  lunchBreakField('手術是否常延誤到用餐與休息時間'),
-  DAILY_OVERTIME_FIELD,
-  ...WORKHOURS_FIELDS,
 
-  { section: '職業安全' },
+  { section: '職業傷害與防護' },
   { name: 'radiationExposure', label: '手術中的輻射暴露（C-arm、術中透視等）', type: 'radio',
     options: ['幾乎每天', '每週數次', '偶爾', '幾乎沒有'] },
   RADIATION_PROTECTION_FIELD,
@@ -76,6 +72,8 @@ const OR_FORM_SCHEMA = [
   { name: 'trainingPeriod', label: '新人訓練期間（到可以獨立跟刀）', type: 'radio',
     options: ['1 個月內', '1-3 個月', '3-6 個月', '6 個月以上', '不一定'] },
   ...certFields('專業證照或訓練'),
+
+  ...buildSafetySection(),
 
   ...SALARY_SECTION,
   ...EVALUATION_SECTION,

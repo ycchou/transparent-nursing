@@ -1,12 +1,12 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=5c357bee84';
-import { fmt, recommendPill, categoryTag } from './components.js?v=5c357bee84';
-import { icon } from './icons.js?v=5c357bee84';
-import { generateShareCard, showSharePreview } from './share-card.js?v=5c357bee84';
-import { ensureTooltip } from './tooltip.js?v=5c357bee84';
-import { pageSlice, renderPagination } from './pagination.js?v=5c357bee84';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=5c357bee84';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=5c357bee84';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=d08e48377b';
+import { fmt, recommendPill, categoryTag } from './components.js?v=d08e48377b';
+import { icon } from './icons.js?v=d08e48377b';
+import { generateShareCard, showSharePreview } from './share-card.js?v=d08e48377b';
+import { ensureTooltip } from './tooltip.js?v=d08e48377b';
+import { pageSlice, renderPagination } from './pagination.js?v=d08e48377b';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=d08e48377b';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=d08e48377b';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -159,6 +159,16 @@ const KEY_LABELS = {
   yearsTotal: '累計年資',
   annualSalary: '近一年年薪 (萬)',
   monthlyBase: '月底薪+津貼 (千)',
+  perfBonusMin: '每月績效獎金下限 (元)',
+  perfBonusMax: '每月績效獎金上限 (元)',
+  earlyArrival: '提早到單位',
+  lateLeave: '延遲下班',
+  mealBreak: '可以吃飯',
+  leaveRequestDays: '每月預假天數',
+  rosterNotice: '出班表時間',
+  rosterChange: '批班／刪人／換休',
+  securitySupport: '警衛／防護班協助',
+  postIncidentSupport: '暴力事件後支持',
   annualBonus: '全年獎金 (萬)',
   workAtmosphere: '工作氣氛 (1-5)',
   promotion: '升遷前景',

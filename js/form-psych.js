@@ -1,21 +1,19 @@
 // 精神科自建表單：只定義精神科專屬區塊，其餘（機構基本資料 / 輪班別與津貼（病房版）/ 人力與支援 /
-// 業務與工時共用欄 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
+// 加班情況 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
 
-import { initDepartmentForm } from './form-engine.js?v=5c357bee84';
+import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
 import {
   buildInstitutionSection,
-  WORKHOURS_FIELDS,
   WARD_SHIFT_SECTION,
   NON_NURSING_HELP_FIELDS,
   NEWBIE_FIELDS,
   WARD_RATIO,
-  DAILY_OVERTIME_FIELD,
   SALARY_SECTION,
   EVALUATION_SECTION,
   scale,
-  VIOLENCE_FREQ_FIELD,
-  POST_INCIDENT_SUPPORT_FIELD,
-} from './form-sections.js?v=5c357bee84';
+  OVERTIME_SECTION,
+  buildSafetySection,
+} from './form-sections.js?v=d08e48377b';
 
 // 護病比刻度：與病房相同（WARD_RATIO，拆「常態」「最忙時」），
 // 另加「無此班別」給日間照護等沒有小夜／大夜的單位。
@@ -73,9 +71,7 @@ const PSYCH_FORM_SCHEMA = [
   ...NON_NURSING_HELP_FIELDS,
   ...NEWBIE_FIELDS,
 
-  { section: '業務與工時' },
-  DAILY_OVERTIME_FIELD,
-  ...WORKHOURS_FIELDS,
+  ...OVERTIME_SECTION,
   { name: 'adminBurden', label: '臨床行政業務負擔', type: 'radio',
     options: scale('很輕', '非常重'), help: '評鑑資料、表單、會議等非直接照護業務' },
 
@@ -89,14 +85,12 @@ const PSYCH_FORM_SCHEMA = [
   { name: 'transferDifficulty', label: '病人後送困難度', type: 'radio',
     options: scale('很容易', '非常困難'), help: '病人生理狀況惡化、病房無法照顧時，轉送內外科或他院的難易程度' },
 
-  { section: '職場安全',
-    intro: '處理自傷、暴力、逃跑等事件時，自身安全是否受保障，以及事後團隊與醫院的支持。' },
-  VIOLENCE_FREQ_FIELD,
-  { name: 'incidentFreq', label: '過去一個月病房發生自傷／自殺／逃跑事件', type: 'radio',
-    options: ['無', '1-2 次', '3-5 次', '6 次以上'] },
-  { name: 'securitySupport', label: '約束隔離時是否有防護班／警衛協助', type: 'radio',
-    options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
-  POST_INCIDENT_SUPPORT_FIELD,
+  ...buildSafetySection({
+    intro: '處理自傷、暴力、逃跑等事件時，自身安全是否受保障，以及事後團隊與醫院的支持。',
+    securityLabel: '約束隔離時是否有防護班／警衛協助',
+    extra: [{ name: 'incidentFreq', label: '過去一個月病房發生自傷／自殺／逃跑事件', type: 'radio',
+      options: ['無', '1-2 次', '3-5 次', '6 次以上'] }],
+  }),
 
   { section: '硬體環境' },
   { name: 'protectionRoomCount', label: '保護室（可約束隔離空間）數量', type: 'radio',

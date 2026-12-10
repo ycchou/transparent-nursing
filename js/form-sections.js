@@ -1,5 +1,5 @@
 // 各科別自建表單的「共用區塊」——以洗腎室（dialysis）版本為正本
-// 讓所有科別表單的「機構基本資料 / 業務與工時 / 薪資與年資 / 整體評價」設定一致。
+// 讓所有科別表單的「機構基本資料 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價」設定一致。
 // schema 物件約定：{ section } = 分區標題；其餘為欄位。
 // options 可為字串陣列或 { value, label } 物件陣列（送出 value、顯示 label）。
 
@@ -28,28 +28,43 @@ export function buildInstitutionSection({ unitNameHelp = '', jobTitleHelp = '' }
   ];
 }
 
-// 業務與工時的共用欄位（各科別放進自己的「業務與工時」段）
-export const WORKHOURS_FIELDS = [
+// 加班情況（各科別共通）：取代舊的「業務與工時」共用欄與每日平均加班時間（dailyOvertime）。
+// 科別專屬的工時題（例：手術房晚刀、精神科行政負擔）接在這段後面，不另開分區。
+export const OVERTIME_SECTION = [
+  { section: '加班情況', intro: '寫紀錄、交班、行政工作都算加班。' },
   { name: 'weeklyHours', label: '平均每週工時', type: 'radio', required: true,
     options: ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'] },
   { name: 'overtimePolicy', label: '加班費合規', type: 'radio', required: true,
     options: ['一律給', '合理範圍給', '主管判斷', '一律不給'] },
+  { name: 'earlyArrival', label: '每天要提早多久到單位', type: 'radio', required: true,
+    options: ['基本不用', '15 分鐘', '30 分鐘', '60 分鐘'] },
+  { name: 'lateLeave', label: '每天平均延遲多久下班', type: 'radio', required: true,
+    options: ['基本不用', '30 分鐘', '60 分鐘', '90 分鐘', '120 分鐘以上'] },
+  { name: 'mealBreak', label: '通常可以吃飯嗎', type: 'radio', required: true,
+    options: ['通常可以', '不一定', '通常不行'] },
+  { name: 'leaveRequestDays', label: '一個月預假可以幾天', type: 'radio',
+    options: ['3 天內', '4-5 天', '6 天以上'] },
+  { name: 'rosterNotice', label: '多久前出班表', type: 'radio',
+    options: ['兩週前', '一週前', '快到才出'] },
+  { name: 'rosterChange', label: '會不會批班、刪人、換休', type: 'radio', layout: 'list',
+    options: ['不會', '會，但詢問意願', '會，但不詢問意見'],
+    help: '批班＝人力或病人少時臨時叫你提早下班或放假' },
 ];
 
 // 輪班別與津貼（三班制單位共用：ICU、精神科…）
 export const SHIFT_ALLOWANCE_SECTION = [
   { section: '輪班別與津貼',
-    intro: `「包班」指固定承包該班別、不輪回白班者；「非包班」為一般三班輪值。<br>下方津貼欄若無此制度或不適用，請填「無」。` },
+    intro: `「包班」指固定承包該班別、不輪回白班者；「非包班」為一般三班輪值。<br>下方津貼<strong>只填醫院自己發的，不含衛福部津貼</strong>；若無此制度或不適用，請填「無」。` },
   { name: 'shiftSystem', label: '班別', type: 'radio', required: true,
     options: ['三班制', '兩班制', '混合制', '其他'] },
   { name: 'eveningAllowanceNonPack', label: '小夜班津貼/班（非包班）', type: 'text', required: true,
-    help: '每班津貼金額（元）；無則填「無」' },
+    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
   { name: 'eveningAllowancePack', label: '小夜班津貼/班（包班）', type: 'text', required: true,
-    help: '每班津貼金額（元）；無則填「無」' },
+    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
   { name: 'nightAllowanceNonPack', label: '大夜班津貼/班（非包班）', type: 'text', required: true,
-    help: '每班津貼金額（元）；無則填「無」' },
+    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
   { name: 'nightAllowancePack', label: '大夜班津貼/班（包班）', type: 'text', required: true,
-    help: '每班津貼金額（元）；無則填「無」' },
+    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
   { name: 'hasOnCall', label: '是否有 on call 班', type: 'radio', required: true,
     options: ['是', '否'] },
 ];
@@ -111,6 +126,23 @@ export const POST_INCIDENT_SUPPORT_FIELD = { name: 'postIncidentSupport', label:
     { value: '非常不足', label: '非常不足', desc: '缺乏關懷，甚至檢討護理人員、要自己承擔' },
   ] };
 
+// 職場安全（各科別共通，以精神科版本為正本）：暴力頻率 → 科別專屬題（extra）→ 警衛協助 → 事後支持。
+// securityLabel：精神科問「約束隔離時」，其他科別問「發生暴力或衝突時」。
+export const SECURITY_SUPPORT_OPTIONS = ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'];
+export function buildSafetySection({
+  intro = '面對病人／家屬的言語辱罵與肢體攻擊時，自身安全是否受保障，以及事後醫院給的支持。',
+  securityLabel = '發生暴力或衝突時，警衛／保全是否能即時協助',
+  extra = [],
+} = {}) {
+  return [
+    { section: '職場安全', intro },
+    VIOLENCE_FREQ_FIELD,
+    ...extra,
+    { name: 'securitySupport', label: securityLabel, type: 'radio', options: SECURITY_SUPPORT_OPTIONS },
+    POST_INCIDENT_SUPPORT_FIELD,
+  ];
+}
+
 // 證照考照／複訓的公假與費用補助（急診、檢查/介入共用）；subject 例：「急救證照」「專業證照或訓練」
 export const certFields = (subject) => [
   { name: 'certLeave', label: `考取或複訓${subject}是否給公假`, type: 'radio', required: true,
@@ -118,10 +150,6 @@ export const certFields = (subject) => [
   { name: 'certFee', label: '證照考照與受訓費用是否補助', type: 'radio', required: true,
     options: ['全額公費', '部分補助', '完全自費'] },
 ];
-
-// 是否有休息一個小時（門診、診所、檢查/介入共用欄名；help 依單位）
-export const lunchBreakField = (help) => ({ name: 'lunchBreak', label: '是否有休息一個小時', type: 'radio', required: true,
-  options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'], help });
 
 // On call 值班（檢查/介入、手術房共用）：先問是否需要，選「需要」才出現後續各題
 const ON_CALL_IF = { field: 'onCallRequired', equals: '需要' };
@@ -153,10 +181,6 @@ export const ON_CALL_FIELDS = [
 export const RADIATION_PROTECTION_FIELD = { name: 'radiationProtection', label: '防護裝備是否充足（鉛衣、鉛眼鏡、甲狀腺護具）',
   type: 'radio', options: ['充足且合身', '有但不足或老舊', '幾乎沒有', '不適用'] };
 
-// 每日平均加班時間（放在各科別「業務與工時」段）
-export const DAILY_OVERTIME_FIELD = { name: 'dailyOvertime', label: '每日平均加班時間', type: 'radio',
-  options: ['無', '1 小時內', '1-2 小時', '2-3 小時', '4 小時'] };
-
 // 薪資與年資（各科別完全相同）
 // 數字防呆（form-engine.js 數字欄位）：硬性範圍超出不能送出；單位疑似填錯（例：年薪填成元）時提示一鍵修正；
 // 不合常理只提醒不擋。範圍也用在統計時排除異常值（js/config.js NUMERIC_RANGES，兩邊須一致）。
@@ -178,12 +202,20 @@ export const SALARY_SECTION = [
       return '';
     } },
   { name: 'monthlyBase',    label: '月底薪+津貼（千）', type: 'number', min: 30, max: 150, step: 1, unit: '千',
-    yuanFactor: 1000, help: '單位為「千」(例：38 表示 38,000 元)',
+    yuanFactor: 1000,
+    help: '以<strong>純白班</strong>計，<strong>不含衛福部津貼、不含績效獎金</strong>。單位為「千」(例：38 表示 38,000 元)'
+      + '（<a href="https://www.facebook.com/share/p/1EXhqxE7CB/" target="_blank" rel="noopener">台護產說明</a>）',
     unitGuesses: [
       { from: '元', test: (v) => v >= 1000, fix: (v) => Math.round(v / 1000) },
       { from: '萬', test: (v) => v > 0 && v < 30, fix: (v) => Math.round(v * 10) },
     ] },
-  { name: 'annualBonus',    label: '全年獎金（可詳述發放形式）', type: 'textarea', rows: 2 },
+  { name: 'perfBonusMin',   label: '每月績效獎金・下限（元）', type: 'number', min: 0, max: 100000, step: 1, unit: '元',
+    help: '不是每個月都有的話，這一題跳過' },
+  { name: 'perfBonusMax',   label: '每月績效獎金・上限（元）', type: 'number', min: 0, max: 100000, step: 1, unit: '元',
+    help: '不是每個月都有的話，這一題跳過',
+    warn: (v, d) => (d.perfBonusMin !== '' && Number(d.perfBonusMin) > v ? '上限比下限還低，請確認' : '') },
+  { name: 'annualBonus',    label: '全年獎金（可詳述發放形式）', type: 'textarea', rows: 2,
+    help: '例：每季約 5,000＋年終約 2 萬，總共約 4 萬（每月績效獎金不計入）' },
   { name: 'specialBenefits', label: '特殊福利', type: 'textarea', rows: 2,
     help: '例：自費健檢、員工旅遊補助、進修補助等' },
 ];

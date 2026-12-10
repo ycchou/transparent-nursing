@@ -71,6 +71,9 @@ const ALLOWED_FIELDS = new Set([
  // 手術房表單（js/form-or.js）
  'orStaffing', 'crossSpecialty', 'assistSurgery', 'orShift', 'lateCaseFreq', 'smokeEvacuation',
  'sharpsInjury', 'standingBurden',
+ // 共通：加班情況、每月績效獎金（js/form-sections.js）
+ 'earlyArrival', 'lateLeave', 'mealBreak', 'leaveRequestDays', 'rosterNotice', 'rosterChange',
+ 'perfBonusMin', 'perfBonusMax',
 ]);
 
 // 自由文字（textarea）給多一點，其餘欄位都是選項或短字串。超過就截斷，不擋投稿。
