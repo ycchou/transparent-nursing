@@ -2,16 +2,16 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=d08e48377b';
-import { renderIcons, icon } from './icons.js?v=d08e48377b';
-import { markContributed } from './contribution-gate.js?v=d08e48377b';
+import { mountLayout } from './components.js?v=b6fb675f7f';
+import { renderIcons, icon } from './icons.js?v=b6fb675f7f';
+import { markContributed } from './contribution-gate.js?v=b6fb675f7f';
 
-import { showToast } from './toast.js?v=d08e48377b';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=d08e48377b';
-import { notePwaIntent } from './pwa-prompt.js?v=d08e48377b';
-import { markSubmitted } from './fresh-data.js?v=d08e48377b';
-import { saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=d08e48377b';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=d08e48377b';
+import { showToast } from './toast.js?v=b6fb675f7f';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=b6fb675f7f';
+import { notePwaIntent } from './pwa-prompt.js?v=b6fb675f7f';
+import { markSubmitted } from './fresh-data.js?v=b6fb675f7f';
+import { saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=b6fb675f7f';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=b6fb675f7f';
 import {
   generateCaptcha,
   attachCaptcha,
@@ -21,7 +21,7 @@ import {
   turnstileToken,
   resetTurnstile,
   TURNSTILE_REPLACES_LOCAL_CAPTCHA,
-} from './form-captcha.js?v=d08e48377b';
+} from './form-captcha.js?v=b6fb675f7f';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -127,7 +127,7 @@ function renderField(field) {
   return `
     <div class="dform-field" data-name="${field.name}" data-required="${field.required ? '1' : '0'}" data-type="${field.type}"${field.showIf ? ' hidden' : ''}>
       <label class="dform-label" id="lab-${field.name}" ${labelFor}>
-        ${field.label}${required}
+        ${field.subLabel ?? field.label}${required}
       </label>
       ${help}
       ${inputHtml}
@@ -154,10 +154,23 @@ function renderForm() {
     sectionBuf = [];
   };
 
-  for (const item of SCHEMA) {
+  // 相鄰且 group.key 相同的欄位合併成「同一題」並排顯示（例：績效獎金的最低／最高）。
+  // 每個子欄位仍是獨立欄位（各自送出、驗證、草稿），子欄位標題用 subLabel；label 保留全名給錯誤提示用。
+  for (let i = 0; i < SCHEMA.length; i++) {
+    const item = SCHEMA[i];
     if (item.section) {
       flushSection();
       currentSection = item;
+    } else if (item.group) {
+      const parts = [item];
+      while (SCHEMA[i + 1]?.group?.key === item.group.key) parts.push(SCHEMA[++i]);
+      const g = item.group;
+      sectionBuf.push(`
+        <div class="dform-field dform-group" data-group="${g.key}">
+          <span class="dform-label">${g.label}</span>
+          ${g.help ? `<div class="dform-help">${g.help}</div>` : ''}
+          <div class="dform-group-row">${parts.map(renderField).join('')}</div>
+        </div>`);
     } else {
       sectionBuf.push(renderField(item));
     }

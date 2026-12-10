@@ -1,4 +1,4 @@
-import { escapeHtml } from './moderation.js?v=d08e48377b';
+import { escapeHtml } from './moderation.js?v=b6fb675f7f';
 // 病床設施（衛福部醫院評鑑資訊專區登記數）：依「一般／特殊病床」分組的長條清單，多院區可切換。
 // 供「人力監控」頁(personnel.js)與「機構總覽」頁(hospital-sections.js)共用；接在逐月病床圖下方，
 // 逐月圖只有人力監測申報的 4 種床別，這裡補上目前登記的完整床別（加護、隔離、透析、安寧…）。

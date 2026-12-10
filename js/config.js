@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=d08e48377b';
-import { csvUrlFor } from './env.js?v=d08e48377b';
+import { C } from './theme.js?v=b6fb675f7f';
+import { csvUrlFor } from './env.js?v=b6fb675f7f';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -46,8 +46,8 @@ export const COMMON_FIELDS = [
   { key: 'yearsTotal', label: '累計年資', type: 'number' },
   { key: 'annualSalary', label: '近一年年薪 (萬)', type: 'number' },
   { key: 'monthlyBase', label: '月底薪+津貼 (千)', type: 'number' },
-  { key: 'perfBonusMin', label: '每月績效獎金下限 (元)', type: 'number' },
-  { key: 'perfBonusMax', label: '每月績效獎金上限 (元)', type: 'number' },
+  { key: 'perfBonusMin', label: '每月績效獎金最低 (元)', type: 'number' },
+  { key: 'perfBonusMax', label: '每月績效獎金最高 (元)', type: 'number' },
   { key: 'annualBonus', label: '全年獎金 (萬)', type: 'number' },
   { key: 'workAtmosphere', label: '工作氣氛 (1-5)', type: 'number' },
   { key: 'promotion', label: '升遷前景', type: 'enum',

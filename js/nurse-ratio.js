@@ -6,8 +6,8 @@
 //     hospitals: [{ id, name, level, history: { "11207": {day, eve, night} } }]
 //   }
 
-import { renderIcons } from './icons.js?v=d08e48377b';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=d08e48377b';
+import { renderIcons } from './icons.js?v=b6fb675f7f';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=b6fb675f7f';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -15,10 +15,10 @@ import {
   shiftStatus,
   classifyHospital as classifyHospitalView,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=d08e48377b';
-import { skeletonRows } from './skeleton.js?v=d08e48377b';
-import { escapeHtml } from './moderation.js?v=d08e48377b';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=d08e48377b';
+} from './nurse-ratio-view.js?v=b6fb675f7f';
+import { skeletonRows } from './skeleton.js?v=b6fb675f7f';
+import { escapeHtml } from './moderation.js?v=b6fb675f7f';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=b6fb675f7f';
 
 const DATA_URL = 'data/nurse-ratio.json?v=01e06bc301';
 

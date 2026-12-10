@@ -1,14 +1,14 @@
-// 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 加班情況 / 職場安全 /
+// 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
+import { initDepartmentForm } from './form-engine.js?v=b6fb675f7f';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=d08e48377b';
+} from './form-sections.js?v=b6fb675f7f';
 
 // 選擇門診工作的原因（可複選）
 const CLINIC_REASONS = [

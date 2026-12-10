@@ -1,5 +1,5 @@
 // 各科別自建表單的「共用區塊」——以洗腎室（dialysis）版本為正本
-// 讓所有科別表單的「機構基本資料 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價」設定一致。
+// 讓所有科別表單的「機構基本資料 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價」設定一致。
 // schema 物件約定：{ section } = 分區標題；其餘為欄位。
 // options 可為字串陣列或 { value, label } 物件陣列（送出 value、顯示 label）。
 
@@ -28,10 +28,10 @@ export function buildInstitutionSection({ unitNameHelp = '', jobTitleHelp = '' }
   ];
 }
 
-// 加班情況（各科別共通）：取代舊的「業務與工時」共用欄與每日平均加班時間（dailyOvertime）。
+// 勞動強度（各科別共通）：取代舊的「業務與工時」共用欄與每日平均加班時間（dailyOvertime）。
 // 科別專屬的工時題（例：手術房晚刀、精神科行政負擔）接在這段後面，不另開分區。
 export const OVERTIME_SECTION = [
-  { section: '加班情況', intro: '寫紀錄、交班、行政工作都算加班。' },
+  { section: '勞動強度', intro: '寫紀錄、交班、行政工作都算加班。' },
   { name: 'weeklyHours', label: '平均每週工時', type: 'radio', required: true,
     options: ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'] },
   { name: 'overtimePolicy', label: '加班費合規', type: 'radio', required: true,
@@ -184,6 +184,10 @@ export const RADIATION_PROTECTION_FIELD = { name: 'radiationProtection', label: 
 // 薪資與年資（各科別完全相同）
 // 數字防呆（form-engine.js 數字欄位）：硬性範圍超出不能送出；單位疑似填錯（例：年薪填成元）時提示一鍵修正；
 // 不合常理只提醒不擋。範圍也用在統計時排除異常值（js/config.js NUMERIC_RANGES，兩邊須一致）。
+// 每月績效獎金：最低、最高兩格合併成同一題（form-engine.js 的 group）
+const PERF_BONUS_GROUP = { key: 'perfBonus', label: '每月績效獎金（元）',
+  help: '填每個月大約領到的範圍（最低～最高）；不是每個月都有的話，這一題跳過' };
+
 export const SALARY_SECTION = [
   { section: '薪資與年資' },
   { name: 'yearsCurrent',   label: '現職年資（年）',   type: 'number', min: 0, max: 50, step: 1, unit: '年' },
@@ -209,11 +213,11 @@ export const SALARY_SECTION = [
       { from: '元', test: (v) => v >= 1000, fix: (v) => Math.round(v / 1000) },
       { from: '萬', test: (v) => v > 0 && v < 30, fix: (v) => Math.round(v * 10) },
     ] },
-  { name: 'perfBonusMin',   label: '每月績效獎金・下限（元）', type: 'number', min: 0, max: 100000, step: 1, unit: '元',
-    help: '不是每個月都有的話，這一題跳過' },
-  { name: 'perfBonusMax',   label: '每月績效獎金・上限（元）', type: 'number', min: 0, max: 100000, step: 1, unit: '元',
-    help: '不是每個月都有的話，這一題跳過',
-    warn: (v, d) => (d.perfBonusMin !== '' && Number(d.perfBonusMin) > v ? '上限比下限還低，請確認' : '') },
+  { name: 'perfBonusMin',   label: '每月績效獎金・最低（元）', subLabel: '最低', group: PERF_BONUS_GROUP,
+    type: 'number', min: 0, max: 100000, step: 1, unit: '元' },
+  { name: 'perfBonusMax',   label: '每月績效獎金・最高（元）', subLabel: '最高', group: PERF_BONUS_GROUP,
+    type: 'number', min: 0, max: 100000, step: 1, unit: '元',
+    warn: (v, d) => (d.perfBonusMin !== '' && Number(d.perfBonusMin) > v ? '最高比最低還少，請確認' : '') },
   { name: 'annualBonus',    label: '全年獎金（可詳述發放形式）', type: 'textarea', rows: 2,
     help: '例：每季約 5,000＋年終約 2 萬，總共約 4 萬（每月績效獎金不計入）' },
   { name: 'specialBenefits', label: '特殊福利', type: 'textarea', rows: 2,

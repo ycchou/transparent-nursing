@@ -1,9 +1,9 @@
 // 檢查/介入自建表單（心導管、電燒、內視鏡、血管攝影、介入治療、高壓氧…）：只定義專屬區塊，
-// 其餘（機構基本資料 / 證照公假公費 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
+// 其餘（機構基本資料 / 證照公假公費 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 這類單位多半只上白班、以 on call 被叫回支援急做，且常有輻射暴露——所以不問三班護病比與夜班津貼，
 // 改問 on call 值班與輻射防護。
 
-import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
+import { initDepartmentForm } from './form-engine.js?v=b6fb675f7f';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
@@ -14,7 +14,7 @@ import {
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=d08e48377b';
+} from './form-sections.js?v=b6fb675f7f';
 
 const SPECIAL_FORM_SCHEMA = [
   ...buildInstitutionSection({

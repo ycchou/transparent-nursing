@@ -1,16 +1,16 @@
 // 多元護理職場（其他類別）自建表單：涵蓋職護／廠護、居家護理、長照、學校護理師、
 // 月子中心、藥廠／醫材（CRA/CRC）、公共衛生等非傳統臨床場域。
-// 只定義本類別專屬區塊，其餘（機構基本資料 / 加班情況 / 職場安全 / 薪資與年資 / 整體評價）
+// 只定義本類別專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）
 // 沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
+import { initDepartmentForm } from './form-engine.js?v=b6fb675f7f';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=d08e48377b';
+} from './form-sections.js?v=b6fb675f7f';
 
 // 職場類型：多元護理職涯的常見場域（選最接近者，可於短評補充）
 // 專科護理師（NP）等院內進階護理職務未被前 8 類收錄，於此類分享。

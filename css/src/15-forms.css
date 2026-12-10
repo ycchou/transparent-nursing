@@ -50,6 +50,10 @@
 .dform-field:first-of-type { margin-top: 0; }
 /* 條件題（schema showIf）未達條件時隱藏；display:flex 會蓋過 [hidden] 的預設樣式 */
 .dform-field[hidden] { display: none; }
+/* 合併成同一題的多個欄位（schema group），例：績效獎金 最低～最高 */
+.dform-group-row { display: flex; gap: 12px; }
+.dform-group-row > .dform-field { flex: 1; min-width: 0; margin-top: 0; }
+.dform-group-row .dform-label { font-weight: 500; color: var(--muted); }
 .dform-label {
   font-size: var(--fs-body-sm);
   font-weight: 600;

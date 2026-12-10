@@ -1,7 +1,7 @@
 // 急診自建表單：只定義急診專屬區塊，其餘（機構基本資料 / 輪班別與津貼 / 人力與支援 /
-// 加班情況 / 職場安全 / 職場暴力 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
+// 勞動強度 / 職場安全 / 職場暴力 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
 
-import { initDepartmentForm } from './form-engine.js?v=d08e48377b';
+import { initDepartmentForm } from './form-engine.js?v=b6fb675f7f';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -15,7 +15,7 @@ import {
   certFields,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=d08e48377b';
+} from './form-sections.js?v=b6fb675f7f';
 
 // 急診各區負荷差很多，護病比改「依區域」問，不依白／小夜／大夜（急診三班的人力配置通常相近）。
 // 重症／急救區比照加護病房的刻度；留觀／一般診療區比照病房刻度。都加「沒待過此區」。
