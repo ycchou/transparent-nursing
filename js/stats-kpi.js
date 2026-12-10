@@ -1,9 +1,9 @@
 // 薪資百分位數 KPI 條 + 可拖曳浮動氣泡式薪資試算工具
 // 給 platform.html 使用：依目前篩選後的資料即時計算
-import { C, alpha } from './theme.js?v=b6fb675f7f';
-import { icon } from './icons.js?v=b6fb675f7f';
-import { isPlausible } from './config.js?v=b6fb675f7f';
-import { notePwaIntent } from './pwa-prompt.js?v=b6fb675f7f';
+import { C, alpha } from './theme.js?v=dd187b9df3';
+import { icon } from './icons.js?v=dd187b9df3';
+import { isPlausible } from './config.js?v=dd187b9df3';
+import { notePwaIntent } from './pwa-prompt.js?v=dd187b9df3';
 
 /** 線性插值法百分位數（標準 type-7） */
 export function percentile(sortedValues, p) {
@@ -594,7 +594,7 @@ export function mountSalaryCalculator(getRows, getConditions) {
       });
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/png', 0.95));
       const dataUrl = canvas.toDataURL('image/png');
-      const { showSharePreview } = await import('./share-card.js?v=b6fb675f7f');
+      const { showSharePreview } = await import('./share-card.js?v=dd187b9df3');
       showSharePreview(blob, dataUrl, `salary-percentile-${Date.now()}.png`);
       // 高意圖時刻：做完薪資試算並產生分享圖 → 當頁嘗試顯示安裝提示
       notePwaIntent('salary_calc', { showNow: true });

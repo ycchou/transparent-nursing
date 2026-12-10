@@ -5,10 +5,9 @@
 //
 // ④ 只決定「前端要不要把自由文字打馬賽克」，不擋下投稿；每個欄位各自一組判定欄（mod<欄位>／mod<欄位>Code）。
 //
-// 限流單位＝「IP + 裝置 + 版本」：key = SHA-256(SALT | IP | 裝置桶 | day)，
-//   裝置桶把 User-Agent 壓成粗粒度「OS|瀏覽器|主版本」（例：iOS|Safari|17）。
-//   同一 IP 下不同裝置分開算，避免共用出口（診所/NAT）多人互相擋掉。
-//   單一組合每日上限 CAP_PER_KEY_PER_DAY。前端另有「單一裝置每日 5 筆、間隔 5 分鐘」軟限。
+// 限流兩道（見 rateLimited）：每裝置每日 CAP_PER_DEVICE_PER_DAY（裝置 ID＝瀏覽器隨機產生、存 localStorage，
+//   前端以 tn-device 欄位送來；沒帶時退回「IP＋OS|瀏覽器|主版本」），加上每 IP 每日總量 CAP_PER_IP_PER_DAY。
+//   同一 IP 下不同人分開算，避免醫院 Wi-Fi／電信共用 IP 多人互相擋掉。前端另有「每日 5 筆、間隔 5 分鐘」軟限。
 //
 // 機密皆為 Worker secret（見 README）：
 //   TURNSTILE_SECRET / APPS_SCRIPT_URL / APPS_SCRIPT_SECRET / SALT（限流雜湊鹽，不存原始 IP/UA）
@@ -18,7 +17,8 @@
 import { handleSubscribe, handleUnsubscribe, handleNotify, drain, authorized, notifyNewComment } from './push.js';
 
 const ALLOWED_ORIGINS = ['https://ycchou.github.io', 'http://localhost', 'http://127.0.0.1'];
-const CAP_PER_KEY_PER_DAY = 5;  // 單一「IP+裝置+版本」每日提交上限（可調）
+const CAP_PER_DEVICE_PER_DAY = 5; // 單一裝置每日提交上限（可調；與 js/form-engine.js MAX_SUBMITS_PER_DAY 一致）
+const CAP_PER_IP_PER_DAY = 40;    // 單一 IP 每日總上限（可調）：擋反覆清瀏覽器資料刷新裝置 ID；醫院 Wi-Fi／電信共用 IP 正常碰不到
 const MAX_LINKS = 0;             // 自由文字允許的連結數（廣告多帶連結；0 = 不允許，可調）
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -157,15 +157,25 @@ function looksLikeSpam(fields) {
   return null;
 }
 
-// 限流：以「IP+裝置+版本」為單位，單一組合每日上限。回 true 代表已超過（擋下）。
-async function rateLimited(env, ip, ua, day) {
+// 限流（兩道，任一超過就擋；回 true 代表擋下）：
+//   ① 每裝置：裝置 ID 是瀏覽器隨機產生、存在 localStorage 的字串（與跨裝置解鎖共用，不是指紋）。
+//      同一個 Wi-Fi／電信共用 IP 底下的不同人各算各的。沒帶有效裝置 ID 時退回舊做法「IP＋OS｜瀏覽器｜主版本」。
+//   ② 每 IP 總量：寬鬆上限，只擋同一來源反覆清資料刷新裝置 ID。
+// 兩者都只存雜湊（加鹽、含日期），不存原始 IP／UA／裝置 ID。
+const DEVICE_ID_RE = /^[\w-]{16,64}$/;
+async function rateLimited(env, ip, ua, device, day) {
   const salt = env.SALT || 'tn-submit-fallback-salt';
-  const h = await sha256(salt + '|' + ip + '|' + uaBucket(ua) + '|' + day);
-  const row = await env.DB.prepare('SELECT count FROM sub_rate WHERE k = ?').bind(h).first();
-  if (row && row.count >= CAP_PER_KEY_PER_DAY) return true;
-  await env.DB.prepare(
+  const devKey = DEVICE_ID_RE.test(device || '')
+    ? await sha256(salt + '|dev|' + device + '|' + day)
+    : await sha256(salt + '|' + ip + '|' + uaBucket(ua) + '|' + day);
+  const ipKey = await sha256(salt + '|ip|' + ip + '|' + day);
+  const { results } = await env.DB.prepare('SELECT k, count FROM sub_rate WHERE k IN (?, ?)').bind(devKey, ipKey).all();
+  const count = Object.fromEntries((results || []).map((r) => [r.k, r.count]));
+  if ((count[devKey] || 0) >= CAP_PER_DEVICE_PER_DAY || (count[ipKey] || 0) >= CAP_PER_IP_PER_DAY) return true;
+  const bump = (k) => env.DB.prepare(
     'INSERT INTO sub_rate(k, day, count) VALUES(?, ?, 1) ON CONFLICT(k) DO UPDATE SET count = count + 1'
-  ).bind(h, day).run();
+  ).bind(k, day);
+  await env.DB.batch([bump(devKey), bump(ipKey)]);
   return false;
 }
 
@@ -510,8 +520,10 @@ export default {
       if (!(await verifyTurnstile(fields['cf-turnstile-response'], ip, env.TURNSTILE_SECRET))) {
         return json({ error: 'captcha' }, cors, 403);
       }
-      // ② 限流（IP+裝置+版本，每日上限）
-      if (await rateLimited(env, ip, ua, day)) return json({ error: 'rate' }, cors, 429);
+      // ② 限流（每裝置＋每 IP 總量，每日上限）
+      const device = String(fields['tn-device'] || '');
+      delete fields['tn-device'];   // 只用來限流，不寫進試算表
+      if (await rateLimited(env, ip, ua, device, day)) return json({ error: 'rate' }, cors, 429);
       // ②′ 欄位白名單 + 長度上限（未知欄名一律丟棄，不寫進試算表）
       const { clean, ignored } = sanitizeFields(fields);
       // ③ 內容檢查（規則）

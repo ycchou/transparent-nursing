@@ -12,8 +12,12 @@
 防護對應本專案「反垃圾」分層的 ①②③。其中：
 - **honeypot + 填寫耗時（≥1 分鐘）** 在前端 `js/form-engine.js`。
 - **單一裝置每日 5 筆、兩次間隔 ≥5 分鐘** 也在前端（localStorage，軟限，可被清 storage 繞過）。
-- **限流（伺服器端硬限）** 在本 Worker：以「**IP + 裝置 + 版本**」（裝置桶＝OS|瀏覽器|主版本）為單位，
-  單一組合每日上限 `CAP_PER_KEY_PER_DAY`（預設 **5**）。同一 IP 下不同裝置分開算，避免共用出口誤傷。
+- **限流（伺服器端硬限）** 在本 Worker，兩道任一超過就擋：
+  - **每裝置**每日 `CAP_PER_DEVICE_PER_DAY`（預設 **5**）。裝置 ID 是瀏覽器隨機產生、存在 localStorage 的字串
+    （與跨裝置解鎖共用），前端以 `tn-device` 欄位送來、不寫進試算表；沒帶時退回「IP＋OS|瀏覽器|主版本」。
+    同一 Wi-Fi／電信共用 IP 底下的不同人各算各的。
+  - **每 IP 總量**每日 `CAP_PER_IP_PER_DAY`（預設 **40**），擋反覆清瀏覽器資料刷新裝置 ID。
+  - 只存加鹽雜湊（含日期），不存原始 IP／UA／裝置 ID。
 
 ## 你需要先準備
 
@@ -59,7 +63,7 @@ wrangler deploy                   # 取得 https://tn-submit.<子網域>.workers
 
 - 前端（`js/form-engine.js` 頂部）：`MAX_SUBMITS_PER_DAY`（每日上限，預設 5）、
   `MIN_SUBMIT_INTERVAL_MS`（最小間隔，預設 5 分鐘）、`MIN_FILL_MS`（填寫耗時門檻，預設 1 分鐘）。
-- Worker（`src/index.js` 頂部）：`CAP_PER_KEY_PER_DAY`（單一 IP+裝置+版本 每日上限，預設 5）、
+- Worker（`src/index.js` 頂部）：`CAP_PER_DEVICE_PER_DAY`（每裝置每日上限，預設 5）、`CAP_PER_IP_PER_DAY`（每 IP 每日總量，預設 40）、
   `MAX_LINKS`（自由文字允許連結數，預設 0）、`ALLOWED_ORIGINS`。
 - AI 審稿（`src/index.js` 的 ④ 區塊）：`GEMINI_MODEL`、`MOD_TIMEOUT_MS`（預設 6 秒，逾時放行）、
   `MOD_FIELDS`（要審的欄位）、`MOD_SYSTEM_PROMPT`（判定規則）。

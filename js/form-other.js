@@ -3,14 +3,14 @@
 // 只定義本類別專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）
 // 沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=b6fb675f7f';
+import { initDepartmentForm } from './form-engine.js?v=dd187b9df3';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=b6fb675f7f';
+} from './form-sections.js?v=dd187b9df3';
 
 // 職場類型：多元護理職涯的常見場域（選最接近者，可於短評補充）
 // 專科護理師（NP）等院內進階護理職務未被前 8 類收錄，於此類分享。

@@ -1,7 +1,7 @@
 // hospital-sections.js — 機構總覽頁五個分頁的內容：三班護病比、財務概況、人力監控、分享平台、違規紀錄（含違規詳情彈窗）。
-import { icon, renderIcons } from './icons.js?v=b6fb675f7f';
-import { getShort } from './hospital-shortname.js?v=b6fb675f7f';
-import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=b6fb675f7f';
+import { icon, renderIcons } from './icons.js?v=dd187b9df3';
+import { getShort } from './hospital-shortname.js?v=dd187b9df3';
+import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=dd187b9df3';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -9,11 +9,11 @@ import {
   shiftStatus,
   classifyHospital,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=b6fb675f7f';
+} from './nurse-ratio-view.js?v=dd187b9df3';
 
-import { renderKpiStrip } from './stats-kpi.js?v=b6fb675f7f';
-import { renderTable, showDetailModal } from './table.js?v=b6fb675f7f';
-import { hasContributed } from './contribution-gate.js?v=b6fb675f7f';
+import { renderKpiStrip } from './stats-kpi.js?v=dd187b9df3';
+import { renderTable, showDetailModal } from './table.js?v=dd187b9df3';
+import { hasContributed } from './contribution-gate.js?v=dd187b9df3';
 
 import {
   loadFinancialsHospital,
@@ -22,23 +22,23 @@ import {
   formatRocYear as finRocYear,
   renderFinancialTrendChart,
   signClass as finSignClass,
-} from './financials-view.js?v=b6fb675f7f';
-import { levelSlug } from './picker-filters.js?v=b6fb675f7f';
-import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=b6fb675f7f';
+} from './financials-view.js?v=dd187b9df3';
+import { levelSlug } from './picker-filters.js?v=dd187b9df3';
+import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=dd187b9df3';
 import {
   loadPersonnelHospital,
   ensurePersonnelIndex,
   renderStaffChart as renderPmStaffChart,
   renderBedChart as renderPmBedChart,
   latestMonthTable,
-} from './personnel-view.js?v=b6fb675f7f';
-import { renderBedFacilities } from './beds-view.js?v=b6fb675f7f';
+} from './personnel-view.js?v=dd187b9df3';
+import { renderBedFacilities } from './beds-view.js?v=dd187b9df3';
 
-import { fineToWan, formatROCDate } from './records-format.js?v=b6fb675f7f';
-import { skeletonRows } from './skeleton.js?v=b6fb675f7f';
-import { escapeHtml } from './moderation.js?v=b6fb675f7f';
+import { fineToWan, formatROCDate } from './records-format.js?v=dd187b9df3';
+import { skeletonRows } from './skeleton.js?v=dd187b9df3';
+import { escapeHtml } from './moderation.js?v=dd187b9df3';
 
-import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=b6fb675f7f';
+import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=dd187b9df3';
 
 // 共用院區頁簽：多院區時以 .tabs 頁簽切換，內容區惰性重繪（重用 css .tabs/.tab）。
 // tabs: [{ label, data }]；renderPanel(data, panelEl) 每次切換都重畫（圖表用新 canvas）。

@@ -2,16 +2,16 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=b6fb675f7f';
-import { renderIcons, icon } from './icons.js?v=b6fb675f7f';
-import { markContributed } from './contribution-gate.js?v=b6fb675f7f';
+import { mountLayout } from './components.js?v=dd187b9df3';
+import { renderIcons, icon } from './icons.js?v=dd187b9df3';
+import { markContributed } from './contribution-gate.js?v=dd187b9df3';
 
-import { showToast } from './toast.js?v=b6fb675f7f';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=b6fb675f7f';
-import { notePwaIntent } from './pwa-prompt.js?v=b6fb675f7f';
-import { markSubmitted } from './fresh-data.js?v=b6fb675f7f';
-import { saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=b6fb675f7f';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=b6fb675f7f';
+import { showToast } from './toast.js?v=dd187b9df3';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=dd187b9df3';
+import { notePwaIntent } from './pwa-prompt.js?v=dd187b9df3';
+import { markSubmitted } from './fresh-data.js?v=dd187b9df3';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=dd187b9df3';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=dd187b9df3';
 import {
   generateCaptcha,
   attachCaptcha,
@@ -21,7 +21,7 @@ import {
   turnstileToken,
   resetTurnstile,
   TURNSTILE_REPLACES_LOCAL_CAPTCHA,
-} from './form-captcha.js?v=b6fb675f7f';
+} from './form-captcha.js?v=dd187b9df3';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -651,6 +651,7 @@ async function onSubmit(e) {
       const body = new URLSearchParams();
       body.append('category', CATEGORY_SLUG);   // 決定寫入 Sheet 的哪個分頁
       if (tsToken) body.append('cf-turnstile-response', tsToken);   // Worker ① 會驗這個
+      body.append('tn-device', deviceId());   // Worker ② 每裝置限流用（不寫進試算表）
       Object.entries(data).forEach(([k, v]) => {
         if (Array.isArray(v)) {
           v.forEach((item) => body.append(k, item));
