@@ -824,6 +824,15 @@ function genField(f, row) {
   }
   if (f.name === 'specialBenefits') return pick(SPECIAL_BENEFITS);
   if (f.name === 'onCallPattern') return pick(ON_CALL_PATTERNS);
+  // 每月績效獎金（元）：約一半的人沒有（留空）；有的話最低 1,000～6,000，最高再多 0～6,000，取整到百元
+  if (f.name === 'perfBonusMin') {
+    if (Math.random() < 0.5) return '';
+    return String(randint(10, 60) * 100);
+  }
+  if (f.name === 'perfBonusMax') {
+    if (row.perfBonusMin === '' || row.perfBonusMin == null) return '';
+    return String(Number(row.perfBonusMin) + randint(0, 60) * 100);
+  }
   if (f.type === 'number') return String(randint(f.min ?? 0, f.max ?? 6));
   return '';
 }
@@ -865,7 +874,7 @@ function conformToForm(slug, rows) {
       const mapped = isRatioOptions(f.options) ? ratioToOption(v, f.options) : null;
       if (mapped) { row[f.name] = mapped; continue; }
       // 選填題：舊值是「—」（不適用）或沒有值 → 約三成留空，其餘照選項抽
-      if (!f.required && (v === '—' || ((v === '' || v == null) && Math.random() < 0.3))) { row[f.name] = ''; continue; }
+      if (!f.required && !/^perfBonus/.test(f.name) && (v === '—' || ((v === '' || v == null) && Math.random() < 0.3))) { row[f.name] = ''; continue; }
       row[f.name] = genField(f, row);
     }
   }
