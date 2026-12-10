@@ -273,7 +273,7 @@ export function preloadAll() {
 const HUB_STATIC_URLS = [
   'data/hospitals-merged.json?v=8cc5610e0d',  // 機構總覽
   'data/nurse-ratio.json?v=01e06bc301',       // 三班護病比
-  'data/personnel-index.json?v=06162bccd0',            // 人力監控 picker
+  'data/personnel-index.json?v=f255d5bf10',            // 人力監控 picker
 ];
 
 /**
