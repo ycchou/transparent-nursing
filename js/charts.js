@@ -1,6 +1,6 @@
 // Chart.js 視覺化封裝
-import { C } from './theme.js?v=9af766fc74';
-import { CATEGORIES, isPlausible } from './config.js?v=9af766fc74';
+import { C } from './theme.js?v=f19dd0f48f';
+import { CATEGORIES, isPlausible } from './config.js?v=f19dd0f48f';
 
 const FONT_FAMILY = "'Noto Sans TC', 'Inter', sans-serif";
 const PALETTE = [C.primaryFill, C.success, C.dangerFill, C.warning, C.purple, C.accent, C.ink, C.inkSoft];
@@ -366,6 +366,54 @@ export function chartAtmosphereByCategory(canvas, rows) {
         x: baseOpts.scales.x,
         y: { ...baseOpts.scales.y, beginAtZero: true, max: 5,
              ticks: { ...baseOpts.scales.y.ticks, stepSize: 1 } },
+      },
+    }),
+  });
+}
+
+/**
+ * 勞動強度／職場安全：各類別選項占比（100% 堆疊橫條）。
+ * 這些是 10 類表單共通題，可以直接跨類別比較。選項依「好 → 差」排列，顏色由綠漸紅。
+ * 只算有作答的筆數（改版前的舊投稿沒有這些題目）；樣本少於 minN 的類別不畫，標「樣本不足」。
+ * @param {{ key: string, options: string[] }} field
+ */
+export const LABOR_MIN_N = 5;
+export function chartFieldByCategory(canvas, rows, field, minN = LABOR_MIN_N) {
+  destroyIfExists(canvas);
+  const ramp = [C.success, C.primaryFill, C.warning, C.dangerFill, C.dangerDeep];
+  const colorAt = (i, n) => ramp[n <= 1 ? 0 : Math.round((i * (ramp.length - 1)) / (n - 1))];
+
+  const cats = CATEGORIES.map((cat) => {
+    const answered = rows.filter((r) => r._category === cat.slug && field.options.includes(r[field.key]));
+    return { cat, n: answered.length, answered };
+  });
+  const labels = cats.map(({ cat, n }) => (n >= minN ? `${cat.name}（${n}）` : `${cat.name}（樣本不足）`));
+  const datasets = field.options.map((opt, i) => ({
+    label: opt,
+    data: cats.map(({ n, answered }) => (n >= minN
+      ? Math.round((answered.filter((r) => r[field.key] === opt).length / n) * 1000) / 10
+      : null)),
+    backgroundColor: colorAt(i, field.options.length),
+    borderWidth: 0,
+  }));
+
+  return new Chart(canvas, {
+    type: 'bar',
+    data: { labels, datasets },
+    options: freshOpts({
+      indexAxis: 'y',
+      plugins: {
+        ...baseOpts.plugins,
+        legend: { ...baseOpts.plugins.legend, position: 'bottom' },
+        tooltip: {
+          ...baseOpts.plugins.tooltip,
+          callbacks: { label: (ctx) => (ctx.raw == null ? null : `${ctx.dataset.label}：${ctx.raw}%`) },
+        },
+      },
+      scales: {
+        x: { ...baseOpts.scales.x, stacked: true, min: 0, max: 100,
+             ticks: { ...baseOpts.scales.x.ticks, callback: (v) => `${v}%` } },
+        y: { ...baseOpts.scales.y, stacked: true },
       },
     }),
   });

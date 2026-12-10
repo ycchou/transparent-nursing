@@ -224,26 +224,29 @@ export const SALARY_SECTION = [
     help: '例：自費健檢、員工旅遊補助、進修補助等' },
 ];
 
-// 整體評價（各科別完全相同）
+// 整體評價（各科別完全相同）。1-5 分一律由 1 排到 5（與其他量表題一致），並在說明標出兩端意思；
+// 這兩題是「5＝最好」，其他負擔／風險類量表是「5＝最重」，所以兩端文字一定要寫清楚。
 export const EVALUATION_SECTION = [
   { section: '整體評價' },
   { name: 'workAtmosphere', label: '工作環境氣氛 (1-5)', type: 'radio', required: true,
+    help: '1＝極差、5＝極佳',
     options: [
-      { value: '5', label: '5（極佳）' },
-      { value: '4', label: '4（良好）' },
-      { value: '3', label: '3（普通）' },
-      { value: '2', label: '2（稍差）' },
       { value: '1', label: '1（極差）' },
+      { value: '2', label: '2（稍差）' },
+      { value: '3', label: '3（普通）' },
+      { value: '4', label: '4（良好）' },
+      { value: '5', label: '5（極佳）' },
     ] },
   { name: 'promotion', label: '升遷與發展前景', type: 'radio', required: true,
     options: ['機會多', '普通', '難以升遷'] },
   { name: 'recommendIndex', label: '整體推薦指數 (1-5)', type: 'radio', required: true,
+    help: '1＝非常不推薦、5＝非常推薦',
     options: [
-      { value: '5', label: '5（非常推薦）' },
-      { value: '4', label: '4（推薦）' },
-      { value: '3', label: '3（保留）' },
-      { value: '2', label: '2（不推薦）' },
       { value: '1', label: '1（非常不推薦）' },
+      { value: '2', label: '2（不推薦）' },
+      { value: '3', label: '3（保留）' },
+      { value: '4', label: '4（推薦）' },
+      { value: '5', label: '5（非常推薦）' },
     ] },
   { name: 'comment', label: '個人短評', type: 'textarea', rows: 3,
     help: '可描述環境氣氛、需額外協助的非醫療事務等' },

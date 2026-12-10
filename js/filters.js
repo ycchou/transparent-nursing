@@ -1,12 +1,18 @@
 // 篩選器：縣市、機構類別、推薦指數、工時、加班費 + 機構名稱搜尋
-import { COMMON_FIELDS } from './config.js?v=9af766fc74';
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=9af766fc74';
-import { escapeHtml, isFieldBlocked } from './moderation.js?v=9af766fc74';
+import { COMMON_FIELDS } from './config.js?v=f19dd0f48f';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=f19dd0f48f';
+import { escapeHtml, isFieldBlocked } from './moderation.js?v=f19dd0f48f';
 
 const INSTITUTION_TYPES = ['醫學中心', '區域醫院', '地區醫院', '診所', '護理之家', '長照機構', '居護所', '其他'];
 const RECOMMEND_LABELS = { 5: '非常推薦', 4: '推薦', 3: '保留', 2: '不推薦', 1: '非常不推薦' };
 const OVERTIME_OPTIONS = ['一律給', '合理範圍給', '主管判斷', '一律不給'];
 const HOURS_OPTIONS    = ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'];
+
+// 勞動強度／職場安全的共通題（10 類表單都有），選項直接取自 config.js，表單改選項時自動跟上。
+// 改版前的舊投稿沒有這些題目 → 選了這類條件就只會留下新版投稿。
+export const LABOR_FILTER_KEYS = ['lateLeave', 'mealBreak', 'rosterChange', 'violenceFreq'];
+const LABOR_FILTER_TITLES = { lateLeave: '延遲下班', mealBreak: '可以吃飯嗎', rosterChange: '批班／刪人／換休', violenceFreq: '每月暴力事件' };
+const fieldOptions = (key) => COMMON_FIELDS.find((f) => f.key === key)?.options || [];
 
 // 台灣全部縣市，照地理位置排序（北 → 南 → 東 → 離島）
 const LOCATIONS = [
@@ -24,6 +30,7 @@ const defaultState = () => ({
   weeklyHours: new Set(),
   overtimePolicy: new Set(),
   recommendIndex: new Set(),
+  ...Object.fromEntries(LABOR_FILTER_KEYS.map((k) => [k, new Set()])),
 });
 
 export function createFilterState() {
@@ -51,6 +58,7 @@ export function renderFilters(container, state, onChange, rows = []) {
       ${chipGroup('weeklyHours', '每週工時', HOURS_OPTIONS, state)}
       ${chipGroup('overtimePolicy', '加班費合規', OVERTIME_OPTIONS, state)}
       ${chipGroup('recommendIndex', '推薦指數', [5, 4, 3, 2, 1], state, (v) => RECOMMEND_LABELS[v])}
+      ${LABOR_FILTER_KEYS.map((k) => chipGroup(k, LABOR_FILTER_TITLES[k], fieldOptions(k), state)).join('')}
 
       <button id="filter-reset" class="btn btn-ghost" style="width:100%;margin-top:8px;">清除全部條件</button>
     </div>
@@ -140,6 +148,9 @@ export function applyFilters(rows, state) {
     if (state.weeklyHours.size && !state.weeklyHours.has(r.weeklyHours)) return false;
     if (state.overtimePolicy.size && !state.overtimePolicy.has(r.overtimePolicy)) return false;
     if (state.recommendIndex.size && !state.recommendIndex.has(Number(r.recommendIndex))) return false;
+    for (const k of LABOR_FILTER_KEYS) {
+      if (state[k]?.size && !state[k].has(r[k])) return false;
+    }
     if (q) {
       // 序號比對：支援 "#42" / "42" / "#0042"，需完整等於該筆 _seq
       const seqQuery = q.replace(/^#/, '').trim();

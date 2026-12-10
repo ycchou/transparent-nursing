@@ -1,8 +1,8 @@
 // 一鍵產生單筆資料分享圖片（1080 × 1350，IG 4:5 直式）
-import { C, alpha } from './theme.js?v=9af766fc74';
-import { getCategory } from './config.js?v=9af766fc74';
-import { icon } from './icons.js?v=9af766fc74';
-import { escapeHtml, isBlocked, isFieldBlocked } from './moderation.js?v=9af766fc74';
+import { C, alpha } from './theme.js?v=f19dd0f48f';
+import { getCategory } from './config.js?v=f19dd0f48f';
+import { icon } from './icons.js?v=f19dd0f48f';
+import { escapeHtml, isBlocked, isFieldBlocked } from './moderation.js?v=f19dd0f48f';
 
 const KEY_LABELS = {
   // ICU
@@ -16,6 +16,8 @@ const KEY_LABELS = {
   hdRatio: 'HD 床護比',
   pdCount: 'PD 人數比',
   batchShift: '批班制度',
+  rosterChange: '批班／刪人／換休',
+  lateLeave: '延遲下班',
   onCallType: '值班型態',
   onCallPay: '值班費',
   // ER
@@ -64,10 +66,12 @@ const KEY_LABELS = {
   workAtmosphere: '工作氣氛',
 };
 
-// 各類別在分享卡上要呈現的 5 個關鍵欄位
+// 各類別在分享卡上要呈現的 5 個關鍵欄位。
+// 「新|舊」表示改版前後的對應欄位：優先顯示新欄位，舊投稿沒有新欄位時改顯示舊欄位。
+// 欄位須存在於該類別表單（或為舊欄位），tools/check-form-fields.mjs 會在 CI 檢查。
 const SHARE_FIELDS = {
-  icu:        ['icuType',     'dayShiftRatio', 'nightShiftRatio', 'weeklyHours', 'overtimePolicy'],
-  dialysis:   ['dialysisType','hdRatio',       'batchShift',      'weeklyHours', 'overtimePolicy'],
+  icu:        ['dayShiftRatio', 'nightShiftRatio', 'lateLeave|icuType', 'weeklyHours', 'overtimePolicy'],
+  dialysis:   ['dialysisType','hdRatio',       'rosterChange|batchShift', 'weeklyHours', 'overtimePolicy'],
   er:         ['erLevel',     'criticalRatio', 'violenceFreq',    'weeklyHours', 'overtimePolicy'],
   ward:       ['wardType',    'dayShiftRatio', 'nightShiftRatio', 'leaderSupport','weeklyHours'],
   psych:      ['psychType',   'dayShiftRatio', 'nightShiftRatio', 'violenceFreq', 'weeklyHours'],
@@ -75,7 +79,7 @@ const SHARE_FIELDS = {
   clinic:     ['clinicSpecialty', 'clinicScale', 'dailyPatients', 'weeklyHours', 'overtimePolicy'],
   or:         ['orSpecialty', 'orRole',        'dailyCases',      'weeklyHours', 'overtimePolicy'],
   special:    ['specialType', 'dailyCases',    'onCallRequired',  'weeklyHours', 'overtimePolicy'],
-  other:      ['workplaceType','scheduleSystem','violenceRisk',   'weeklyHours', 'overtimePolicy'],
+  other:      ['workplaceType','scheduleSystem','lateLeave|violenceRisk', 'weeklyHours', 'overtimePolicy'],
 };
 
 const REC_LABEL = { 5: '非常推薦', 4: '推薦', 3: '保留', 2: '不推薦', 1: '非常不推薦' };
@@ -104,12 +108,16 @@ function buildShareCardHTML(row) {
   const commentText = truncateComment(shareComment);
   const commentTruncated = shareComment && shareComment.length > MAX_COMMENT_LENGTH;
 
-  const dataRows = fields.map((k, i) => `
+  const dataRows = fields.map((spec, i) => {
+    const alts = spec.split('|');
+    const k = alts.find((x) => row[x]) || alts[0];
+    return `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 0;${i === fields.length - 1 ? '' : `border-bottom:1px solid ${C.border};`}">
       <span style="color:${C.muted};font-size:28px;letter-spacing:0.01em;">${KEY_LABELS[k] || k}</span>
       <span style="color:${C.ink};font-weight:600;font-size:30px;">${escapeHtml(row[k] || '—')}</span>
     </div>
-  `).join('');
+  `;
+  }).join('');
 
   const subtitle = [row.institutionType, row.location, row.jobTitle]
     .filter(Boolean).map(escapeHtml).join(' · ');

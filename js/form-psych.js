@@ -1,7 +1,7 @@
 // 精神科自建表單：只定義精神科專屬區塊，其餘（機構基本資料 / 輪班別與津貼（病房版）/ 人力與支援 /
 // 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
 
-import { initDepartmentForm } from './form-engine.js?v=9af766fc74';
+import { initDepartmentForm } from './form-engine.js?v=f19dd0f48f';
 import {
   buildInstitutionSection,
   WARD_SHIFT_SECTION,
@@ -13,7 +13,7 @@ import {
   scale,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=9af766fc74';
+} from './form-sections.js?v=f19dd0f48f';
 
 // 護病比刻度：與病房相同（WARD_RATIO，拆「常態」「最忙時」），
 // 另加「無此班別」給日間照護等沒有小夜／大夜的單位。

@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=9af766fc74';
-import { csvUrlFor } from './env.js?v=9af766fc74';
+import { C } from './theme.js?v=f19dd0f48f';
+import { csvUrlFor } from './env.js?v=f19dd0f48f';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -85,6 +85,7 @@ export const CATEGORIES = [
     icon: 'bed',
     csvUrlMock: 'data/mock/ward.csv',
     formUrl: 'participate-ward.html',
+    formMinutes: 5,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'wardType', label: '病房類型', type: 'enum',
@@ -126,6 +127,7 @@ export const CATEGORIES = [
     icon: 'activity',
     csvUrlMock: 'data/mock/icu.csv',
     formUrl: 'participate-icu.html',
+    formMinutes: 5,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'bedbathFreq', label: 'Bedbath 頻率', type: 'enum',
@@ -144,6 +146,7 @@ export const CATEGORIES = [
       { key: 'eveningAllowancePack', label: '小夜津貼/班(包班)', type: 'string' },
       { key: 'nightAllowanceNonPack', label: '大夜津貼/班(非包班)', type: 'string' },
       { key: 'nightAllowancePack', label: '大夜津貼/班(包班)', type: 'string' },
+      { key: 'hasOnCall', label: 'on call 班', type: 'enum', options: ['是', '否'] },
       { key: 'dailyOvertime', label: '每日平均加班時間', type: 'enum',
         options: ['無', '1 小時內', '1-2 小時', '2-3 小時', '4 小時'] },
       { key: 'icuTrainingRequired', label: '硬性規定 ICU Training', type: 'enum',
@@ -166,6 +169,7 @@ export const CATEGORIES = [
     icon: 'siren',
     csvUrlMock: 'data/mock/er.csv',
     formUrl: 'participate-er.html',
+    formMinutes: 6,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'erLevel', label: '急救責任醫院等級', type: 'enum',
@@ -214,6 +218,7 @@ export const CATEGORIES = [
     icon: 'scissors',
     csvUrlMock: 'data/mock/or.csv',
     formUrl: 'participate-or.html',
+    formMinutes: 5,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'orRole', label: '工作角色', type: 'multi' },
@@ -269,6 +274,7 @@ export const CATEGORIES = [
     icon: 'calendar-check',
     csvUrlMock: 'data/mock/outpatient.csv',
     formUrl: 'participate-outpatient.html',
+    formMinutes: 4,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'clinicType', label: '門診類型', type: 'string' },
@@ -303,6 +309,7 @@ export const CATEGORIES = [
     icon: 'building',
     csvUrlMock: 'data/mock/clinic.csv',
     formUrl: 'participate-clinic.html',
+    formMinutes: 5,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'clinicSpecialty', label: '診所科別', type: 'enum',
@@ -342,6 +349,7 @@ export const CATEGORIES = [
     icon: 'droplet',
     csvUrlMock: 'data/mock/dialysis.csv',
     formUrl: 'participate-dialysis.html',
+    formMinutes: 4,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'dialysisType', label: '透析類別', type: 'enum',
@@ -369,6 +377,7 @@ export const CATEGORIES = [
     icon: 'brain',
     csvUrlMock: 'data/mock/psych.csv',
     formUrl: 'participate-psych.html',
+    formMinutes: 6,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'psychHospitalKind', label: '醫院屬性', type: 'enum',
@@ -423,6 +432,7 @@ export const CATEGORIES = [
     icon: 'zap',
     csvUrlMock: 'data/mock/special.csv',
     formUrl: 'participate-special.html',
+    formMinutes: 5,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'specialType', label: '單位類型', type: 'enum',
@@ -471,6 +481,7 @@ export const CATEGORIES = [
     icon: 'briefcase-medical',
     csvUrlMock: 'data/mock/other.csv',
     formUrl: 'participate-other.html',
+    formMinutes: 4,   // 預估填寫分鐘數，tools/check-form-fields.mjs 依題數核對
     formStatus: 'live',
     specificFields: [
       { key: 'workplaceType', label: '職場類型', type: 'enum',

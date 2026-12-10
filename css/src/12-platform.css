@@ -16,6 +16,15 @@
 .form-status-live   { background: rgba(6,167,125,0.15); color: var(--success-text); }
 .form-status-soon   { background: var(--border-soft);   color: var(--muted); }
 
+/* 預估填寫時間（config.js formMinutes） */
+.form-card .form-minutes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: -4px 0 8px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
 .form-card .form-cta {
   margin-top: auto;
   padding-top: 20px;

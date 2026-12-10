@@ -31,7 +31,8 @@ export function clearContributed() {
 // slug 是上方分頁選的工作場域，'all' 代表全部、其他值代表特定場域 — 也算縮小範圍。
 // 每個獨立維度算 1 個篩選項目（同一個 chip 群組內勾多個算 1）。
 
-const CHIP_GROUPS = ['location', 'institutionType', 'weeklyHours', 'overtimePolicy', 'recommendIndex'];
+const CHIP_GROUPS = ['location', 'institutionType', 'weeklyHours', 'overtimePolicy', 'recommendIndex',
+  'lateLeave', 'mealBreak', 'rosterChange', 'violenceFreq'];
 
 export function countActiveFilters(filterState, slug) {
   let n = 0;

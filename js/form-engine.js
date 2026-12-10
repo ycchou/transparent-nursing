@@ -2,16 +2,16 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=9af766fc74';
-import { renderIcons, icon } from './icons.js?v=9af766fc74';
-import { markContributed } from './contribution-gate.js?v=9af766fc74';
+import { mountLayout } from './components.js?v=f19dd0f48f';
+import { renderIcons, icon } from './icons.js?v=f19dd0f48f';
+import { markContributed } from './contribution-gate.js?v=f19dd0f48f';
 
-import { showToast } from './toast.js?v=9af766fc74';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=9af766fc74';
-import { notePwaIntent } from './pwa-prompt.js?v=9af766fc74';
-import { markSubmitted } from './fresh-data.js?v=9af766fc74';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=9af766fc74';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=9af766fc74';
+import { showToast } from './toast.js?v=f19dd0f48f';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=f19dd0f48f';
+import { notePwaIntent } from './pwa-prompt.js?v=f19dd0f48f';
+import { markSubmitted } from './fresh-data.js?v=f19dd0f48f';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=f19dd0f48f';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=f19dd0f48f';
 import {
   generateCaptcha,
   attachCaptcha,
@@ -21,7 +21,7 @@ import {
   turnstileToken,
   resetTurnstile,
   TURNSTILE_REPLACES_LOCAL_CAPTCHA,
-} from './form-captcha.js?v=9af766fc74';
+} from './form-captcha.js?v=f19dd0f48f';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -310,6 +310,59 @@ function attachNumberHints(root) {
     input.closest('.dform-field')?.classList.remove('has-error');
     input.focus();
   });
+}
+
+// ===== 填寫進度（表單頂端固定列）=====
+// 顯示「第 3／9 區・勞動強度」與「必填 12／25」＋進度條。表單動輒 35～56 題，手機上一路往下捲
+// 看不到終點容易中途放棄；有進度可看，才知道還剩多少。
+// 必填只算目前顯示的題目（條件題沒出現就不算）；目前所在分區＝標題已捲過畫面上方 35% 的最後一區。
+function attachProgress() {
+  const fieldsRoot = document.getElementById('dform-fields');
+  if (!fieldsRoot || document.querySelector('.dform-progress')) return;
+  const sections = [...fieldsRoot.querySelectorAll('.dform-section')];
+  const bar = document.createElement('div');
+  bar.className = 'dform-progress';
+  bar.innerHTML = `
+    <div class="dform-progress-row">
+      <span class="dform-progress-sec"></span>
+      <span class="dform-progress-count"></span>
+    </div>
+    <div class="dform-progress-track" role="progressbar" aria-label="必填完成度" aria-valuemin="0" aria-valuemax="100">
+      <div class="dform-progress-fill"></div>
+    </div>`;
+  fieldsRoot.before(bar);
+  const secEl = bar.querySelector('.dform-progress-sec');
+  const countEl = bar.querySelector('.dform-progress-count');
+  const trackEl = bar.querySelector('.dform-progress-track');
+  const fillEl = bar.querySelector('.dform-progress-fill');
+
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const data = serializeForm();
+    const req = SCHEMA.filter((f) => !f.section && f.required && isShown(f));
+    const done = req.filter((f) => {
+      const v = data[f.name];
+      return Array.isArray(v) ? v.length > 0 : String(v ?? '').trim() !== '';
+    }).length;
+    const pct = req.length ? Math.round((done / req.length) * 100) : 0;
+    countEl.textContent = `必填 ${done}／${req.length}`;
+    fillEl.style.width = `${pct}%`;
+    trackEl.setAttribute('aria-valuenow', String(pct));
+    bar.classList.toggle('is-complete', req.length > 0 && done === req.length);
+
+    const line = window.innerHeight * 0.35;
+    let idx = 0;
+    sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top < line) idx = i; });
+    const title = sections[idx]?.querySelector('.dform-section-title')?.textContent.trim() || '';
+    secEl.textContent = sections.length ? `第 ${idx + 1}／${sections.length} 區${title ? `・${title}` : ''}` : '';
+  };
+  const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+  fieldsRoot.addEventListener('input', schedule);
+  fieldsRoot.addEventListener('change', schedule);
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  update();
 }
 
 // ===== 條件題 =====
@@ -847,6 +900,7 @@ export function initDepartmentForm({ schema, draftKey, slug = '', submitEndpoint
   renderForm();
   restoreDraftIfAny();
   updateAllNumberHints();   // 草稿還原後，數字欄的換算與提醒也要顯示
+  attachProgress();         // 草稿還原後才算，進度一開始就正確
   attachDraftAutosave();
   attachInstitutionAutocomplete();
   attachCaptcha();

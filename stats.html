@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
   <!-- 軟鎖總開關（js/gate.js）：鎖定期非公開頁導向 coming-soon -->
-  <script src="./js/gate.js?v=9af766fc74"></script>
-  <script src="./js/shell.js?v=9af766fc74"></script>
+  <script src="./js/gate.js?v=f19dd0f48f"></script>
+  <script src="./js/shell.js?v=f19dd0f48f"></script>
 
   <!-- SEO -->
   <title>統計摘要 — 護理職場透明化運動</title>
@@ -49,23 +49,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=800673f4be" />
+  <link rel="stylesheet" href="css/styles.css?v=180f183b8b" />
 
     <!-- modulepreload：平行載入 ES module 鏈（首次造訪快 30-50%） -->
-  <link rel="modulepreload" href="./js/charts.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/components.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/config.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/data-loader.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/env.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/fresh-data.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/icons.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/official-stats.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/pwa-prompt.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/scroll-hint.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/sheet-fetch.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/theme.js?v=9af766fc74" />
-  <link rel="modulepreload" href="./js/toast.js?v=9af766fc74" />
+  <link rel="modulepreload" href="./js/charts.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/components.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/config.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/data-loader.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/env.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/fresh-data.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/icons.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/official-stats.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/pwa-prompt.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/scroll-hint.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/sheet-fetch.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/theme.js?v=f19dd0f48f" />
+  <link rel="modulepreload" href="./js/toast.js?v=f19dd0f48f" />
 
   <!-- JSON-LD Structured Data：官方參考數據四份資料集 -->
   <script type="application/ld+json">
@@ -325,6 +325,18 @@
           <div class="chart-canvas-wrap"><canvas id="chart-salary"></canvas></div>
           <div id="salary-stats" class="salary-stats"></div>
         </div>
+      </div>
+
+      <!-- 勞動強度與職場安全：10 類表單共通題，跨類別比較（js/charts.js chartFieldByCategory） -->
+      <div class="chart-card" style="margin-top:24px;">
+        <div class="chart-card-header">
+          <div>
+            <h3>勞動強度與職場安全：各類別比較</h3>
+            <div class="chart-sub">10 類表單都問的題目，可直接跨類別比較。綠色較好、紅色較差；括號內為作答筆數，少於 5 筆不顯示。不受上方「工作場域」篩選影響。</div>
+          </div>
+        </div>
+        <div class="filter-options" id="labor-field-chips" style="margin:4px 0 12px;"></div>
+        <div class="chart-canvas-wrap" style="height:460px;"><canvas id="chart-labor"></canvas></div>
       </div>
 
     </div>
@@ -707,18 +719,18 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
   <script type="module">
-    import { CATEGORIES } from './js/config.js?v=9af766fc74';
-    import { mountLayout } from './js/components.js?v=9af766fc74';
-    import { renderIcons } from './js/icons.js?v=9af766fc74';
-    import { loadAll, startAutoRefresh } from './js/data-loader.js?v=9af766fc74';
+    import { CATEGORIES } from './js/config.js?v=f19dd0f48f';
+    import { mountLayout } from './js/components.js?v=f19dd0f48f';
+    import { renderIcons } from './js/icons.js?v=f19dd0f48f';
+    import { loadAll, startAutoRefresh } from './js/data-loader.js?v=f19dd0f48f';
     import {
       chartCategoryDistribution, chartInstitutionStacked, chartHoursHistogram,
       chartOvertimePolicy, chartRecommend, chartAtmosphereByCategory,
-      chartLocationDistribution, chartSalaryDistribution,
-    } from './js/charts.js?v=9af766fc74';
+      chartLocationDistribution, chartSalaryDistribution, chartFieldByCategory,
+    } from './js/charts.js?v=f19dd0f48f';
     import {
       renderOfficialSourceA, renderOfficialSourceB, renderOfficialSourceC, renderOfficialSourceD,
-    } from './js/official-stats.js?v=9af766fc74';
+    } from './js/official-stats.js?v=f19dd0f48f';
 
     mountLayout();
     renderIcons();
@@ -781,7 +793,41 @@
     // 機構類別（與 filters.js / 表格一致）
     const INSTITUTION_TYPES = ['醫學中心', '區域醫院', '地區醫院', '診所', '護理之家', '長照機構', '居護所', '其他'];
 
-    const state = { category: 'all', institutionType: 'all', location: 'all', rows: [] };
+    const state = { category: 'all', institutionType: 'all', location: 'all', rows: [], laborField: 'lateLeave' };
+
+    // 勞動強度／職場安全比較圖可切換的題目；選項依「好 → 差」排列（決定綠→紅的顏色順序）
+    const LABOR_FIELDS = [
+      { key: 'lateLeave',        name: '延遲下班',     options: ['基本不用', '30 分鐘', '60 分鐘', '90 分鐘', '120 分鐘以上'] },
+      { key: 'earlyArrival',     name: '提早到班',     options: ['基本不用', '15 分鐘', '30 分鐘', '60 分鐘'] },
+      { key: 'mealBreak',        name: '可以吃飯嗎',   options: ['通常可以', '不一定', '通常不行'] },
+      { key: 'rosterChange',     name: '批班／刪人／換休', options: ['不會', '會，但詢問意願', '會，但不詢問意見'] },
+      { key: 'leaveRequestDays', name: '每月預假天數', options: ['6 天以上', '4-5 天', '3 天內'] },
+      { key: 'rosterNotice',     name: '多久前出班表', options: ['兩週前', '一週前', '快到才出'] },
+      { key: 'violenceFreq',     name: '暴力事件頻率', options: ['完全沒有', '1-5 次', '6-10 次', '11-20 次', '幾乎每天'] },
+      { key: 'securitySupport',  name: '警衛協助',     options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
+      { key: 'postIncidentSupport', name: '暴力事件後支持', options: ['非常完善', '良好', '普通', '不太足夠', '非常不足'] },
+    ];
+    const laborChipsEl = document.getElementById('labor-field-chips');
+    function renderLaborChips() {
+      laborChipsEl.innerHTML = LABOR_FIELDS.map((f) =>
+        `<span class="filter-chip ${state.laborField === f.key ? 'active' : ''}" data-key="${f.key}">${f.name}</span>`
+      ).join('');
+      laborChipsEl.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          state.laborField = chip.dataset.key;
+          renderLaborChips();
+          renderLaborChart();
+        });
+      });
+    }
+    // 跨類別比較：只套用機構類別、地點篩選（工作場域篩選會讓其他類別消失，就沒得比了）
+    function renderLaborChart() {
+      let rs = state.rows;
+      if (state.institutionType !== 'all') rs = rs.filter((r) => r.institutionType === state.institutionType);
+      if (state.location !== 'all') rs = rs.filter((r) => r.location === state.location);
+      const field = LABOR_FIELDS.find((f) => f.key === state.laborField) || LABOR_FIELDS[0];
+      chartFieldByCategory(document.getElementById('chart-labor'), rs, field);
+    }
 
     const catFilterEl  = document.getElementById('stat-cat-filter');
     const instFilterEl = document.getElementById('stat-inst-filter');
@@ -881,6 +927,7 @@
       chartAtmosphereByCategory(document.getElementById('chart-atmosphere'), state.rows /* 永遠跨類別 */);
       chartLocationDistribution(document.getElementById('chart-location'), rs);
       chartSalaryDistribution(document.getElementById('chart-salary'), rs, document.getElementById('salary-stats'));
+      renderLaborChart();
     }
 
     try {
@@ -888,6 +935,7 @@
       renderCatFilter();
       renderInstFilter();
       renderLocFilter();
+      renderLaborChips();
       renderAll();
       // 每 10 分鐘背景靜默刷新 — 只更新 cache、不重畫當前畫面
       startAutoRefresh();

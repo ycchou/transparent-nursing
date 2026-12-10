@@ -1031,3 +1031,46 @@ body.dform-thanks-open { overflow: hidden; }
   cursor: pointer;
 }
 .dform-num-fix:hover { background: var(--tint-warning); }
+
+/* 填寫進度：表單頂端固定列（js/form-engine.js attachProgress）；黏在固定頁首下方，表單結束就跟著捲走 */
+.dform-progress {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  margin: 0 0 20px;
+  padding: 8px 0 10px;
+  background: var(--warm);
+  border-bottom: 1px solid var(--border-soft);
+}
+.dform-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+.dform-progress-sec {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+  font-weight: 600;
+}
+.dform-progress-count { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.dform-progress-track {
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--border-soft);
+  overflow: hidden;
+}
+.dform-progress-fill {
+  height: 100%;
+  width: 0;
+  background: var(--primary);
+  transition: width 0.25s ease;
+}
+.dform-progress.is-complete .dform-progress-fill { background: var(--success); }
+.dform-progress.is-complete .dform-progress-count { color: var(--success-text); font-weight: 600; }

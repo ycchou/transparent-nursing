@@ -1,7 +1,7 @@
 // 病房自建表單：只定義病房專屬區塊，其餘（機構基本資料 / 輪班別與津貼 /
 // 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
 
-import { initDepartmentForm } from './form-engine.js?v=9af766fc74';
+import { initDepartmentForm } from './form-engine.js?v=f19dd0f48f';
 import {
   buildInstitutionSection,
   WARD_SHIFT_SECTION,
@@ -12,7 +12,7 @@ import {
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=9af766fc74';
+} from './form-sections.js?v=f19dd0f48f';
 
 // 護病比刻度（WARD_RATIO）、班別與 on call、非護理人力、新人訓練皆與精神科共用，定義在 form-sections.js。
 
