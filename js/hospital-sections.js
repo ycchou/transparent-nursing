@@ -1,7 +1,7 @@
 // hospital-sections.js — 機構總覽頁五個分頁的內容：三班護病比、財務概況、人力監控、分享平台、違規紀錄（含違規詳情彈窗）。
-import { icon, renderIcons } from './icons.js?v=dd187b9df3';
-import { getShort } from './hospital-shortname.js?v=dd187b9df3';
-import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=dd187b9df3';
+import { icon, renderIcons } from './icons.js?v=9af766fc74';
+import { getShort } from './hospital-shortname.js?v=9af766fc74';
+import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=9af766fc74';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -9,11 +9,11 @@ import {
   shiftStatus,
   classifyHospital,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=dd187b9df3';
+} from './nurse-ratio-view.js?v=9af766fc74';
 
-import { renderKpiStrip } from './stats-kpi.js?v=dd187b9df3';
-import { renderTable, showDetailModal } from './table.js?v=dd187b9df3';
-import { hasContributed } from './contribution-gate.js?v=dd187b9df3';
+import { renderKpiStrip } from './stats-kpi.js?v=9af766fc74';
+import { renderTable, showDetailModal } from './table.js?v=9af766fc74';
+import { hasContributed } from './contribution-gate.js?v=9af766fc74';
 
 import {
   loadFinancialsHospital,
@@ -22,23 +22,24 @@ import {
   formatRocYear as finRocYear,
   renderFinancialTrendChart,
   signClass as finSignClass,
-} from './financials-view.js?v=dd187b9df3';
-import { levelSlug } from './picker-filters.js?v=dd187b9df3';
-import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=dd187b9df3';
+} from './financials-view.js?v=9af766fc74';
+import { levelSlug } from './picker-filters.js?v=9af766fc74';
+import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=9af766fc74';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=9af766fc74';
 import {
   loadPersonnelHospital,
   ensurePersonnelIndex,
   renderStaffChart as renderPmStaffChart,
   renderBedChart as renderPmBedChart,
   latestMonthTable,
-} from './personnel-view.js?v=dd187b9df3';
-import { renderBedFacilities } from './beds-view.js?v=dd187b9df3';
+} from './personnel-view.js?v=9af766fc74';
+import { renderBedFacilities } from './beds-view.js?v=9af766fc74';
 
-import { fineToWan, formatROCDate } from './records-format.js?v=dd187b9df3';
-import { skeletonRows } from './skeleton.js?v=dd187b9df3';
-import { escapeHtml } from './moderation.js?v=dd187b9df3';
+import { fineToWan, formatROCDate } from './records-format.js?v=9af766fc74';
+import { skeletonRows } from './skeleton.js?v=9af766fc74';
+import { escapeHtml } from './moderation.js?v=9af766fc74';
 
-import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=dd187b9df3';
+import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=9af766fc74';
 
 // 共用院區頁簽：多院區時以 .tabs 頁簽切換，內容區惰性重繪（重用 css .tabs/.tab）。
 // tabs: [{ label, data }]；renderPanel(data, panelEl) 每次切換都重畫（圖表用新 canvas）。
@@ -99,8 +100,9 @@ export function renderNurseSection(code, hosp) {
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
         ${lvBadge}
         <span class="nurse-compliance-badge nurse-compliance-${cls}">${meta.label}</span>
-        <span style="color:var(--muted);font-size:0.82rem;">${latestMonth ? formatRocMonth(latestMonth) : ''}</span>
+        <span style="color:var(--muted);font-size:0.82rem;">${latestMonth ? formatRocMonth(latestMonth) : ''}${latestMonth && unreliableReason(b, latestMonth) ? '（僅供參考）' : ''}</span>
       </div>
+      ${nurseRatioNoteHtml(b)}
       <div class="grid grid-3">
         ${kpi(latest.day, '白班護病比', std.day)}
         ${kpi(latest.eve, '小夜班護病比', std.eve)}

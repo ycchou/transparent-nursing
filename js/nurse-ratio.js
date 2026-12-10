@@ -6,8 +6,9 @@
 //     hospitals: [{ id, name, level, history: { "11207": {day, eve, night} } }]
 //   }
 
-import { renderIcons } from './icons.js?v=dd187b9df3';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=dd187b9df3';
+import { renderIcons } from './icons.js?v=9af766fc74';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=9af766fc74';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=9af766fc74';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -15,10 +16,10 @@ import {
   shiftStatus,
   classifyHospital as classifyHospitalView,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=dd187b9df3';
-import { skeletonRows } from './skeleton.js?v=dd187b9df3';
-import { escapeHtml } from './moderation.js?v=dd187b9df3';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=dd187b9df3';
+} from './nurse-ratio-view.js?v=9af766fc74';
+import { skeletonRows } from './skeleton.js?v=9af766fc74';
+import { escapeHtml } from './moderation.js?v=9af766fc74';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=9af766fc74';
 
 const DATA_URL = 'data/nurse-ratio.json?v=01e06bc301';
 
@@ -241,9 +242,18 @@ function renderDetail(hosp) {
     el.innerHTML = `<span class="${cls}">${val.toFixed(1)}</span>`;
   };
   const kpiLabel = latestMonth ? formatRocMonth(latestMonth) : '';
-  document.getElementById('kpi-day-label').textContent = `${kpiLabel} 白班護病比`;
-  document.getElementById('kpi-eve-label').textContent = `${kpiLabel} 小夜班護病比`;
-  document.getElementById('kpi-night-label').textContent = `${kpiLabel} 大夜班護病比`;
+  const kpiNote = latestMonth && unreliableReason(hosp, latestMonth) ? '（僅供參考）' : '';
+  document.getElementById('kpi-day-label').textContent = `${kpiLabel} 白班護病比${kpiNote}`;
+  document.getElementById('kpi-eve-label').textContent = `${kpiLabel} 小夜班護病比${kpiNote}`;
+  document.getElementById('kpi-night-label').textContent = `${kpiLabel} 大夜班護病比${kpiNote}`;
+
+  // 個別醫院註記（整修停床等，見 nurse-ratio-notes.js）
+  const noteEl = document.getElementById('hosp-note');
+  if (noteEl) {
+    noteEl.innerHTML = nurseRatioNoteHtml(hosp);
+    noteEl.hidden = !noteEl.innerHTML;
+    if (!noteEl.hidden) renderIcons();
+  }
   setKpi('kpi-day', latest.day, std.day);
   setKpi('kpi-eve', latest.eve, std.eve);
   setKpi('kpi-night', latest.night, std.night);

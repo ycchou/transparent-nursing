@@ -1,4 +1,5 @@
-import { C, alpha } from './theme.js?v=dd187b9df3';
+import { C, alpha } from './theme.js?v=9af766fc74';
+import { unreliableReason } from './nurse-ratio-notes.js?v=9af766fc74';
 // 三班護病比・共用視圖工具
 //
 // 從 nurse-ratio.js 抽出，供護病比頁與單一機構整合頁（hospital.js）共用：
@@ -54,10 +55,12 @@ export function classifyHospital(hosp, months) {
   const std = STANDARDS[hosp.level];
   if (!std) return 'N';
   let latest = null;
+  let latestMonth = null;
   for (let i = months.length - 1; i >= 0; i--) {
-    if (hosp.history[months[i]]) { latest = hosp.history[months[i]]; break; }
+    if (hosp.history[months[i]]) { latest = hosp.history[months[i]]; latestMonth = months[i]; break; }
   }
   if (!latest) return 'N';
+  if (unreliableReason(hosp, latestMonth)) return 'N';   // 占床率極低等特殊月份不據以判定達標（見 nurse-ratio-notes.js）
   const statuses = [
     shiftStatus(latest.day, std.day),
     shiftStatus(latest.eve, std.eve),
@@ -167,6 +170,10 @@ export function renderNurseChart(canvas, hosp, months) {
             label: (ctx) => {
               const v = ctx.parsed.y;
               return v == null ? null : `${ctx.dataset.label}: ${v.toFixed(1)}`;
+            },
+            footer: (items) => {
+              const why = items.length ? unreliableReason(hosp, months[items[0].dataIndex]) : '';
+              return why ? `⚠ ${why}` : '';
             },
           },
         },

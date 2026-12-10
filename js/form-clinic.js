@@ -1,14 +1,14 @@
 // 診所自建表單：只定義診所專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=dd187b9df3';
+import { initDepartmentForm } from './form-engine.js?v=9af766fc74';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=dd187b9df3';
+} from './form-sections.js?v=9af766fc74';
 
 // 診所科別（含醫美、洗腎診所等——皆為獨立基層診所）
 const CLINIC_SPECIALTIES = [

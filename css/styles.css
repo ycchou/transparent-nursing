@@ -5709,6 +5709,22 @@ body.g2g-modal-open { overflow: hidden; }
 @media (max-width: 768px) {
   .bf-groups { grid-template-columns: 1fr; }
 }
+
+/* 三班護病比：個別醫院註記（整修停床等，js/nurse-ratio-notes.js） */
+.nurse-note {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--warning);
+  background: var(--tint-warning);
+  color: var(--ink);
+  font-size: var(--fs-body-sm);
+  line-height: 1.6;
+}
+.nurse-note .ico-inline { flex-shrink: 0; margin-top: 3px; color: var(--warning-text); }
 /* ============================================================
    觸控目標 — 觸控裝置上所有可點元素至少 44×44（WCAG 2.5.5 / Apple HIG）
    外觀尺寸盡量不變，靠 min-height 或 ::after 擴大可點範圍
