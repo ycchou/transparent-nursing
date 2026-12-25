@@ -2,7 +2,7 @@
 // 證照公假公費 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 開刀房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
 
-import { initDepartmentForm } from './form-engine.js?v=dbf1505dac';
+import { initDepartmentForm } from './form-engine.js?v=96596ef298';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -14,7 +14,7 @@ import {
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=dbf1505dac';
+} from './form-sections.js?v=96596ef298';
 
 // 值班型態：三班輪值或白班＋輪值夜間刀，才問小夜／大夜津貼
 const OR_SHIFTS = ['固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班', '其他'];
@@ -46,7 +46,7 @@ const OR_FORM_SCHEMA = [
     options: ['1 刷手＋1 流動', '只有 1 位刷手，兼流動', '1 位流動同時顧 2 間以上', '其他'],
     help: '一般刀的平常配置；大刀加派人力請看下一題' },
   { name: 'bigCaseScrub', label: '大刀會加派第 2 位刷手嗎', type: 'radio',
-    options: ['通常會', '看情況', '不會'] },
+    options: ['通常會', '看情況', '不會', '無大刀'] },
   { name: 'crossSpecialty', label: '是否需要跨科輪刀', type: 'radio',
     options: ['固定科別', '跨 2-3 科', '全科都要會'] },
   { name: 'assistSurgery', label: '是否需在手術中擔任助手（拉鉤、縫合等）', type: 'radio',
