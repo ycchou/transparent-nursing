@@ -37,7 +37,7 @@ const MAX_LINKS = 0;             // 自由文字允許的連結數（廣告多�
 // ─────────────────────────────────────────────────────────────────────────────
 const ALLOWED_FIELDS = new Set([
   'category', 'adminBurden', 'advancedTherapyTraining', 'annualBonus', 'annualLeave',
- 'annualSalary', 'batchShift', 'bedbathFreq', 'bedCount', 'careDifficulty', 'certRequired',
+ 'annualSalary', 'batchShift', 'bedbathFreq', 'bigCaseScrub', 'bedCount', 'careDifficulty', 'certRequired',
  'clinicDuties', 'clinicOvertimeWeekly', 'clinicPayerType', 'clinicReason', 'clinicScale',
  'clinicShift', 'clinicSpecialty', 'splitShiftDays', 'splitShiftFreedom', 'splitShiftGap', 'clinicsPerNurse', 'clinicType', 'comment', 'criticalRatio',
  'dailyCases', 'dailyOvertime', 'dailyPatients', 'dayPeakRatio', 'dayShiftRatio',

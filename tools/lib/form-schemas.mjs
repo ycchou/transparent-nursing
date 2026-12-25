@@ -34,6 +34,7 @@ export async function loadFormSchemas() {
         name: f.name, type: f.type, required: !!f.required,
         options: (f.options || []).map((o) => (typeof o === 'string' ? o : o.value)),
         ...(f.showIf ? { showIf: f.showIf } : {}),
+        ...(f.exclusive ? { exclusive: f.exclusive } : {}),
         ...(f.min != null ? { min: f.min } : {}), ...(f.max != null ? { max: f.max } : {}),
       }));
   }

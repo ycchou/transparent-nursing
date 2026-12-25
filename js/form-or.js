@@ -2,7 +2,7 @@
 // 證照公假公費 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 手術房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
 
-import { initDepartmentForm } from './form-engine.js?v=727004750c';
+import { initDepartmentForm } from './form-engine.js?v=3915f4be5f';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -14,7 +14,7 @@ import {
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=727004750c';
+} from './form-sections.js?v=3915f4be5f';
 
 // 值班型態：三班輪值或白班＋輪值夜間刀，才問小夜／大夜津貼
 const OR_SHIFTS = ['固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班', '其他'];
@@ -33,8 +33,9 @@ const OR_FORM_SCHEMA = [
   { name: 'orRole', label: '主要工作角色', type: 'checkbox', required: true,
     options: ['刷手', '流動', '恢復室', '麻醉護理'], help: '可複選' },
   { name: 'orSpecialty', label: '主要負責的科別', type: 'checkbox', required: true,
-    options: ['一般外科', '心臟外科', '神經外科', '骨科', '婦產', '泌尿', '整形外科', '兒外', '眼科', '耳鼻喉', '移植', '其他'],
-    help: '可複選' },
+    exclusive: ['不分科別'],
+    options: ['不分科別', '一般外科', '心臟外科', '神經外科', '骨科', '婦產', '泌尿', '整形外科', '兒外', '眼科', '耳鼻喉', '移植', '其他'],
+    help: '可複選；沒有分科、哪科都跟的話選「不分科別」' },
   { name: 'roomCount', label: '手術室間數', type: 'radio',
     options: ['5 間以下', '6-10 間', '11-20 間', '21 間以上', '不清楚'] },
   { name: 'dailyCases', label: '全院每日平均刀數', type: 'radio',
@@ -42,7 +43,10 @@ const OR_FORM_SCHEMA = [
 
   { section: '人力配置', intro: '手術房沒有「護病比」，改問一間刀房常態配置的護理人力。' },
   { name: 'orStaffing', label: '一間刀房的常態護理配置', type: 'radio', required: true, layout: 'list',
-    options: ['1 刷手＋1 流動', '只有 1 位流動，兼刷手', '1 位流動同時顧 2 間以上', '大刀才有 2 位以上刷手', '其他'] },
+    options: ['1 刷手＋1 流動', '只有 1 位刷手，兼流動', '1 位流動同時顧 2 間以上', '其他'],
+    help: '一般刀的平常配置；大刀加派人力請看下一題' },
+  { name: 'bigCaseScrub', label: '大刀會加派第 2 位刷手嗎', type: 'radio',
+    options: ['通常會', '看情況', '不會'] },
   { name: 'crossSpecialty', label: '是否需要跨科輪刀', type: 'radio',
     options: ['固定科別', '跨 2-3 科', '全科都要會'] },
   { name: 'assistSurgery', label: '是否需在手術中擔任助手（拉鉤、縫合等）', type: 'radio',

@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=727004750c';
-import { csvUrlFor } from './env.js?v=727004750c';
+import { C } from './theme.js?v=3915f4be5f';
+import { csvUrlFor } from './env.js?v=3915f4be5f';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -226,6 +226,7 @@ export const CATEGORIES = [
       { key: 'roomCount', label: '手術室間數', type: 'string' },
       { key: 'dailyCases', label: '每日刀數', type: 'string' },
       { key: 'orStaffing', label: '刀房護理配置', type: 'string' },
+      { key: 'bigCaseScrub', label: '大刀加派刷手', type: 'enum', options: ['通常會', '看情況', '不會'] },
       { key: 'crossSpecialty', label: '跨科輪刀', type: 'enum', options: ['固定科別', '跨 2-3 科', '全科都要會'] },
       { key: 'assistSurgery', label: '上台擔任助手', type: 'enum', options: ['經常', '偶爾', '從不'] },
       { key: 'orShift', label: '值班型態', type: 'string' },

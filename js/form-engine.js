@@ -2,16 +2,16 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=727004750c';
-import { renderIcons, icon } from './icons.js?v=727004750c';
-import { markContributed } from './contribution-gate.js?v=727004750c';
+import { mountLayout } from './components.js?v=3915f4be5f';
+import { renderIcons, icon } from './icons.js?v=3915f4be5f';
+import { markContributed } from './contribution-gate.js?v=3915f4be5f';
 
-import { showToast } from './toast.js?v=727004750c';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=727004750c';
-import { notePwaIntent } from './pwa-prompt.js?v=727004750c';
-import { markSubmitted } from './fresh-data.js?v=727004750c';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=727004750c';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=727004750c';
+import { showToast } from './toast.js?v=3915f4be5f';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=3915f4be5f';
+import { notePwaIntent } from './pwa-prompt.js?v=3915f4be5f';
+import { markSubmitted } from './fresh-data.js?v=3915f4be5f';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=3915f4be5f';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=3915f4be5f';
 import {
   generateCaptcha,
   attachCaptcha,
@@ -21,7 +21,7 @@ import {
   turnstileToken,
   resetTurnstile,
   TURNSTILE_REPLACES_LOCAL_CAPTCHA,
-} from './form-captcha.js?v=727004750c';
+} from './form-captcha.js?v=3915f4be5f';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -201,6 +201,17 @@ function renderForm() {
         }
       } else {
         // checkbox：個別 toggle
+        // schema 的 exclusive: ['<值>']：勾了這類選項就取消其他選項，反之亦然（例如「不分科別」）
+        const exclusive = SCHEMA.find((f) => f.name === input.name)?.exclusive || [];
+        if (input.checked && exclusive.length) {
+          const isExcl = exclusive.includes(input.value);
+          root.querySelectorAll(`.dform-option input[name="${input.name}"]`).forEach((g) => {
+            if (g !== input && g.checked && (isExcl || exclusive.includes(g.value))) {
+              g.checked = false;
+              g.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          });
+        }
         input.closest('.dform-option').classList.toggle('checked', input.checked);
         if (input.value === '其他' && otherInput) {
           otherInput.hidden = !input.checked;

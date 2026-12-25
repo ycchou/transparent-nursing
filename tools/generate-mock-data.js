@@ -815,6 +815,9 @@ function genField(f, row) {
   if (f.type === 'checkbox') {
     const k = randint(1, Math.min(3, opts.length));
     const chosen = new Set([...opts].sort(() => Math.random() - 0.5).slice(0, k));
+    // 互斥選項（如「不分科別」）只能單獨出現，與表單行為一致
+    const excl = (f.exclusive || []).find((x) => chosen.has(x));
+    if (excl) return excl;
     return opts.filter((o) => chosen.has(o)).join(MULTI_SEP);   // 依表單選項順序串接
   }
   if (opts.length) return pick(opts);
@@ -860,6 +863,9 @@ const FORM_FIXUPS = {
   },
   // 值班型態與 on call 一致：固定白班＋on call → 需要；固定白班不需值班 → 不需要
   or(row) {
+    if (row.orSpecialty === '混合') row.orSpecialty = '不分科別';   // 舊 demo 的「混合」＝不分科別
+    // 常態配置以 1 刷手＋1 流動為主
+    row.orStaffing = pick(['1 刷手＋1 流動', '1 刷手＋1 流動', '1 刷手＋1 流動', '1 刷手＋1 流動', '1 位流動同時顧 2 間以上', '只有 1 位刷手，兼流動']);
     row.orShift = pick(['固定白班＋on call', '固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班']);
     if (row.orShift === '固定白班＋on call') row.onCallRequired = '需要';
     else if (row.orShift === '固定白班，不需值班') row.onCallRequired = '不需要';
