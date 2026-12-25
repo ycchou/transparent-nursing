@@ -29,7 +29,7 @@ export function buildInstitutionSection({ unitNameHelp = '', jobTitleHelp = '' }
 }
 
 // 勞動強度（各科別共通）：取代舊的「業務與工時」共用欄與每日平均加班時間（dailyOvertime）。
-// 科別專屬的工時題（例：手術房晚刀、精神科行政負擔）接在這段後面，不另開分區。
+// 科別專屬的工時題（例：開刀房晚刀、精神科行政負擔）接在這段後面，不另開分區。
 export const OVERTIME_SECTION = [
   { section: '勞動強度', intro: '寫紀錄、交班、行政工作都算加班。' },
   { name: 'weeklyHours', label: '平均每週工時', type: 'radio', required: true,
@@ -151,7 +151,7 @@ export const certFields = (subject) => [
     options: ['全額公費', '部分補助', '完全自費'] },
 ];
 
-// On call 值班（檢查/介入、手術房共用）：先問是否需要，選「需要」才出現後續各題
+// On call 值班（檢查/介入、開刀房共用）：先問是否需要，選「需要」才出現後續各題
 const ON_CALL_IF = { field: 'onCallRequired', equals: '需要' };
 export const ON_CALL_FIELDS = [
   { name: 'onCallRequired', label: '是否需要 on call', type: 'radio', required: true,
@@ -177,7 +177,7 @@ export const ON_CALL_FIELDS = [
 
 ];
 
-// 輻射防護裝備（檢查/介入、手術房共用）
+// 輻射防護裝備（檢查/介入、開刀房共用）
 export const RADIATION_PROTECTION_FIELD = { name: 'radiationProtection', label: '防護裝備是否充足（鉛衣、鉛眼鏡、甲狀腺護具）',
   type: 'radio', options: ['充足且合身', '有但不足或老舊', '幾乎沒有', '不適用'] };
 

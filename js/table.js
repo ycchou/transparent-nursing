@@ -1,12 +1,12 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=3915f4be5f';
-import { fmt, recommendPill, categoryTag } from './components.js?v=3915f4be5f';
-import { icon } from './icons.js?v=3915f4be5f';
-import { generateShareCard, showSharePreview } from './share-card.js?v=3915f4be5f';
-import { ensureTooltip } from './tooltip.js?v=3915f4be5f';
-import { pageSlice, renderPagination } from './pagination.js?v=3915f4be5f';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=3915f4be5f';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=3915f4be5f';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=dbf1505dac';
+import { fmt, recommendPill, categoryTag } from './components.js?v=dbf1505dac';
+import { icon } from './icons.js?v=dbf1505dac';
+import { generateShareCard, showSharePreview } from './share-card.js?v=dbf1505dac';
+import { ensureTooltip } from './tooltip.js?v=dbf1505dac';
+import { pageSlice, renderPagination } from './pagination.js?v=dbf1505dac';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=dbf1505dac';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=dbf1505dac';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -136,7 +136,7 @@ const KEY_LABELS = {
   holidayCompliance: '國定假日補假／加倍',
   annualLeave: '特休給假',
   salaryStructure: '薪資結構',
-  // OR (手術房)
+  // OR (開刀房)
   orSpecialty: '主要科別',
   orRole: '工作角色',
   dailyCases: '每日案件數',

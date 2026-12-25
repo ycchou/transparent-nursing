@@ -1,8 +1,8 @@
-// 手術房自建表單：只定義手術房專屬區塊，其餘（機構基本資料 / 夜班津貼 / on call 值班 / 輻射防護 /
+// 開刀房自建表單：只定義開刀房專屬區塊，其餘（機構基本資料 / 夜班津貼 / on call 值班 / 輻射防護 /
 // 證照公假公費 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
-// 手術房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
+// 開刀房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
 
-import { initDepartmentForm } from './form-engine.js?v=3915f4be5f';
+import { initDepartmentForm } from './form-engine.js?v=dbf1505dac';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -14,7 +14,7 @@ import {
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=3915f4be5f';
+} from './form-sections.js?v=dbf1505dac';
 
 // 值班型態：三班輪值或白班＋輪值夜間刀，才問小夜／大夜津貼
 const OR_SHIFTS = ['固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班', '其他'];
@@ -41,7 +41,7 @@ const OR_FORM_SCHEMA = [
   { name: 'dailyCases', label: '全院每日平均刀數', type: 'radio',
     options: ['20 台以下', '20-50 台', '50-100 台', '100 台以上', '不清楚'] },
 
-  { section: '人力配置', intro: '手術房沒有「護病比」，改問一間刀房常態配置的護理人力。' },
+  { section: '人力配置', intro: '開刀房沒有「護病比」，改問一間刀房常態配置的護理人力。' },
   { name: 'orStaffing', label: '一間刀房的常態護理配置', type: 'radio', required: true, layout: 'list',
     options: ['1 刷手＋1 流動', '只有 1 位刷手，兼流動', '1 位流動同時顧 2 間以上', '其他'],
     help: '一般刀的平常配置；大刀加派人力請看下一題' },

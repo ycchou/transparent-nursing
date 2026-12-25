@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=3915f4be5f';
-import { csvUrlFor } from './env.js?v=3915f4be5f';
+import { C } from './theme.js?v=dbf1505dac';
+import { csvUrlFor } from './env.js?v=dbf1505dac';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -210,8 +210,8 @@ export const CATEGORIES = [
   },
   {
     slug: 'or',
-    name: '手術房',
-    short: '手術房',
+    name: '開刀房',
+    short: '開刀房',
     color: C.cat.or,
     accent: C.catSoft.or,
     description: '負責刷手、流動與恢復室照護，是手術全程不可或缺的一環。',
