@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=f19dd0f48f';
-import { csvUrlFor } from './env.js?v=f19dd0f48f';
+import { C } from './theme.js?v=727004750c';
+import { csvUrlFor } from './env.js?v=727004750c';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -323,6 +323,12 @@ export const CATEGORIES = [
         options: ['純早診', '早＋午診', '早＋午＋晚診', '含夜診', '週末門診輪值', '其他'] },
       { key: 'dailyPatients', label: '每日看診人次', type: 'enum',
         options: ['30 以下', '30–60', '60–100', '100–150', '150 以上'] },
+      { key: 'splitShiftDays', label: '每週兩頭班天數', type: 'enum',
+        options: ['無', '偶爾（平均每週未滿 1 天）', '1～2 天', '3～4 天', '5 天以上'] },
+      { key: 'splitShiftGap', label: '兩頭班空班時間', type: 'enum',
+        options: ['未滿 2 小時', '2 小時以上，未滿 4 小時', '4 小時以上'] },
+      { key: 'splitShiftFreedom', label: '空班可否自由支配', type: 'enum',
+        options: ['可自由離開，無須待命', '可離開，但須待命', '不可自由離開診所'] },
       { key: 'lunchBreak', label: '休息一小時', type: 'enum',
         options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'] },
       { key: 'laborInsurance', label: '勞健保投保', type: 'enum',

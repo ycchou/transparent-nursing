@@ -1,14 +1,14 @@
 // 診所自建表單：只定義診所專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=f19dd0f48f';
+import { initDepartmentForm } from './form-engine.js?v=727004750c';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=f19dd0f48f';
+} from './form-sections.js?v=727004750c';
 
 // 診所科別（含醫美、洗腎診所等——皆為獨立基層診所）
 const CLINIC_SPECIALTIES = [
@@ -22,6 +22,9 @@ const CLINIC_DUTIES = [
   '傷口換藥／小手術協助', '疫苗接種', '醫美療程協助', '衛教',
   '進貨／庫存／藥械管理', '健保申報／行政', '環境清潔／消毒', '其他',
 ];
+
+// 兩頭班天數；第一項「無」以外才追問空班長度與能否離開
+const SPLIT_SHIFT_DAYS = ['無', '偶爾（平均每週未滿 1 天）', '1～2 天', '3～4 天', '5 天以上'];
 
 const CLINIC_FORM_SCHEMA = [
   ...buildInstitutionSection({
@@ -48,6 +51,19 @@ const CLINIC_FORM_SCHEMA = [
   { name: 'dailyPatients', label: '每日看診人次', type: 'radio',
     options: ['30 以下', '30–60', '60–100', '100–150', '150 以上'],
     help: '你負責的診每天大約看多少人次' },
+
+  // 兩頭班（分段班）：一天分兩段上班、中間空班很長，實際工時不長但被綁住的時間很長。
+  // 選「無」就不必回答空班長度與能否離開
+  { name: 'splitShiftDays', label: '平均每週被安排兩頭班的天數', type: 'radio', required: true,
+    options: SPLIT_SHIFT_DAYS,
+    help: '<strong>兩頭班（分段班）</strong>：同一工作日內，工作時間分為兩段以上，中間有較長的空班時間。'
+      + '例如早診 08:00–12:00、晚診 17:00–21:00，雖實際工時為 8 小時，但上下班時間跨度達 13 小時。' },
+  { name: 'splitShiftGap', label: '兩頭班中間的空班時間', type: 'radio', required: true,
+    options: ['未滿 2 小時', '2 小時以上，未滿 4 小時', '4 小時以上'],
+    showIf: { field: 'splitShiftDays', in: SPLIT_SHIFT_DAYS.slice(1) } },
+  { name: 'splitShiftFreedom', label: '空班期間是否可自由支配時間？', type: 'radio', required: true,
+    options: ['可自由離開，無須待命', '可離開，但須待命', '不可自由離開診所'],
+    showIf: { field: 'splitShiftDays', in: SPLIT_SHIFT_DAYS.slice(1) } },
 
   ...OVERTIME_SECTION,
 

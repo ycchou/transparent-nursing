@@ -851,6 +851,13 @@ const FORM_FIXUPS = {
     }
     if (row.specialType === '高壓氧') row.staffPerCase = '不適用';
   },
+  // 兩頭班與看診時段一致：純早診不會有；有晚診的較常排兩頭班
+  clinic(row) {
+    if (row.clinicShift === '純早診') row.splitShiftDays = '無';
+    else if (/晚診|夜診/.test(row.clinicShift || '')) {
+      row.splitShiftDays = pick(['1～2 天', '3～4 天', '3～4 天', '5 天以上', '偶爾（平均每週未滿 1 天）', '無']);
+    } else row.splitShiftDays = pick(['無', '無', '偶爾（平均每週未滿 1 天）', '1～2 天']);
+  },
   // 值班型態與 on call 一致：固定白班＋on call → 需要；固定白班不需值班 → 不需要
   or(row) {
     row.orShift = pick(['固定白班＋on call', '固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班']);

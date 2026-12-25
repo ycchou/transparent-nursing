@@ -39,7 +39,7 @@ const ALLOWED_FIELDS = new Set([
   'category', 'adminBurden', 'advancedTherapyTraining', 'annualBonus', 'annualLeave',
  'annualSalary', 'batchShift', 'bedbathFreq', 'bedCount', 'careDifficulty', 'certRequired',
  'clinicDuties', 'clinicOvertimeWeekly', 'clinicPayerType', 'clinicReason', 'clinicScale',
- 'clinicShift', 'clinicSpecialty', 'clinicsPerNurse', 'clinicType', 'comment', 'criticalRatio',
+ 'clinicShift', 'clinicSpecialty', 'splitShiftDays', 'splitShiftFreedom', 'splitShiftGap', 'clinicsPerNurse', 'clinicType', 'comment', 'criticalRatio',
  'dailyCases', 'dailyOvertime', 'dailyPatients', 'dayPeakRatio', 'dayShiftRatio',
  'dialysisType', 'ehrLevel', 'erLevel', 'eveningAllowanceNonPack', 'eveningAllowancePack',
  'eveningPeakRatio', 'eveningShiftRatio', 'fieldWork', 'floatFreq', 'hasOnCall',

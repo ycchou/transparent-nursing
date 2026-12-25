@@ -2,8 +2,8 @@
 // 金額檔位 + 自訂 → 呼叫 tn-donate Worker /create → 拿到已簽章參數 → 自動 submit 到綠界付款頁。
 // 密鑰與簽章都在 Worker，前端只送金額、不碰任何機密。
 
-import { SITE } from './config.js?v=f19dd0f48f';
-import { icon, renderIcons } from './icons.js?v=f19dd0f48f';
+import { SITE } from './config.js?v=727004750c';
+import { icon, renderIcons } from './icons.js?v=727004750c';
 
 const TIERS = [100, 300, 500, 1000, 2000];
 const DEFAULT_AMOUNT = 500;
