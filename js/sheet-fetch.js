@@ -9,8 +9,8 @@
 // 失敗才退回 Worker——Worker 的快照可能落後 Google 數分鐘。
 // 非 Google Sheet 的網址（例如 data/mock/*.csv）直接抓，不經 Worker。
 // Worker 原始碼與群組白名單見 worker-sheets/。
-import { LIVE } from './env.js?v=96596ef298';
-import { VIOL_FEEDS } from './config.js?v=96596ef298';
+import { LIVE } from './env.js?v=897b83e14b';
+import { VIOL_FEEDS } from './config.js?v=897b83e14b';
 
 const SHEET_ORIGIN = 'https://docs.google.com';
 const SHEET_PROXY = 'https://tn-sheets.ycchou-1005.workers.dev';

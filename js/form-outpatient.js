@@ -1,20 +1,14 @@
 // 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=96596ef298';
+import { initDepartmentForm } from './form-engine.js?v=897b83e14b';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=96596ef298';
-
-// 選擇門診工作的原因（可複選）
-const CLINIC_REASONS = [
-  '工時規律／少夜班', '家庭因素', '身體因素', '興趣／專長',
-  '離職前緩衝', '被調動', '其他',
-];
+} from './form-sections.js?v=897b83e14b';
 
 const OUTPATIENT_FORM_SCHEMA = [
   ...buildInstitutionSection({
@@ -25,8 +19,6 @@ const OUTPATIENT_FORM_SCHEMA = [
   { section: '門診資訊' },
   { name: 'clinicType', label: '門診類型', type: 'text', required: true,
     help: '自由填寫，例：內科門診、心臟內科、皮膚科、聯合門診、健檢中心' },
-  { name: 'clinicReason', label: '選擇門診工作的原因', type: 'checkbox',
-    options: CLINIC_REASONS, help: '可複選' },
   { name: 'clinicsPerNurse', label: '一次顧幾個門診', type: 'radio', required: true,
     options: ['1 診', '2 診', '3 診', '4 診以上'],
     help: '同一時段 1 名護理師要同時支援幾個診間' },

@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=96596ef298';
-import { csvUrlFor } from './env.js?v=96596ef298';
+import { C } from './theme.js?v=897b83e14b';
+import { csvUrlFor } from './env.js?v=897b83e14b';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -296,7 +296,7 @@ export const CATEGORIES = [
       { key: 'violenceRisk', label: '暴力風險', type: 'enum', options: ['高', '中', '低', '無'] },
       { key: 'salaryGrowth', label: '薪資依年資增加', type: 'enum',
         options: ['有明確調薪制度', '有但幅度小', '幾乎不調', '不清楚'] },
-      { key: 'clinicReason', label: '選擇門診原因', type: 'multi' },
+      { key: 'clinicReason', label: '選擇門診原因', type: 'multi' },   // 2026-12 已自表單移除，保留給舊投稿顯示
       { key: 'specialBenefits', label: '特殊福利', type: 'text' },
     ],
   },
