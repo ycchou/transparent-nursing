@@ -5,6 +5,10 @@ name = "tn-submit"
 main = "src/index.js"
 compatibility_date = "2026-07-01"
 
+# AI 審稿總開關："off" ＝關閉（不呼叫 Gemini、短評不打馬賽克）；改成 "on" 再 wrangler deploy 即恢復
+[vars]
+MODERATION = "on"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "tn-submit"

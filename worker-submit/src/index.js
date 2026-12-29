@@ -12,6 +12,7 @@
 // 機密皆為 Worker secret（見 README）：
 //   TURNSTILE_SECRET / APPS_SCRIPT_URL / APPS_SCRIPT_SECRET / SALT（限流雜湊鹽，不存原始 IP/UA）
 //   GEMINI_API_KEY（AI 審稿；未設定時自動略過審稿，投稿照常公開）
+//   MODERATION（wrangler.toml [vars]；"off" ＝關閉 AI 審稿，其餘值或未設定＝開啟）
 //   VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT / NOTIFY_TOKEN（機構追蹤推播，見 src/push.js）
 
 import { handleSubscribe, handleUnsubscribe, handleNotify, drain, authorized, notifyNewComment } from './push.js';
@@ -268,6 +269,10 @@ const fieldText = (fields, k) => {
 // 回 { perField: { 欄名: 結果 }, overall: 最嚴重的那一欄的結果 }；空白欄不審、不列入 perField。
 const SEVERITY = { allow: 0, review: 1, block: 2 };
 async function moderateFields(fields, env) {
+  // 總開關：wrangler.toml 的 MODERATION = "off" → 完全不呼叫 AI，投稿一律不審、不打馬賽克
+  if (env.MODERATION === 'off') {
+    return { perField: {}, overall: { status: 'skip', verdict: 'allow', code: '', reason: 'AI 審稿已關閉' } };
+  }
   const keys = MOD_FIELDS.filter((k) => fieldText(fields, k).trim());
   const results = await Promise.all(keys.map((k) => moderate(fieldText(fields, k), env)));
   const perField = Object.fromEntries(keys.map((k, i) => [k, results[i]]));
