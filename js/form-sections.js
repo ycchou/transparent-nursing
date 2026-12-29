@@ -33,7 +33,8 @@ export function buildInstitutionSection({ unitNameHelp = '', jobTitleHelp = '' }
 export const OVERTIME_SECTION = [
   { section: '勞動強度', intro: '寫紀錄、交班、行政工作都算加班。' },
   { name: 'weeklyHours', label: '平均每週工時', type: 'radio', required: true,
-    options: ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'] },
+    options: ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'],
+    help: '包含提早到與延後下班的時間' },
   { name: 'overtimePolicy', label: '加班費合規', type: 'radio', required: true,
     options: ['一律給', '合理範圍給', '主管判斷', '一律不給'] },
   { name: 'earlyArrival', label: '每天要提早多久到單位', type: 'radio', required: true,
@@ -50,6 +51,9 @@ export const OVERTIME_SECTION = [
     options: ['不會', '會，但詢問意願', '會，但不詢問意見'],
     help: '批班＝人力或病人少時臨時叫你提早下班或放假' },
 ];
+
+// 延後下班頻率（門診逾時、開刀房接刀／晚刀共用同一套選項，才能並排比較）
+export const LATE_FINISH_FREQ = ['幾乎每天', '每週 3-4 次', '每週 1-2 次', '很少或幾乎不'];
 
 // 輪班別與津貼（三班制單位共用：ICU、精神科…）
 export const SHIFT_ALLOWANCE_SECTION = [

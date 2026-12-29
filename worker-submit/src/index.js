@@ -40,7 +40,7 @@ const ALLOWED_FIELDS = new Set([
   'category', 'adminBurden', 'advancedTherapyTraining', 'annualBonus', 'annualLeave',
  'annualSalary', 'batchShift', 'bedbathFreq', 'bigCaseScrub', 'bedCount', 'careDifficulty', 'certRequired',
  'clinicDuties', 'clinicOvertimeWeekly', 'clinicPayerType', 'clinicReason', 'clinicScale',
- 'clinicShift', 'clinicSpecialty', 'splitShiftDays', 'splitShiftFreedom', 'splitShiftGap', 'clinicsPerNurse', 'clinicType', 'comment', 'criticalRatio',
+ 'clinicShift', 'clinicSpecialty', 'twelveHourShift', 'overtimePayCalc', 'splitShiftDays', 'splitShiftFreedom', 'splitShiftGap', 'clinicsPerNurse', 'clinicType', 'comment', 'criticalRatio',
  'dailyCases', 'dailyOvertime', 'dailyPatients', 'dayPeakRatio', 'dayShiftRatio',
  'dialysisType', 'ehrLevel', 'erLevel', 'eveningAllowanceNonPack', 'eveningAllowancePack',
  'eveningPeakRatio', 'eveningShiftRatio', 'fieldWork', 'floatFreq', 'hasOnCall',
@@ -68,7 +68,7 @@ const ALLOWED_FIELDS = new Set([
  // 檢查/介入表單（js/form-special.js）
  'specialRole', 'staffPerCase', 'multiRoom', 'onCallFreq', 'onCallCallback', 'onCallArrival',
  'nextDayAfterCall', 'radiationProtection', 'dosimeter', 'radiationHealthCheck', 'radiationPay',
- 'leadApronBurden', 'trainingPeriod',
+ 'leadApronBurden', 'trainingPeriod', 'specialShift',
  // 手術房表單（js/form-or.js）
  'orStaffing', 'crossSpecialty', 'assistSurgery', 'orShift', 'lateCaseFreq', 'smokeEvacuation',
  'sharpsInjury', 'standingBurden',

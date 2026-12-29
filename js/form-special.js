@@ -3,7 +3,7 @@
 // 這類單位多半只上白班、以 on call 被叫回支援急做，且常有輻射暴露——所以不問三班護病比與夜班津貼，
 // 改問 on call 值班與輻射防護。
 
-import { initDepartmentForm } from './form-engine.js?v=897b83e14b';
+import { initDepartmentForm } from './form-engine.js?v=693efbe120';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
@@ -14,7 +14,13 @@ import {
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=897b83e14b';
+} from './form-sections.js?v=693efbe120';
+
+// 值班型態（比照開刀房）：選「固定白班，不需 on call」就不必回答 on call 各題
+const SPECIAL_SHIFTS = ['固定白班＋on call', '白班＋輪值夜間班', '三班輪值', '固定白班，不需 on call', '其他'];
+const SPECIAL_ON_CALL_FIELDS = ON_CALL_FIELDS.map((f) => (f.name === 'onCallRequired'
+  ? { ...f, showIf: { field: 'specialShift', in: SPECIAL_SHIFTS.filter((s) => s !== '固定白班，不需 on call') } }
+  : f));
 
 const SPECIAL_FORM_SCHEMA = [
   ...buildInstitutionSection({
@@ -39,7 +45,8 @@ const SPECIAL_FORM_SCHEMA = [
     options: ['經常', '偶爾', '不會'] },
 
   { section: 'On call 值班', intro: '下班後待命、需要時被叫回院支援急做（如急性心肌梗塞的緊急心導管）。' },
-  ...ON_CALL_FIELDS,
+  { name: 'specialShift', label: '值班型態', type: 'radio', required: true, options: SPECIAL_SHIFTS },
+  ...SPECIAL_ON_CALL_FIELDS,
 
   { section: '輻射與職業安全' },
   { name: 'radiationExposure', label: '工作中的輻射暴露', type: 'radio', required: true,

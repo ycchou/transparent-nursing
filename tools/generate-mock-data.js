@@ -372,7 +372,7 @@ function generateOutpatient(n) {
       shiftType,
       pShift: pick(['否（固定班表）', '否（固定班表）', '否（固定班表）', '部分 PRN', '是（PRN，需要時才上班）']),
       lunchBreak: pick(['有，完整 1 小時', '有，但常被中斷／縮短', '有，但常被中斷／縮短', '無']),
-      clinicOvertimeWeekly: pick(['幾乎不', '每週 1-2 次', '每週 1-2 次', '每週 3-4 次', '幾乎每診都逾時']),
+      clinicOvertimeWeekly: pick(['很少或幾乎不', '每週 1-2 次', '每週 1-2 次', '每週 3-4 次', '幾乎每天']),
       patientComplaints: pick(['幾乎沒有', '罕見', '罕見', '偶爾', '經常']),
       violenceRisk: pick(['無', '低', '低', '中']),
       salaryGrowth: pick(['有明確調薪制度', '有但幅度小', '有但幅度小', '幾乎不調', '不清楚']),
@@ -520,6 +520,8 @@ const OTHER_PROFILES = [
   { unitName: '衛生所', customCategory: '公共衛生', serviceTarget: '社區民眾', mainDuties: '預防接種/篩檢/家訪', shiftRatio: '—', titles: ['公衛護士'] },
   { unitName: '健康服務中心', customCategory: '公共衛生', serviceTarget: '社區民眾', mainDuties: '衛教/篩檢', shiftRatio: '—', titles: ['公衛護士'] },
   { unitName: '某銀行醫護室', customCategory: '職業護理', serviceTarget: '銀行員工', mainDuties: '健檢協助/急救', shiftRatio: '1:1000 員工', titles: ['廠護', 'N2'] },
+  { unitName: '某醫院（特別護士）', customCategory: '特護', serviceTarget: '住院病人（一對一）', mainDuties: '一對一照護/生命徵象監測/翻身', shiftRatio: '1:1', titles: ['特別護士', 'N2'] },
+  { unitName: '某醫院（特別護士）', customCategory: '特護', serviceTarget: '住院病人（一對一）', mainDuties: '一對一照護/管路照護', shiftRatio: '1:1', titles: ['特別護士'] },
   { unitName: '某飯店醫護室', customCategory: '職業護理', serviceTarget: '旅客與員工', mainDuties: '急救/輕傷處置', shiftRatio: '1:500 客房', titles: ['N2'] },
 ];
 const OTHER_PREFIXES = ['信安', '康健', '愛心', '安心', '長青', '幸福', '聖德', '銀光', '太陽花', '永康', '美樂蒂', '貝兒', '欣欣', '璞玉', '天恩', '康寧'];
@@ -532,6 +534,7 @@ const WORKPLACE_TYPE_MAP = {
   '產業護理': '職護／廠護',
   '職業護理': '職護／廠護',
   '公共衛生': '公共衛生／衛生所',
+  '特護': '特護',
 };
 // 各 customCategory 的欄位傾向（貼近真實：職護/公衛多見紅休、居家需外出、月子輪班等）
 function genOtherAttrs(cat) {
@@ -853,6 +856,11 @@ const FORM_FIXUPS = {
       row.radiationExposure = pick(['幾乎每天', '每週數次', '偶爾']);
     }
     if (row.specialType === '高壓氧') row.staffPerCase = '不適用';
+    // 值班型態與 on call 一致（同開刀房）
+    row.specialShift = pick(['固定白班＋on call', '固定白班＋on call', '固定白班＋on call', '白班＋輪值夜間班', '固定白班，不需 on call']);
+    if (row.specialShift === '固定白班＋on call') row.onCallRequired = '需要';
+    else if (row.specialShift === '固定白班，不需 on call') row.onCallRequired = '';
+    else row.onCallRequired = pick(['需要', '不需要']);
   },
   // 兩頭班與看診時段一致：純早診不會有；有晚診的較常排兩頭班
   clinic(row) {
@@ -860,6 +868,10 @@ const FORM_FIXUPS = {
     else if (/晚診|夜診/.test(row.clinicShift || '')) {
       row.splitShiftDays = pick(['1～2 天', '3～4 天', '3～4 天', '5 天以上', '偶爾（平均每週未滿 1 天）', '無']);
     } else row.splitShiftDays = pick(['無', '無', '偶爾（平均每週未滿 1 天）', '1～2 天']);
+    // 12 小時班：早＋午＋晚診一路做到底才常見
+    row.twelveHourShift = row.clinicShift === '早＋午＋晚診' ? pick(['有時', '常態', '常態', '不會'])
+      : /夜診/.test(row.clinicShift || '') ? pick(['不會', '有時', '有時']) : pick(['不會', '不會', '不會', '有時']);
+    row.overtimePayCalc = pick(['依勞基法', '工時水庫（總時數）', '工時水庫（總時數）', '不清楚']);
   },
   // 值班型態與 on call 一致：固定白班＋on call → 需要；固定白班不需值班 → 不需要
   or(row) {

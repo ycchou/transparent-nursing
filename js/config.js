@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=897b83e14b';
-import { csvUrlFor } from './env.js?v=897b83e14b';
+import { C } from './theme.js?v=693efbe120';
+import { csvUrlFor } from './env.js?v=693efbe120';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -244,7 +244,7 @@ export const CATEGORIES = [
       { key: 'nextDayAfterCall', label: '叫回後隔天', type: 'enum',
         options: ['照常上班', '可晚到或補休', '隔天休假', '視情況'] },
       { key: 'lateCaseFreq', label: '接刀／晚刀延後下班', type: 'enum',
-        options: ['幾乎每天', '每週數次', '偶爾', '很少'] },
+        options: ['幾乎每天', '每週 3-4 次', '每週 1-2 次', '很少或幾乎不'] },   // 2026-12 與門診逾時統一；舊選項：每週數次／偶爾／很少
       { key: 'lunchBreak', label: '休息一小時', type: 'enum',
         options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'] },
       { key: 'dailyOvertime', label: '每日平均加班時間', type: 'enum',
@@ -290,7 +290,7 @@ export const CATEGORIES = [
       { key: 'lunchBreak', label: '休息一小時', type: 'enum',
         options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'] },
       { key: 'clinicOvertimeWeekly', label: '門診逾時週平均', type: 'enum',
-        options: ['幾乎不', '每週 1-2 次', '每週 3-4 次', '幾乎每診都逾時'] },
+        options: ['幾乎每天', '每週 3-4 次', '每週 1-2 次', '很少或幾乎不'] },   // 2026-12 與開刀房晚刀統一；舊選項：幾乎不／幾乎每診都逾時
       { key: 'patientComplaints', label: '被申訴頻率', type: 'enum',
         options: ['經常', '偶爾', '罕見', '幾乎沒有'] },
       { key: 'violenceRisk', label: '暴力風險', type: 'enum', options: ['高', '中', '低', '無'] },
@@ -322,6 +322,7 @@ export const CATEGORIES = [
       { key: 'clinicDuties', label: '主要業務', type: 'multi' },
       { key: 'clinicShift', label: '看診時段／班別', type: 'enum',
         options: ['純早診', '早＋午診', '早＋午＋晚診', '含夜診', '週末門診輪值', '其他'] },
+      { key: 'twelveHourShift', label: '排 12 小時班', type: 'enum', options: ['不會', '有時', '常態'] },
       { key: 'dailyPatients', label: '每日看診人次', type: 'enum',
         options: ['30 以下', '30–60', '60–100', '100–150', '150 以上'] },
       { key: 'splitShiftDays', label: '每週兩頭班天數', type: 'enum',
@@ -334,6 +335,8 @@ export const CATEGORIES = [
         options: ['有，完整 1 小時', '有，但常被中斷／縮短', '無'] },
       { key: 'laborInsurance', label: '勞健保投保', type: 'enum',
         options: ['有，足額投保', '有，但以多報少', '無'] },
+      { key: 'overtimePayCalc', label: '加班費計算方式', type: 'enum',
+        options: ['依勞基法', '工時水庫（總時數）', '不清楚'] },
       { key: 'holidayCompliance', label: '國定假日補假／加倍', type: 'enum',
         options: ['依法給', '部分', '無／不清楚'] },
       { key: 'annualLeave', label: '特休給假', type: 'enum',
@@ -448,6 +451,7 @@ export const CATEGORIES = [
       { key: 'dailyCases', label: '每日案件數', type: 'string' },
       { key: 'staffPerCase', label: '每檯護理人力', type: 'string' },
       { key: 'multiRoom', label: '兼顧多間檢查室', type: 'enum', options: ['經常', '偶爾', '不會'] },
+      { key: 'specialShift', label: '值班型態', type: 'string' },
       { key: 'onCallRequired', label: 'On call', type: 'enum', options: ['需要', '不需要'] },
       { key: 'onCallFreq', label: '每月 on call 次數', type: 'string' },
       { key: 'onCallCallback', label: '被叫回頻率', type: 'enum',
@@ -492,7 +496,7 @@ export const CATEGORIES = [
     formStatus: 'live',
     specificFields: [
       { key: 'workplaceType', label: '職場類型', type: 'enum',
-        options: ['專科護理師', '職護／廠護', '居家護理', '長照機構／護理之家', '學校護理師', '月子中心', '藥廠／醫材（MSL/CRA/CRC）', '公共衛生／衛生所', '其他'] },
+        options: ['專科護理師', '特護', '職護／廠護', '居家護理', '長照機構／護理之家', '學校護理師', '月子中心', '藥廠／醫材（MSL/CRA/CRC）', '公共衛生／衛生所', '其他'] },
       { key: 'practiceRegistration', label: '需執業登記', type: 'enum',
         options: ['需要', '不需要', '不清楚'] },
       { key: 'otherCerts', label: '其他證書資格', type: 'multi' },

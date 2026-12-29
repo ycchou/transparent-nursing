@@ -1,12 +1,12 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=897b83e14b';
-import { fmt, recommendPill, categoryTag } from './components.js?v=897b83e14b';
-import { icon } from './icons.js?v=897b83e14b';
-import { generateShareCard, showSharePreview } from './share-card.js?v=897b83e14b';
-import { ensureTooltip } from './tooltip.js?v=897b83e14b';
-import { pageSlice, renderPagination } from './pagination.js?v=897b83e14b';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=897b83e14b';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=897b83e14b';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=693efbe120';
+import { fmt, recommendPill, categoryTag } from './components.js?v=693efbe120';
+import { icon } from './icons.js?v=693efbe120';
+import { generateShareCard, showSharePreview } from './share-card.js?v=693efbe120';
+import { ensureTooltip } from './tooltip.js?v=693efbe120';
+import { pageSlice, renderPagination } from './pagination.js?v=693efbe120';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=693efbe120';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=693efbe120';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -128,11 +128,13 @@ const KEY_LABELS = {
   clinicScale: '護理人力規模',
   clinicDuties: '主要業務',
   clinicShift: '看診時段／班別',
+  twelveHourShift: '排 12 小時班',
   dailyPatients: '每日看診人次',
   splitShiftDays: '每週兩頭班天數',
   splitShiftGap: '兩頭班空班時間',
   splitShiftFreedom: '空班可否自由支配',
   laborInsurance: '勞健保投保',
+  overtimePayCalc: '加班費計算方式',
   holidayCompliance: '國定假日補假／加倍',
   annualLeave: '特休給假',
   salaryStructure: '薪資結構',
@@ -145,6 +147,7 @@ const KEY_LABELS = {
   // Special (特殊檢查/介入)
   specialType: '單位類型',
   onCallRequired: 'On-call 制度',
+  specialShift: '值班型態',
   radiationExposure: '輻射暴露',
   // Other (其他)
   workplaceType: '職場類型',

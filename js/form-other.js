@@ -3,19 +3,19 @@
 // 只定義本類別專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）
 // 沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=897b83e14b';
+import { initDepartmentForm } from './form-engine.js?v=693efbe120';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=897b83e14b';
+} from './form-sections.js?v=693efbe120';
 
 // 職場類型：多元護理職涯的常見場域（選最接近者，可於短評補充）
-// 專科護理師（NP）等院內進階護理職務未被前 8 類收錄，於此類分享。
+// 專科護理師（NP）等院內進階護理職務、特別護士（一對一受僱照護）未被前 8 類收錄，於此類分享。
 const WORKPLACE_TYPES = [
-  '專科護理師', '職護／廠護', '居家護理', '長照機構／護理之家', '學校護理師',
+  '專科護理師', '特護', '職護／廠護', '居家護理', '長照機構／護理之家', '學校護理師',
   '月子中心', '藥廠／醫材（MSL/CRA/CRC）', '公共衛生／衛生所', '其他',
 ];
 
@@ -32,7 +32,7 @@ const OTHER_FORM_SCHEMA = [
   }),
 
   { section: '職場屬性',
-    intro: '本表單收錄前面 8 類專門場域以外、較少被看見的多元護理職涯——包含<strong>專科護理師</strong>、居家／社區、長照、學校、月子中心、職護／廠護、臨床研究（CRA／CRC）、藥廠醫材與公衛等。請依實際情況填寫。' },
+    intro: '本表單收錄前面 8 類專門場域以外、較少被看見的多元護理職涯——包含<strong>專科護理師</strong>、特護、居家／社區、長照、學校、月子中心、職護／廠護、臨床研究（CRA／CRC）、藥廠醫材與公衛等。請依實際情況填寫。' },
   { name: 'workplaceType', label: '職場類型', type: 'radio', required: true,
     options: WORKPLACE_TYPES, help: '選最接近的類型，細節可於下方短評補充' },
   { name: 'practiceRegistration', label: '是否需執業登記', type: 'radio', required: true,

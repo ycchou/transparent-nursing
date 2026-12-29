@@ -1,14 +1,15 @@
 // 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=897b83e14b';
+import { initDepartmentForm } from './form-engine.js?v=693efbe120';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
+  LATE_FINISH_FREQ,
   buildSafetySection,
-} from './form-sections.js?v=897b83e14b';
+} from './form-sections.js?v=693efbe120';
 
 const OUTPATIENT_FORM_SCHEMA = [
   ...buildInstitutionSection({
@@ -33,7 +34,7 @@ const OUTPATIENT_FORM_SCHEMA = [
     options: ['是（PRN，需要時才上班）', '否（固定班表）', '部分 PRN'],
     help: 'P 班＝PRN，有需要時才來上班、不需要時放假' },
   { name: 'clinicOvertimeWeekly', label: '門診逾時週平均', type: 'radio',
-    options: ['幾乎不', '每週 1-2 次', '每週 3-4 次', '幾乎每診都逾時'],
+    options: LATE_FINISH_FREQ,
     help: '門診超過表定結束時間（延遲下診）的頻率' },
 
   ...OVERTIME_SECTION,

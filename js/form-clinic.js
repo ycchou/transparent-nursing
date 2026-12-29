@@ -1,14 +1,14 @@
 // 診所自建表單：只定義診所專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=897b83e14b';
+import { initDepartmentForm } from './form-engine.js?v=693efbe120';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=897b83e14b';
+} from './form-sections.js?v=693efbe120';
 
 // 診所科別（含醫美、洗腎診所等——皆為獨立基層診所）
 const CLINIC_SPECIALTIES = [
@@ -48,6 +48,8 @@ const CLINIC_FORM_SCHEMA = [
   { section: '班別與工時' },
   { name: 'clinicShift', label: '看診時段／班別', type: 'radio', required: true,
     options: ['純早診', '早＋午診', '早＋午＋晚診', '含夜診', '週末門診輪值', '其他'] },
+  { name: 'twelveHourShift', label: '會不會排 12 小時班', type: 'radio', required: true,
+    options: ['不會', '有時', '常態'], help: '一天連續上班 12 小時左右（例如早＋午＋晚診一路做到底）' },
   { name: 'dailyPatients', label: '每日看診人次', type: 'radio',
     options: ['30 以下', '30–60', '60–100', '100–150', '150 以上'],
     help: '你負責的診每天大約看多少人次' },
@@ -71,6 +73,10 @@ const CLINIC_FORM_SCHEMA = [
   { name: 'laborInsurance', label: '勞健保投保', type: 'radio',
     options: ['有，足額投保', '有，但以多報少', '無'],
     help: '雇主是否依實際薪資足額投保勞保／健保' },
+  { name: 'overtimePayCalc', label: '加班費計算方式', type: 'radio',
+    options: ['依勞基法', '工時水庫（總時數）', '不清楚'],
+    help: '<strong>依勞基法</strong>：每日超過 8 小時的部分就算加班。'
+      + '<strong>工時水庫</strong>：以一段期間（例如整月）的總時數計算，某天上超過 8 小時也不算加班，只有總時數超過才給。' },
   { name: 'holidayCompliance', label: '國定假日出勤補假／加倍', type: 'radio',
     options: ['依法給', '部分', '無／不清楚'],
     help: '國定假日上班是否依法補假或加倍給薪' },

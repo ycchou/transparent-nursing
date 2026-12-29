@@ -2,7 +2,7 @@
 // 證照公假公費 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 開刀房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
 
-import { initDepartmentForm } from './form-engine.js?v=897b83e14b';
+import { initDepartmentForm } from './form-engine.js?v=693efbe120';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -13,8 +13,9 @@ import {
   ON_CALL_FIELDS,
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
+  LATE_FINISH_FREQ,
   buildSafetySection,
-} from './form-sections.js?v=897b83e14b';
+} from './form-sections.js?v=693efbe120';
 
 // 值班型態：三班輪值或白班＋輪值夜間刀，才問小夜／大夜津貼
 const OR_SHIFTS = ['固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班', '其他'];
@@ -59,7 +60,7 @@ const OR_FORM_SCHEMA = [
 
   ...OVERTIME_SECTION,
   { name: 'lateCaseFreq', label: '因接刀或晚刀而延後下班的頻率', type: 'radio', required: true,
-    options: ['幾乎每天', '每週數次', '偶爾', '很少'] },
+    options: LATE_FINISH_FREQ, help: '超過表定下班時間仍在台上或等接刀' },
 
   { section: '職業傷害與防護' },
   { name: 'radiationExposure', label: '手術中的輻射暴露（C-arm、術中透視等）', type: 'radio',
