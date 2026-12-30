@@ -6,9 +6,9 @@
 //     hospitals: [{ id, name, level, history: { "11207": {day, eve, night} } }]
 //   }
 
-import { renderIcons } from './icons.js?v=dd1f40b1a1';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=dd1f40b1a1';
-import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=dd1f40b1a1';
+import { renderIcons } from './icons.js?v=8a3b277085';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=8a3b277085';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=8a3b277085';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -16,10 +16,10 @@ import {
   shiftStatus,
   classifyHospital as classifyHospitalView,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=dd1f40b1a1';
-import { skeletonRows } from './skeleton.js?v=dd1f40b1a1';
-import { escapeHtml } from './moderation.js?v=dd1f40b1a1';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=dd1f40b1a1';
+} from './nurse-ratio-view.js?v=8a3b277085';
+import { skeletonRows } from './skeleton.js?v=8a3b277085';
+import { escapeHtml } from './moderation.js?v=8a3b277085';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=8a3b277085';
 
 const DATA_URL = 'data/nurse-ratio.json?v=01e06bc301';
 
