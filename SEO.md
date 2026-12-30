@@ -2,12 +2,12 @@
 
 本站的 SEO 相關設定與「換網域」的一鍵操作說明。
 
-## 現行網域（暫時）
+## 現行網域
 
-目前正式網域為**暫時網域**，之後會再更換：
+正式網域（2026-12 起，GitHub Pages 自訂網域；舊網址 `ycchou.github.io/transparent-nursing` 會由 GitHub 自動導向）：
 
 ```
-ycchou.github.io/transparent-nursing
+transparent-nursing.org.tw
 ```
 
 這個字串是全站絕對網址的**唯一 token**，出現在：
@@ -25,7 +25,7 @@ ycchou.github.io/transparent-nursing
 
 ```bash
 # 把 OLD 換成目前字串、NEW 換成新網域（含子路徑，如有）
-OLD='ycchou.github.io/transparent-nursing'
+OLD='transparent-nursing.org.tw'
 NEW='nursing.example.tw'
 grep -rl "$OLD" --include='*.html' --include='*.xml' --include='*.txt' . \
   | xargs sed -i "s#${OLD//./\\.}#${NEW}#g"

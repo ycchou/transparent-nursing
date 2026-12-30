@@ -20,7 +20,7 @@ const MAX_FOLLOWS = 100;
 const DRAIN_CHUNK = 40;          // 每次執行最多送幾則（免費方案子請求上限 50，留餘裕）
 const MAX_SELF_HOPS = 25;        // service binding 接力上限（Cloudflare 限制單一呼叫鏈的深度）
 const SUBSCRIBE_PER_DAY = 200;   // 單一 IP 雜湊每日訂閱同步次數上限（每次追蹤／取消都會同步一次）
-const SITE = 'https://ycchou.github.io/transparent-nursing/';
+const SITE = 'https://transparent-nursing.org.tw/';
 
 // 只接受主流瀏覽器推播服務的端點，避免本 Worker 被拿來對任意網址發 POST
 const PUSH_HOSTS = [/(^|\.)fcm\.googleapis\.com$/, /(^|\.)push\.services\.mozilla\.com$/,

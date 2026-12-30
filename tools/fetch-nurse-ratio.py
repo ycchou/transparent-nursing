@@ -28,7 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'data', 'VPN登錄之各月份三班護病比')
 DATASET = 'https://data.gov.tw/api/v2/rest/dataset/168974'
 MANUAL_PAGE = 'https://www.nhi.gov.tw/ch/cp-15138-b2fee-3669-1.html'
-UA = 'Mozilla/5.0 (transparent-nursing data fetcher; +https://ycchou.github.io/transparent-nursing/)'
+UA = 'Mozilla/5.0 (transparent-nursing data fetcher; +https://transparent-nursing.org.tw/)'
 
 
 def get(url, timeout=120):

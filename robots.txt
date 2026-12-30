@@ -11,4 +11,4 @@ Disallow: /data/mock/
 Disallow: /tools/
 
 # Sitemap
-Sitemap: https://ycchou.github.io/transparent-nursing/sitemap.xml
+Sitemap: https://transparent-nursing.org.tw/sitemap.xml

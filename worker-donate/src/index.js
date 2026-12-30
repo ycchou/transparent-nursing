@@ -19,7 +19,7 @@ const ALLOWED_ORIGINS = [
 ];
 
 // 付款成功後導回本站感謝頁（前端讀 ?donate=done 顯示感謝橫幅）。
-const THANKYOU_URL = 'https://ycchou.github.io/transparent-nursing/support.html?donate=done';
+const THANKYOU_URL = 'https://transparent-nursing.org.tw/support.html?donate=done';
 // RT 職場透明化平台（source='rt'）預設導回頁；若前端有帶合法 backUrl 則優先用之。
 const RT_THANKYOU_URL = 'https://trtu.org.tw/RT_platform/?donate=done';
 // 允許作為導回網址的主機（防開放式轉址）。
@@ -40,7 +40,7 @@ function originAllowed(origin) {
 function corsHeaders(origin) {
   const ok = originAllowed(origin);
   return {
-    'Access-Control-Allow-Origin': ok ? origin : 'https://ycchou.github.io',
+    'Access-Control-Allow-Origin': ok ? origin : 'https://transparent-nursing.org.tw',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin',

@@ -34,7 +34,7 @@ function phone(body, { dim = false } = {}) {
 const safariPage = (target) => phone(`
   <div class="ig-status"></div>
   ${LINES}
-  <div class="ig-urlbar ig-urlbar-bottom">${SVG.lock}<span>ycchou.github.io</span></div>
+  <div class="ig-urlbar ig-urlbar-bottom">${SVG.lock}<span>transparent-nursing.org.tw</span></div>
   <div class="ig-toolbar">
     <span class="ig-ico">${SVG.back}</span><span class="ig-ico">${SVG.fwd}</span>
     <span class="ig-ico">${target === 'share' ? hl(SVG.share) : SVG.share}</span>
@@ -55,7 +55,7 @@ const shareSheet = (items, targetIdx) => phone(`
 const iosAddDialog = (webAppToggle) => phone(`
   <div class="ig-status"></div>
   <div class="ig-navbar"><span>取消</span><strong>加入主畫面</strong>${hl('<span class="ig-accent">新增</span>')}</div>
-  <div class="ig-add-card">${APP_ICON}<div><div class="ig-add-name">護理職場透明化</div><div class="ig-add-url">ycchou.github.io</div></div></div>
+  <div class="ig-add-card">${APP_ICON}<div><div class="ig-add-name">護理職場透明化</div><div class="ig-add-url">transparent-nursing.org.tw</div></div></div>
   ${webAppToggle ? '<div class="ig-toggle-row"><span>以網頁 App 開啟</span><span class="ig-toggle on"></span></div>' : ''}
   <div class="ig-keyboard"></div>`);
 
@@ -69,18 +69,18 @@ const homeScreen = () => phone(`
 
 const chromeIosPage = () => phone(`
   <div class="ig-status"></div>
-  <div class="ig-urlbar ig-urlbar-top"><span class="ig-url-txt">${SVG.lock}ycchou.github.io</span>${hl(`<span class="ig-ico ig-ico-sm">${SVG.share}</span>`)}</div>
+  <div class="ig-urlbar ig-urlbar-top"><span class="ig-url-txt">${SVG.lock}transparent-nursing.org.tw</span>${hl(`<span class="ig-ico ig-ico-sm">${SVG.share}</span>`)}</div>
   ${LINES}
   <div class="ig-toolbar"><span class="ig-ico">${SVG.back}</span><span class="ig-ico">${SVG.fwd}</span><span class="ig-ico">${SVG.plusSquare}</span><span class="ig-ico">${SVG.tabs}</span><span class="ig-ico">${SVG.dotsH}</span></div>`);
 
 const androidPage = () => phone(`
   <div class="ig-status"></div>
-  <div class="ig-urlbar ig-urlbar-top"><span class="ig-url-txt">${SVG.lock}ycchou.github.io</span><span class="ig-ico ig-ico-sm">${SVG.tabs}</span>${hl(`<span class="ig-ico ig-ico-sm">${SVG.dotsV}</span>`)}</div>
+  <div class="ig-urlbar ig-urlbar-top"><span class="ig-url-txt">${SVG.lock}transparent-nursing.org.tw</span><span class="ig-ico ig-ico-sm">${SVG.tabs}</span>${hl(`<span class="ig-ico ig-ico-sm">${SVG.dotsV}</span>`)}</div>
   ${LINES}`);
 
 const androidMenu = () => phone(`
   <div class="ig-status"></div>
-  <div class="ig-urlbar ig-urlbar-top"><span class="ig-url-txt">${SVG.lock}ycchou.github.io</span></div>
+  <div class="ig-urlbar ig-urlbar-top"><span class="ig-url-txt">${SVG.lock}transparent-nursing.org.tw</span></div>
   ${LINES}
   <div class="ig-menu">
     <div class="ig-row"><span class="ig-row-txt">新增分頁</span></div>
@@ -101,7 +101,7 @@ const androidDialog = () => phone(`
 
 const desktopBar = () => `
   <div class="ig-desktop">
-    <div class="ig-desk-bar"><span class="ig-desk-url">${SVG.lock}ycchou.github.io/transparent-nursing</span>${hl(`<span class="ig-ico ig-ico-sm">${SVG.install}</span>`)}<span class="ig-ico ig-ico-sm">${SVG.dotsV}</span></div>
+    <div class="ig-desk-bar"><span class="ig-desk-url">${SVG.lock}transparent-nursing.org.tw</span>${hl(`<span class="ig-ico ig-ico-sm">${SVG.install}</span>`)}<span class="ig-ico ig-ico-sm">${SVG.dotsV}</span></div>
     <div class="ig-desk-body">${LINES}</div>
   </div>`;
 

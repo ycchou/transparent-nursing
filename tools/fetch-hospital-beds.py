@@ -36,7 +36,7 @@ OUT_DIR = os.path.join(ROOT, 'data', 'beds')
 HIST_DIR = os.path.join(ROOT, 'data', 'beds-history')
 INDEX = os.path.join(ROOT, 'data', 'hospital-beds.json')
 BASE = 'https://openinfo.mohw.gov.tw'
-UA = 'Mozilla/5.0 (transparent-nursing data fetcher; +https://ycchou.github.io/transparent-nursing/)'
+UA = 'Mozilla/5.0 (transparent-nursing data fetcher; +https://transparent-nursing.org.tw/)'
 WORKERS = 4
 # 「總病床」只算一般＋特殊；「其他」是手術台、產台、診療室等，不算病床
 BED_KINDS = ('一般病床', '特殊病床')

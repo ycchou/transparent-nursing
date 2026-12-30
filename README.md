@@ -2,7 +2,7 @@
 
 > **讓真實的職場資訊，被下一個護理師看見。**
 
-🌐 **網站**：https://ycchou.github.io/transparent-nursing/
+🌐 **網站**：https://transparent-nursing.org.tw/
 
 ---
 
@@ -30,7 +30,7 @@
 
 網站分為兩大類：**社群分享**（護理師投稿）與**官方資料**（政府公開資料整理）。
 
-### 📊 [分享平台](https://ycchou.github.io/transparent-nursing/platform.html)
+### 📊 [分享平台](https://transparent-nursing.org.tw/platform.html)
 護理師匿名投稿的職場資料，依 10 大護理工作場域分眾呈現：
 
 > 病房 / 加護病房 / 急診 / 精神科 / 開刀房 / 檢查介入 / 門診 / 診所 / 洗腎室 / 其他（專科護理師、特護、居家、長照、學校、職護…）
@@ -41,7 +41,7 @@
 
 未投稿的訪客先看到精簡版；投稿後即解鎖完整內容，並會拿到一組**解鎖碼**，可在其他裝置輸入（解鎖碼與投稿內容不關聯）。
 
-### 🏥 [機構總覽](https://ycchou.github.io/transparent-nursing/hospital.html)（旗艦整合頁）
+### 🏥 [機構總覽](https://transparent-nursing.org.tw/hospital.html)（旗艦整合頁）
 輸入一家醫院，**一頁看全**該機構的所有面向，以「機構代號」為錨串接五大資料源：
 
 - **三班護病比**（VPN 登錄）
@@ -52,13 +52,13 @@
 
 另附**病床設施**（衛福部登記之各類病床數）。涵蓋 481 家評鑑合格醫院。**多院區醫院**（如臺北市立聯合醫院、耕莘醫院）以**院區頁簽**分別呈現護病比與人力監控，切換院區不必一路下拉。
 
-### 🩺 [三班護病比](https://ycchou.github.io/transparent-nursing/nurse-ratio.html)
+### 🩺 [三班護病比](https://transparent-nursing.org.tw/nurse-ratio.html)
 健保特約醫院於 VPN 登錄的**白班／小夜／大夜**急性一般病床護病比，477 家、民國 112/07–115/09 逐月資料。依醫院層級套用達標標準，分級標示合規情形；多院區各院區分別呈現。
 
-### 💰 [醫院財務](https://ycchou.github.io/transparent-nursing/financials.html)
+### 💰 [醫院財務](https://transparent-nursing.org.tw/financials.html)
 健保署「醫院財務資訊公開」整理，259 家醫院的整體損益、醫務利益率、醫務收入等，可**全院排序比較**，點入單一醫院看**多年趨勢圖**。
 
-### 👥 [人力監控](https://ycchou.github.io/transparent-nursing/personnel.html)
+### 👥 [人力監控](https://transparent-nursing.org.tw/personnel.html)
 衛福部「醫院醫事人力持續性監測結果」整理，471 筆（含院區）、民國 108/07–115/10 逐月。呈現 **13 種醫事職類**（醫師、護產、藥事、放射、檢驗、呼吸治療、物理／職能／語言治療…）的實際人數與各類病床數變化：
 
 - 單院時間序列 + 全國逐月儀錶板
@@ -66,7 +66,7 @@
 - 未填報之月份線段中斷、**不補值**，忠實呈現
 - 多院區以院區頁簽切換（比照護病比）
 
-### ⚠️ [違規紀錄](https://ycchou.github.io/transparent-nursing/records.html)
+### ⚠️ [違規紀錄](https://transparent-nursing.org.tw/records.html)
 整合三支政府公開的醫療機構違規資料，並比對到對應醫院：
 
 - **勞檢**（勞動基準法）
@@ -75,7 +75,7 @@
 
 哪間醫院被罰過幾次、違反哪些條款、罰鍰多少，一目了然。
 
-### 📈 [統計摘要](https://ycchou.github.io/transparent-nursing/stats.html)
+### 📈 [統計摘要](https://transparent-nursing.org.tw/stats.html)
 社群分享資料的全景視覺化：投稿分布、機構類別 × 工作場域交叉、每週工時分布（55hr+ 紅色警示）、加班費合規、推薦指數、年薪分布（Q1／中位數／Q3）、地點分布。
 
 **還整合三份官方報告**作為對照基準：
@@ -86,13 +86,13 @@
 ### 🧮 薪資百分位試算
 在分享平台輸入你的年薪 → 立刻告訴你**在同條件護理師中排第幾百分位**。可隱藏具體數字後**產生分享圖到社群**，跟同行討論你的薪水合不合理。
 
-### 📝 [填寫表單](https://ycchou.github.io/transparent-nursing/participate.html)
+### 📝 [填寫表單](https://transparent-nursing.org.tw/participate.html)
 10 個工作場域對應 10 份自建表單，**全部已上線**。共通題（機構基本資料、勞動強度、職場安全、薪資與年資、整體評價）各類相同、可跨類比較；各場域另有專屬題（例：開刀房人力配置與晚刀、診所兩頭班與加班費計算、檢查室 on call 與輻射防護）。完整題目與選項見 [docs/form-fields-overview.md](docs/form-fields-overview.md)。
 
 ### 🔔 機構追蹤
 把網站加到主畫面（PWA）後，可追蹤關心的醫院：有**新分享、新財報、護病比更新**時收到推播。追蹤清單存在你的裝置上，推播訂閱不與任何投稿關聯。
 
-### 💚 [支持我們](https://ycchou.github.io/transparent-nursing/support.html)
+### 💚 [支持我們](https://transparent-nursing.org.tw/support.html)
 平台沒有廣告、沒有商業模式，營運費用靠小額捐款（綠界金流）。
 
 ## 匿名性與隱私 — 重要承諾
@@ -123,7 +123,7 @@
 ## 怎麼參與？
 
 ### 我想分享我的職場
-直接到 [填寫表單](https://ycchou.github.io/transparent-nursing/participate.html)。約 4–6 分鐘填完，完全匿名，中途離開會自動保存草稿。
+直接到 [填寫表單](https://transparent-nursing.org.tw/participate.html)。約 4–6 分鐘填完，完全匿名，中途離開會自動保存草稿。
 
 **建議**：
 

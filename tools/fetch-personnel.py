@@ -40,7 +40,7 @@ LEVEL_ALIASES = {'醫學中心': ('醫學中心',), '區域醫院': ('區域醫�
 def has_level(files, lv):
     return any(n in f for f in files for n in LEVEL_ALIASES[lv])
 FIRST_MONTH = (108, 7)   # 108/03～06 為掃描影像，build-personnel.py 不解析，也不用抓
-UA = 'Mozilla/5.0 (transparent-nursing data fetcher; +https://ycchou.github.io/transparent-nursing/)'
+UA = 'Mozilla/5.0 (transparent-nursing data fetcher; +https://transparent-nursing.org.tw/)'
 
 
 def api(path, payload):
