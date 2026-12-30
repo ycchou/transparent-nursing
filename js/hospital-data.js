@@ -1,13 +1,13 @@
 // hospital-data.js — 機構總覽頁的資料載入與共用狀態（醫院清單、違規對照、護病比單院小檔、眾包與違規資料）。
 
-import { loadAll } from './data-loader.js?v=3d8e5a1de5';
+import { loadAll } from './data-loader.js?v=648a14748b';
 
-import { createCsvLoader } from './csv-loader.js?v=3d8e5a1de5';
-import { parseROCDate, parseFine, shortenLocation } from './records-format.js?v=3d8e5a1de5';
+import { createCsvLoader } from './csv-loader.js?v=648a14748b';
+import { parseROCDate, parseFine, shortenLocation } from './records-format.js?v=648a14748b';
 
-import { registerFormerCodes } from './hospital-merges.js?v=3d8e5a1de5';
+import { registerFormerCodes } from './hospital-merges.js?v=648a14748b';
 
-import { VIOL_FEEDS } from './config.js?v=3d8e5a1de5';
+import { VIOL_FEEDS } from './config.js?v=648a14748b';
 
 const MERGED_URL = 'data/hospitals-merged.json?v=8cc5610e0d';
 const VIOL_MAP_URL = 'data/violations-hospital-map.json?v=c1d276f733';

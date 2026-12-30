@@ -1,9 +1,9 @@
 // CSV 載入 + 解析 + 雙層 cache（記憶體 + localStorage）
 // 之後把 CATEGORIES[].csvUrl 改成 Google Sheet 發布 CSV URL 即可
-import { CATEGORIES } from './config.js?v=3d8e5a1de5';
-import { currentMode } from './env.js?v=3d8e5a1de5';
-import { fetchCsvText } from './sheet-fetch.js?v=3d8e5a1de5';
-import { needsFreshData, isForcedFresh } from './fresh-data.js?v=3d8e5a1de5';
+import { CATEGORIES } from './config.js?v=648a14748b';
+import { currentMode } from './env.js?v=648a14748b';
+import { fetchCsvText } from './sheet-fetch.js?v=648a14748b';
+import { needsFreshData, isForcedFresh } from './fresh-data.js?v=648a14748b';
 
 // 記憶體 cache：同 session 內不重抓
 const cache = new Map();
@@ -325,7 +325,8 @@ export function clearCache() {
 }
 
 /**
- * 啟動自動定時背景刷新（10 分鐘一次）
+ * 啟動自動定時背景刷新（10 分鐘一次）。只有分享平台用：抓到新分享時浮出「有 N 筆新分享」提示。
+ * 首頁、統計頁不用——畫面不會因此更新，只是多耗 Worker 額度；重新整理一律抓最新。
  *
  * SWR 行為：
  * - 對全部類別觸發 `refreshInBackground`：靜默 fetch → 寫進 localStorage + memory cache
