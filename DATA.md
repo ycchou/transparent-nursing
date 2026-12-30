@@ -1,6 +1,6 @@
 # 資料檔說明（DATA.md）
 
-本站無資料庫，所有資料都是 `data/` 底下的靜態檔，由 GitHub Pages 直接提供。
+官方資料都是 `data/` 底下的靜態檔，由 GitHub Pages 直接提供；護理師投稿則存在 Google Sheet（見 [docs/sheet-setup.md](docs/sheet-setup.md)），Cloudflare Workers 的 D1 只存限流雜湊、解鎖碼雜湊、推播訂閱與捐款訂單，不存投稿內容。
 本文件說明**每個資料檔的來源、由哪支工具產生、是否供前端即時讀取、以及能不能手改**，
 避免誤改到「一 rebuild 就被覆蓋」的生成檔。
 

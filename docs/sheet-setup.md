@@ -178,8 +178,7 @@ csvUrls: {
 
 ## 個資注意
 
-表單不要收 email、IP、Google 帳號。若用 Google Form 當備援入口，
-記得在「設定 → 回應」關閉「收集電子郵件地址」與「限制每人回覆 1 次」。
+表單不要收 email、IP、Google 帳號。現行表單為自建表單（經 tn-submit Worker 寫入），不經 Google Form；若日後改用 Google Form 當備援入口，記得在「設定 → 回應」關閉「收集電子郵件地址」與「限制每人回覆 1 次」。
 
 ## Troubleshooting
 
