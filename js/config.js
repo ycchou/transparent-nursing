@@ -2,13 +2,13 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=b10ba7d711';
-import { csvUrlFor } from './env.js?v=b10ba7d711';
+import { C } from './theme.js?v=3d8e5a1de5';
+import { csvUrlFor } from './env.js?v=3d8e5a1de5';
 
 export const SITE = {
   name: '護理職場透明化運動',
   tagline: '讓真實的職場資訊，被下一個護理師看見',
-  contactEmail: 'transparentnursing@example.org',
+  contactEmail: 'service@transparent-nursing.org.tw',
   repoUrl: 'https://github.com/ycchou/transparent-nursing',   // 原始碼公開（頁尾、關於頁連結）
   lastUpdated: '自動依資料動態計算',
   // 捐款後端（綠界 ECPay）Cloudflare Worker。見 worker-donate/。留空＝顯示「設定中」。

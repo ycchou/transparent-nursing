@@ -84,7 +84,7 @@ async function vapidAuthHeader(endpoint, env) {
 
   const exp = now + 12 * 3600;
   const part = (o) => b64urlEncode(enc.encode(JSON.stringify(o)));
-  const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud, exp, sub: env.VAPID_SUBJECT || 'mailto:admin@example.org' })}`;
+  const unsigned = `${part({ typ: 'JWT', alg: 'ES256' })}.${part({ aud, exp, sub: env.VAPID_SUBJECT || 'mailto:service@transparent-nursing.org.tw' })}`;
   // WebCrypto 的 ECDSA 簽章本來就是 JWS 要的 r||s 格式，不必轉 DER
   const sig = await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, enc.encode(unsigned));
   const header = `vapid t=${unsigned}.${b64urlEncode(sig)}, k=${env.VAPID_PUBLIC_KEY}`;

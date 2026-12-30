@@ -43,7 +43,7 @@ python tools/check-seo.py   # 若有；否則見本檔末的內嵌檢查
 ### 注意事項
 
 - **子路徑**：GitHub Pages 專案頁是 `使用者.github.io/專案名/`（含子路徑）；自訂網域通常是根目錄（無子路徑）。因為 token 直接接在 `https://` 之後、後面才是 `/path`，所以 `NEW` 只要填「host（＋子路徑）」即可，各頁面路徑會自動接續正確。
-- **聯絡 Email**：`about.html` / `terms.html` 內的 `transparentnursing@example.org` 是**佔位 Email**（非網址，`sed` 不會動到），請另行換成真實信箱。
+- **聯絡 Email**：`service@transparent-nursing.org.tw`（Cloudflare Email Routing 轉寄，出現在 `js/config.js` 的 `SITE.contactEmail`、`about.html`、`terms.html`、`support.html`、Worker 的 `VAPID_SUBJECT`）。上面的換網域指令會一併換掉信箱網域；轉寄規則在 Cloudflare → Email → Email Routing。
 
 ## 已完成的 SEO 項目
 
