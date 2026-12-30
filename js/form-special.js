@@ -3,7 +3,7 @@
 // 這類單位多半只上白班、以 on call 被叫回支援急做，且常有輻射暴露——所以不問三班護病比與夜班津貼，
 // 改問 on call 值班與輻射防護。
 
-import { initDepartmentForm } from './form-engine.js?v=8a3b277085';
+import { initDepartmentForm } from './form-engine.js?v=b33e4cb9c7';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
@@ -14,7 +14,7 @@ import {
   RADIATION_PROTECTION_FIELD,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=8a3b277085';
+} from './form-sections.js?v=b33e4cb9c7';
 
 // 值班型態（比照開刀房）：選「固定白班，不需 on call」就不必回答 on call 各題
 const SPECIAL_SHIFTS = ['固定白班＋on call', '白班＋輪值夜間班', '三班輪值', '固定白班，不需 on call', '其他'];

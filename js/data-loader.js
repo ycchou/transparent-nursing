@@ -1,9 +1,9 @@
 // CSV 載入 + 解析 + 雙層 cache（記憶體 + localStorage）
 // 之後把 CATEGORIES[].csvUrl 改成 Google Sheet 發布 CSV URL 即可
-import { CATEGORIES } from './config.js?v=8a3b277085';
-import { currentMode } from './env.js?v=8a3b277085';
-import { fetchCsvText } from './sheet-fetch.js?v=8a3b277085';
-import { needsFreshData, isForcedFresh } from './fresh-data.js?v=8a3b277085';
+import { CATEGORIES } from './config.js?v=b33e4cb9c7';
+import { currentMode } from './env.js?v=b33e4cb9c7';
+import { fetchCsvText } from './sheet-fetch.js?v=b33e4cb9c7';
+import { needsFreshData, isForcedFresh } from './fresh-data.js?v=b33e4cb9c7';
 
 // 記憶體 cache：同 session 內不重抓
 const cache = new Map();
@@ -16,7 +16,7 @@ const TTL_MS = 10 * 60 * 1000;                // 10 分鐘自動失效
 // key 帶資料模式：測試資料與正式資料各自 cache，切換 ?data= 不會讀到另一邊的殘留
 const STORAGE_KEY = (slug) => `nursing_csv_${CACHE_VERSION}_${currentMode()}_${slug}`;
 const FETCH_TIMEOUT_MS = 12000;
-const AUTO_REFRESH_INTERVAL_MS = 10 * 60 * 1000;  // 10 分鐘自動背景刷新
+const AUTO_REFRESH_INTERVAL_MS = 30 * 60 * 1000;  // 30 分鐘自動背景刷新（只有分享平台用）
 
 // 背景刷新進行中的旗標，避免同一類別並發刷
 const refreshing = new Set();
@@ -325,7 +325,7 @@ export function clearCache() {
 }
 
 /**
- * 啟動自動定時背景刷新（10 分鐘一次）。只有分享平台用：抓到新分享時浮出「有 N 筆新分享」提示。
+ * 啟動自動定時背景刷新（30 分鐘一次）。只有分享平台用：抓到新分享時浮出「有 N 筆新分享」提示。
  * 首頁、統計頁不用——畫面不會因此更新，只是多耗 Worker 額度；重新整理一律抓最新。
  *
  * SWR 行為：
@@ -333,7 +333,7 @@ export function clearCache() {
  * - **不清舊 cache、不阻塞、不觸發 UI 重畫**
  * - 用戶在「當次 session 中看到的永遠是當下開頁的 snapshot」，下次造訪才換新版
  * - 分頁在背景（document.hidden）時暫停，不為沒人在看的分頁消耗 Worker 額度；
- *   切回前景時若距上次刷新已滿 10 分鐘，立刻補刷一次
+ *   切回前景時若距上次刷新已滿 30 分鐘，立刻補刷一次
  *
  * @returns {Function} 停止函式
  */
