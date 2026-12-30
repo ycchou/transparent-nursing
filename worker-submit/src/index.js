@@ -18,7 +18,8 @@
 import { handleSubscribe, handleUnsubscribe, handleNotify, drain, authorized, notifyNewComment } from './push.js';
 
 const ALLOWED_ORIGINS = ['https://transparent-nursing.org.tw', 'https://www.transparent-nursing.org.tw',
-  'https://ycchou.github.io', 'http://localhost', 'http://127.0.0.1'];
+  'https://ycchou.github.io',   // 舊網址（已導向新網域），保留給舊版已安裝的 App
+  'http://localhost', 'http://127.0.0.1'];
 const CAP_PER_DEVICE_PER_DAY = 5; // 單一裝置每日提交上限（可調；與 js/form-engine.js MAX_SUBMITS_PER_DAY 一致）
 const CAP_PER_IP_PER_DAY = 20;    // 單一 IP 每日總上限（可調）：擋反覆清瀏覽器資料刷新裝置 ID；醫院 Wi-Fi／電信共用 IP 正常碰不到
 const MAX_LINKS = 0;             // 自由文字允許的連結數（廣告多帶連結；0 = 不允許，可調）
@@ -104,7 +105,7 @@ function sanitizeFields(fields) {
 function originAllowed(o) { return !!o && ALLOWED_ORIGINS.some((a) => o === a || o.startsWith(a + ':')); }
 function corsHeaders(o) {
   return {
-    'Access-Control-Allow-Origin': originAllowed(o) ? o : 'https://ycchou.github.io',
+    'Access-Control-Allow-Origin': originAllowed(o) ? o : 'https://transparent-nursing.org.tw',
     'Access-Control-Allow-Methods': 'POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type',
     'Vary': 'Origin',

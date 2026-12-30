@@ -12,7 +12,7 @@
 const ALLOWED_ORIGINS = [
   'https://transparent-nursing.org.tw',
   'https://www.transparent-nursing.org.tw',
-  'https://ycchou.github.io',   // 舊網址：GitHub Pages 會導到新網域，保留給過渡期
+  'https://ycchou.github.io',   // 舊網址（已導向新網域），保留給舊版已安裝的 App
   'https://trtu.org.tw',
   'http://localhost',
   'http://127.0.0.1',

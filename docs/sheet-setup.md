@@ -89,7 +89,7 @@ export const MODE = 'mock';   // 'mock' | 'live'
 
 ## Step 3：Turnstile
 
-Cloudflare Dashboard → Turnstile → 新增網站，網域填 `transparent-nursing.org.tw`（過渡期可一併加 `ycchou.github.io`），拿到：
+Cloudflare Dashboard → Turnstile → 新增網站，網域填 `transparent-nursing.org.tw`、`www.transparent-nursing.org.tw`（本機測試再加 `localhost`、`127.0.0.1`），拿到：
 - **Site Key**（公開值，填進 `js/env.js` 的 `LIVE.turnstileSiteKey`）
 - **Secret Key**（機密，Step 4 設成 Worker secret）
 

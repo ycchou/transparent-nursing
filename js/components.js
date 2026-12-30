@@ -1,10 +1,10 @@
 // 共用 header / footer 注入 + 工具函式
-import { SITE, CATEGORIES } from './config.js?v=47437961fb';
-import { icon, renderIcons } from './icons.js?v=47437961fb';
-import { initPWAPrompt, showInstallGuide, isAppInstalled } from './pwa-prompt.js?v=47437961fb';
-import { initScrollHints } from './scroll-hint.js?v=47437961fb';
-import { initPullToRefresh } from './pull-to-refresh.js?v=47437961fb';
-import { mountModeBadge } from './env.js?v=47437961fb';
+import { SITE, CATEGORIES } from './config.js?v=b10ba7d711';
+import { icon, renderIcons } from './icons.js?v=b10ba7d711';
+import { initPWAPrompt, showInstallGuide, isAppInstalled } from './pwa-prompt.js?v=b10ba7d711';
+import { initScrollHints } from './scroll-hint.js?v=b10ba7d711';
+import { initPullToRefresh } from './pull-to-refresh.js?v=b10ba7d711';
+import { mountModeBadge } from './env.js?v=b10ba7d711';
 
 // 主辦/協作工會 — 共用資料（footer / hero strip / about 都引用）
 export const ORGS = {
@@ -391,7 +391,7 @@ function footerHTML() {
         <div class="org-strip-divider"></div>
         ${orgStripHTML()}
         <div class="footer-bottom">
-          <span>© ${new Date().getFullYear()} 護理職場透明化運動 · Prototype</span>
+          <span>© ${new Date().getFullYear()} 護理職場透明化運動</span>
           <span>致敬 <a href="https://trtu.org.tw/RT_platform/" target="_blank" rel="noopener">呼吸治療師勞動分享平台</a></span>
         </div>
       </div>
@@ -459,14 +459,14 @@ export function mountLayout() {
   // 沒追蹤的人不多載任何東西
   try {
     if ((localStorage.getItem('tn:follows') || '{}').length > 2 || localStorage.getItem('tn:push_cleanup')) {
-      import('./follow.js?v=47437961fb').then((m) => m.healthCheck()).catch(() => {});
+      import('./follow.js?v=b10ba7d711').then((m) => m.healthCheck()).catch(() => {});
     }
   } catch {}
   // 解鎖連結（#unlock=碼）：才動態載入 unlock.js／toast.js，平常開頁不多載。
   // 開頁時檢查一次；已在頁面上時貼上連結只會改 hash、不會重新載入，所以也聽 hashchange。
   const tryUnlockHash = () => {
     if (!location.hash.startsWith('#unlock=')) return;
-    Promise.all([import('./unlock.js?v=47437961fb'), import('./toast.js?v=47437961fb')])
+    Promise.all([import('./unlock.js?v=b10ba7d711'), import('./toast.js?v=b10ba7d711')])
       .then(([u, t]) => u.handleUnlockHash({ toast: t.showToast }))
       .catch((e) => console.warn('[unlock] 載入失敗：', e.message));
   };
@@ -512,7 +512,7 @@ export function mountLayout() {
 
   // 背景預載 platform 資料 + 樞紐大檔：切到分享平台/機構總覽/護病比/人力監控時即時顯示
   // 動態 import 避免循環依賴與初始 parse 成本
-  import('./data-loader.js?v=47437961fb')
+  import('./data-loader.js?v=b10ba7d711')
     .then(({ preloadAll, preloadStaticData }) => {
       preloadAll && preloadAll();
       preloadStaticData && preloadStaticData();
@@ -524,13 +524,13 @@ export function mountLayout() {
   wireNavPrefetch(document.getElementById('app-footer'));
 
   // 背景預載勞檢/性平/職安紀錄資料：同樣讓使用者切過去時即時顯示
-  import('./violations.js?v=47437961fb')
+  import('./violations.js?v=b10ba7d711')
     .then(({ preloadViolations }) => preloadViolations && preloadViolations())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
-  import('./gender.js?v=47437961fb')
+  import('./gender.js?v=b10ba7d711')
     .then(({ preloadGender }) => preloadGender && preloadGender())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
-  import('./osha.js?v=47437961fb')
+  import('./osha.js?v=b10ba7d711')
     .then(({ preloadOsha }) => preloadOsha && preloadOsha())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
 }

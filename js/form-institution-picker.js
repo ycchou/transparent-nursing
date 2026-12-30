@@ -1,13 +1,13 @@
 // form-institution-picker.js — 表單的「機構名稱」自動建議：依選的機構層級篩選醫院（手機為底部選單），
 // 清單來自 data/hospitals-master.json（評鑑名單＋VPN 補充）。
 
-import { icon } from './icons.js?v=47437961fb';
+import { icon } from './icons.js?v=b10ba7d711';
 
-import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=47437961fb';
+import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=b10ba7d711';
 
-import { escapeHtml } from './moderation.js?v=47437961fb';
+import { escapeHtml } from './moderation.js?v=b10ba7d711';
 
-import { showToast } from './toast.js?v=47437961fb';
+import { showToast } from './toast.js?v=b10ba7d711';
 
 // ===== 機構名稱 autocomplete（依評鑑等級篩選醫院）=====
 

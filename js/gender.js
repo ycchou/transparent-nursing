@@ -1,10 +1,10 @@
 // 性平紀錄頁面 — 使用共用的 records-page.js／csv-loader.js
 // 資料來源：勞動部性別平等工作法違規紀錄
 
-import { parseROCDate, parseFine, extractLawArticles, shortenLocation, getCachedCount } from './records-format.js?v=47437961fb';
-import { createCsvLoader } from './csv-loader.js?v=47437961fb';
-import { initRecordsPage } from './records-page.js?v=47437961fb';
-import { VIOL_FEEDS } from './config.js?v=47437961fb';
+import { parseROCDate, parseFine, extractLawArticles, shortenLocation, getCachedCount } from './records-format.js?v=b10ba7d711';
+import { createCsvLoader } from './csv-loader.js?v=b10ba7d711';
+import { initRecordsPage } from './records-page.js?v=b10ba7d711';
+import { VIOL_FEEDS } from './config.js?v=b10ba7d711';
 
 const FEED = VIOL_FEEDS.find((x) => x.key === 'gender');   // Sheet 網址與快取鍵集中在 config.js
 const LOG_TAG = '[gender]';

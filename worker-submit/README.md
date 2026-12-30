@@ -21,7 +21,7 @@
 
 ## 你需要先準備
 
-1. **Turnstile**（Cloudflare Dashboard → Turnstile → 新增網站，網域 `ycchou.github.io`）
+1. **Turnstile**（Cloudflare Dashboard → Turnstile → 新增網站，網域 `transparent-nursing.org.tw`、`www.transparent-nursing.org.tw`；本機測試加 `localhost`、`127.0.0.1`）
    - Site Key（公開，之後嵌前端）
    - Secret Key（機密，設為 Worker secret `TURNSTILE_SECRET`）
 2. **Google Sheet**：建一個試算表，記下網址中的 SHEET_ID。
@@ -73,7 +73,7 @@ wrangler deploy                   # 取得 https://tn-submit.<子網域>.workers
 ```bash
 # 缺 token 應回 403（captcha）
 curl -X POST https://tn-submit.<子網域>.workers.dev/submit \
-  -H 'Origin: https://ycchou.github.io' -d 'foo=bar'
+  -H 'Origin: https://transparent-nursing.org.tw' -d 'foo=bar'
 ```
 
 ## 機構追蹤推播（Web Push）

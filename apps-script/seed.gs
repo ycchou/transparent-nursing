@@ -14,7 +14,7 @@
  *     · 更保險的做法是開兩份試算表：測試用的灌 mock、正式的保持乾淨
  */
 // 試算表由 submit.gs 的 book_() 決定（指令碼屬性 SHEET_ID，或本專案所屬的試算表）
-const SEED_BASE_URL = 'https://ycchou.github.io/transparent-nursing/data/mock/';
+const SEED_BASE_URL = 'https://transparent-nursing.org.tw/data/mock/';
 const SEED_CATEGORIES = ['ward', 'icu', 'er', 'or', 'outpatient', 'clinic', 'dialysis', 'psych', 'special', 'other'];
 const SEED_MARK_COLUMN = 'dataSource';           // 'mock' = 本支灌的，'form' = 真投稿
 

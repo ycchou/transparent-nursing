@@ -4,7 +4,7 @@
 
 ## 現行網域
 
-正式網域（2026-12 起，GitHub Pages 自訂網域；舊網址 `ycchou.github.io/transparent-nursing` 會由 GitHub 自動導向）：
+正式網域（2026-12 起，GitHub Pages 自訂網域；DNS 在 Cloudflare，`www` 與舊網址 `ycchou.github.io/transparent-nursing` 皆自動導向）：
 
 ```
 transparent-nursing.org.tw
@@ -62,6 +62,9 @@ python tools/check-seo.py   # 若有；否則見本檔末的內嵌檢查
 ## 換網域後別忘了
 
 1. 到 **Google Search Console** 重新驗證新網域、提交 `sitemap.xml`。
-2. 若沿用 GitHub Pages 自訂網域，設定 `CNAME` 檔並在 DNS 設好紀錄。
-3. 用 [Rich Results Test](https://search.google.com/test/rich-results) 抽驗幾頁 JSON-LD。
-4. 用 FB [Sharing Debugger](https://developers.facebook.com/tools/debug/) 重新抓取 OG 卡片快取。
+2. GitHub Pages 自訂網域：本站以 GitHub Actions 部署，不用 `CNAME` 檔，改在 repo Settings → Pages 設定（或 `gh api -X PUT repos/<owner>/<repo>/pages -f cname=<網域>`），DNS 設好後勾 Enforce HTTPS。
+   - 網域根目錄設 4 筆 A 記錄（185.199.108–111.153），`www` 設 CNAME 指向 `<使用者>.github.io`；Cloudflare 上一律設 **DNS only（灰色雲朵）**，否則 GitHub 發不了憑證。
+3. 程式裡不在 HTML 的網址也要換：`js/install-guide.js`（加到主畫面教學圖）、`worker-submit/src/push.js`（推播連結）、`worker-donate/src/index.js`（捐款完成導回頁）、`apps-script/seed.gs`、`tools/fetch-*.py`（UA）。上面的指令加上 `--include='*.js' --include='*.py' --include='*.gs' --include='*.md'` 即可一併處理。
+4. 三個 Worker（`worker/`、`worker-donate/`、`worker-submit/`）的 `ALLOWED_ORIGINS` 加入新網域並重新部署；Cloudflare Turnstile 的 Hostnames 加入新網域，否則表單驗證會顯示「無法連線至網站」。
+5. 用 [Rich Results Test](https://search.google.com/test/rich-results) 抽驗幾頁 JSON-LD。
+6. 用 FB [Sharing Debugger](https://developers.facebook.com/tools/debug/) 重新抓取 OG 卡片快取。
