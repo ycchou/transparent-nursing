@@ -94,7 +94,11 @@ function clearSeeded() {
   return report.join('\n');
 }
 
-/** 由下往上刪 mock 列（由上往下刪會讓索引錯位）。回傳刪除列數。 */
+/**
+ * 刪掉 mock 列。回傳刪除列數。
+ * 連續的 mock 列用一次 deleteRows 整段刪（mock 多半是一大段），
+ * 比逐列 deleteRow 快上百倍；由下往上刪，索引才不會錯位。
+ */
 function removeSeededRows_(sh) {
   if (sh.getLastRow() < 2) return 0;
   const header = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
@@ -103,8 +107,20 @@ function removeSeededRows_(sh) {
 
   const values = sh.getRange(2, col + 1, sh.getLastRow() - 1, 1).getValues();
   let n = 0;
-  for (let i = values.length - 1; i >= 0; i--) {
-    if (String(values[i][0]) === 'mock') { sh.deleteRow(i + 2); n++; }
+  let i = values.length - 1;
+  while (i >= 0) {
+    if (String(values[i][0]) !== 'mock') { i--; continue; }
+    const end = i;                                   // 這段 mock 的最後一列（0 起算）
+    while (i >= 0 && String(values[i][0]) === 'mock') i--;
+    const count = end - i;                           // i 停在這段之前一列
+    // 不能刪光所有非凍結列：整張只剩 mock 時保留表頭下一列、清空內容
+    if (i === -1 && count === sh.getMaxRows() - 1) {
+      if (count > 1) sh.deleteRows(3, count - 1);
+      sh.getRange(2, 1, 1, sh.getLastColumn()).clearContent();
+    } else {
+      sh.deleteRows(i + 3, count);                   // 資料第 0 列＝試算表第 2 列
+    }
+    n += count;
   }
   return n;
 }
