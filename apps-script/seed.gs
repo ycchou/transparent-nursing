@@ -142,7 +142,21 @@ function reseedAll() {
   return report.join('\n');
 }
 
-function reseedCategory(slug, sheetName) {
+/**
+ * 只重建表頭、不灌 mock：清空資料後要讓表頭對齊目前的表單時用這支。
+ * 表頭以線上 data/mock/*.csv 的表頭為準（與目前表單欄位一致，含審稿欄位）；
+ * 分頁裡的 mock 列一併刪掉，真投稿整列保留並依欄名搬到新表頭底下。
+ */
+function rebuildHeaders() {
+  const report = SEED_CATEGORIES.map(function (slug) { return reseedCategory(slug, null, false); });
+  report.push(reseedCategory('audit', 'audit', false));
+  Logger.log(report.join('\n'));
+  return report.join('\n');
+}
+
+/** withMock＝false 時只重建表頭、保留真投稿，不灌 mock 列（rebuildHeaders 用） */
+function reseedCategory(slug, sheetName, withMock) {
+  if (withMock === undefined) withMock = true;
   const ss = book_();
   const name = sheetName || 'sub_' + slug;
 
@@ -183,11 +197,15 @@ function reseedCategory(slug, sheetName) {
   const header = csvHeader.concat(extra).concat([SEED_MARK_COLUMN]);
 
   const keptRows = kept.map(function (o) {
-    return header.map(function (h) { return o[h] !== undefined ? o[h] : ''; });
+    // 讀回來的字串已去掉防注入的單引號，寫回前要重新加上；日期等非字串照原樣寫回
+    return header.map(function (h) {
+      const v = o[h] !== undefined ? o[h] : '';
+      return typeof v === 'string' ? safeCell_(v) : v;
+    });
   });
   const idx = {};
   csvHeader.forEach(function (h, i) { idx[h] = i; });
-  const mockRows = body.map(function (r) {
+  const mockRows = !withMock ? [] : body.map(function (r) {
     return header.map(function (h) {
       if (h === SEED_MARK_COLUMN) return 'mock';
       return idx[h] !== undefined ? safeCell_(r[idx[h]]) : '';
