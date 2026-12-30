@@ -10,7 +10,9 @@
 //       回呼一律驗 CheckMacValue 才記帳。不存任何卡號/個資（綠界處理）。
 
 const ALLOWED_ORIGINS = [
-  'https://ycchou.github.io',
+  'https://transparent-nursing.org.tw',
+  'https://www.transparent-nursing.org.tw',
+  'https://ycchou.github.io',   // 舊網址：GitHub Pages 會導到新網域，保留給過渡期
   'https://trtu.org.tw',
   'http://localhost',
   'http://127.0.0.1',

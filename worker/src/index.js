@@ -11,7 +11,9 @@
 // 防灌水：/hit 只收帶合法 Origin 的瀏覽器請求；seen 舊列由每日 Cron（scheduled）清理。
 
 const ALLOWED_ORIGINS = [
-  'https://ycchou.github.io',
+  'https://transparent-nursing.org.tw',
+  'https://www.transparent-nursing.org.tw',
+  'https://ycchou.github.io',   // 舊網址：GitHub Pages 會導到新網域，保留給過渡期
   'http://localhost',
   'http://127.0.0.1',
 ];
