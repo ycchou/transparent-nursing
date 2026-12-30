@@ -5,20 +5,20 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { renderIcons } from './icons.js?v=648a14748b';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=648a14748b';
+import { renderIcons } from './icons.js?v=dd1f40b1a1';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=dd1f40b1a1';
 
-import { notePwaIntent } from './pwa-prompt.js?v=648a14748b';
+import { notePwaIntent } from './pwa-prompt.js?v=dd1f40b1a1';
 
-import { skeletonRows } from './skeleton.js?v=648a14748b';
-import { escapeHtml } from './moderation.js?v=648a14748b';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=648a14748b';
-import { state, loadBaseData } from './hospital-data.js?v=648a14748b';
+import { skeletonRows } from './skeleton.js?v=dd1f40b1a1';
+import { escapeHtml } from './moderation.js?v=dd1f40b1a1';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=dd1f40b1a1';
+import { state, loadBaseData } from './hospital-data.js?v=dd1f40b1a1';
 
-import { readCodeParam } from './hospital-merges.js?v=648a14748b';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=648a14748b';
-import { showToast } from './toast.js?v=648a14748b';
-import { icon } from './icons.js?v=648a14748b';
+import { readCodeParam } from './hospital-merges.js?v=dd1f40b1a1';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=dd1f40b1a1';
+import { showToast } from './toast.js?v=dd1f40b1a1';
+import { icon } from './icons.js?v=dd1f40b1a1';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -26,7 +26,7 @@ import {
   renderPlatformSection,
   renderViolationsSection,
   copyOrShare,
-} from './hospital-sections.js?v=648a14748b';
+} from './hospital-sections.js?v=dd1f40b1a1';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
