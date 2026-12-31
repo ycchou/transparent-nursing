@@ -2,26 +2,22 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=12a9ab4922';
-import { renderIcons, icon } from './icons.js?v=12a9ab4922';
-import { markContributed } from './contribution-gate.js?v=12a9ab4922';
+import { mountLayout } from './components.js?v=ca5be0adfb';
+import { renderIcons, icon } from './icons.js?v=ca5be0adfb';
+import { markContributed } from './contribution-gate.js?v=ca5be0adfb';
 
-import { showToast } from './toast.js?v=12a9ab4922';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=12a9ab4922';
-import { notePwaIntent } from './pwa-prompt.js?v=12a9ab4922';
-import { markSubmitted } from './fresh-data.js?v=12a9ab4922';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=12a9ab4922';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=12a9ab4922';
+import { showToast } from './toast.js?v=ca5be0adfb';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=ca5be0adfb';
+import { notePwaIntent } from './pwa-prompt.js?v=ca5be0adfb';
+import { markSubmitted } from './fresh-data.js?v=ca5be0adfb';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=ca5be0adfb';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=ca5be0adfb';
 import {
-  generateCaptcha,
-  attachCaptcha,
-  isCaptchaValid,
   initTurnstile,
   turnstileActive,
   turnstileToken,
   resetTurnstile,
-  TURNSTILE_REPLACES_LOCAL_CAPTCHA,
-} from './form-captcha.js?v=12a9ab4922';
+} from './form-captcha.js?v=ca5be0adfb';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -660,21 +656,6 @@ async function onSubmit(e) {
     showToast(ERROR_MSGS.size ? `還有 ${errors.length} 個欄位需要修正` : `還有 ${errors.length} 個必填欄位沒完成`, 'warn');
     return;
   }
-  // 驗證碼檢查（不分大小寫）。Turnstile 掛上時由它接手，跳過站內驗證碼
-  if (!(turnstileActive() && TURNSTILE_REPLACES_LOCAL_CAPTCHA) && !isCaptchaValid()) {
-    const captchaField = document.getElementById('dform-captcha-field');
-    if (captchaField) {
-      captchaField.classList.add('has-error');
-      captchaField.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => {
-        const input = document.getElementById('captcha-input');
-        if (input) input.focus();
-      }, 300);
-    }
-    generateCaptcha();
-    showToast('驗證碼錯誤，已重新產生', 'warn');
-    return;
-  }
   // 法律條款 — checkbox 必須全勾才能送出
   const consentCard = document.getElementById('dform-consent-card');
   const consents = consentCard ? consentCard.querySelectorAll('input[data-consent="1"]') : [];
@@ -871,8 +852,6 @@ function showThanks(opts = {}) {
         btn.innerHTML = `<span>送出表單</span> ${icon('arrow-right', { size: 14 })}`;
       }
     }
-    // 重新產生驗證碼
-    if (typeof generateCaptcha === 'function') generateCaptcha();
     // 捲回頂端
     document.querySelector('.dform-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -914,7 +893,6 @@ export function initDepartmentForm({ schema, draftKey, slug = '', submitEndpoint
   attachProgress();         // 草稿還原後才算，進度一開始就正確
   attachDraftAutosave();
   attachInstitutionAutocomplete();
-  attachCaptcha();
   initTurnstile();   // live 模式且有 Site Key 才會真的掛上
   renderIcons();
 

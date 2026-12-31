@@ -97,8 +97,7 @@ widget 已經接好了：live 模式且 `turnstileSiteKey` 有填時，表單會
 掛出 Turnstile，並把 token 附在送出的 `cf-turnstile-response` 一起送給 Worker。
 mock 模式完全不載入，測試時不會跳人機驗證。
 
-Turnstile 掛上時會**取代**站內自製的 6 碼驗證碼（兩個人機驗證連著對填表的人太煩）。
-要兩個都保留，把 `js/form-engine.js` 的 `TURNSTILE_REPLACES_LOCAL_CAPTCHA` 改成 `false`。
+表單只用 Turnstile 做人機驗證（原本站內自製的 6 碼驗證碼已移除）。
 
 > ⚠ Worker 端的 Turnstile 驗證一律會跑。所以 live 模式若沒填 Site Key，
 > 送出會被 Worker 以 `captcha` 擋掉——要嘛填 key，要嘛先別開 live。

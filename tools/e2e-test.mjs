@@ -118,7 +118,6 @@ const FLOWS = [
       expect($$('.dform-field.has-error').length > 0, '空白送出沒有標出錯誤欄位');
       // 填完所有必填欄位
       for (const f of $$('.dform-field[data-required="1"]')) {
-        if (f.dataset.name === 'captcha') continue;
         const radio = f.querySelector('input[type=radio]');
         const box = f.querySelector('input[type=checkbox]');
         const sel = f.querySelector('select');
@@ -129,9 +128,6 @@ const FLOWS = [
         else if (txt) { txt.value = txt.type === 'number' ? '3' : '測試'; txt.dispatchEvent(new Event('input', { bubbles: true })); }
       }
       $$('input[data-consent="1"]').forEach((c) => { if (!c.checked) c.click(); });
-      const cap = $$('.dform-captcha-char').map((e) => e.textContent).join('');
-      const capInput = $('#captcha-input');
-      if (capInput) { capInput.value = cap; capInput.dispatchEvent(new Event('input', { bubbles: true })); }
       $('.dform-submit-btn').click();
       const thanks = await waitFor(() => visible($('.dform-thanks-modal')) && $('.dform-thanks-modal'));
       expect(thanks, '填完送出後沒有出現感謝畫面（仍有錯誤欄位：' + $$('.dform-field.has-error').map((e) => e.dataset.name).join('、') + '）');
