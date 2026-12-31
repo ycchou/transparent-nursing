@@ -1,14 +1,16 @@
 // 洗腎室自建表單：只定義洗腎室專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=b33e4cb9c7';
+import { initDepartmentForm } from './form-engine.js?v=12a9ab4922';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=b33e4cb9c7';
+  SHIFT_PATTERN_FIELD,
+  ON_CALL_FIELDS,
+} from './form-sections.js?v=12a9ab4922';
 
 // 護病比刻度：常態 / 最忙時 各自的乾淨比例選擇（比照 ICU；非該類選「不適用」）
 // HD＝血液透析，床護比（1 名護理師顧幾床，評鑑基準 1:4）；
@@ -42,15 +44,9 @@ const DIALYSIS_FORM_SCHEMA = [
   { name: 'pdPeakRatio', label: 'PD・最忙時', type: 'radio', required: true,
     options: PD_RATIO, help: '個案量尖峰時' },
 
-  { section: '值班制度' },
-  { name: 'onCallType', label: '值班型態', type: 'radio',
-    options: ['小夜值班（下班至次日早班）', '全日值班', '週末值班（六日連續）', '無需值班', '其他'] },
-  { name: 'onCallRotation', label: '值班輪值方式', type: 'radio',
-    options: ['一人輪 8 小時小夜', '一人 24 小時連續', '一人連續 7 天', '其他'] },
-  { name: 'restInterval11h', label: '值班出勤之間有 11 小時間隔嗎', type: 'radio',
-    options: ['有', '無'] },
-  { name: 'onCallPay', label: '未出勤值班費', type: 'radio',
-    options: ['無', '200-250 元', '250-300 元', '300 元以上', '其他'] },
+  { section: 'On call 值班', intro: '下班後待命、需要時被叫回院做緊急透析（如高血鉀、急性肺水腫，或急診、加護病房病人臨時要洗）。' },
+  SHIFT_PATTERN_FIELD,
+  ...ON_CALL_FIELDS,
 
   { section: '業務內容' },
   { name: 'workDuties', label: '業務內容', type: 'checkbox',

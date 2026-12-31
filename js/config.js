@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=b33e4cb9c7';
-import { csvUrlFor } from './env.js?v=b33e4cb9c7';
+import { C } from './theme.js?v=12a9ab4922';
+import { csvUrlFor } from './env.js?v=12a9ab4922';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -370,10 +370,16 @@ export const CATEGORIES = [
       { key: 'pdCount', label: 'PD 常態護病比', type: 'string' },
       { key: 'pdPeakRatio', label: 'PD 最忙時', type: 'string' },
       { key: 'batchShift', label: '批班制度', type: 'enum', options: ['有', '無'] },
-      { key: 'onCallType', label: '值班型態', type: 'string' },
-      { key: 'onCallRotation', label: '值班輪值方式', type: 'string' },
-      { key: 'restInterval11h', label: '值班 11 小時間隔', type: 'enum', options: ['有', '無'] },
+      { key: 'shiftPattern', label: '輪班型態', type: 'enum', options: ['固定白班', '白班＋小夜', '三班', '其他'] },
+      { key: 'onCallRequired', label: 'On call', type: 'enum', options: ['需要', '不需要'] },
+      { key: 'onCallFreq', label: '每月 on call 次數', type: 'string' },
+      { key: 'onCallCallback', label: '被叫回頻率', type: 'enum',
+        options: ['幾乎每次都被叫回', '經常', '偶爾', '很少'] },
+      { key: 'onCallArrival', label: '叫回到院時限', type: 'string' },
       { key: 'onCallPay', label: '未出勤值班費', type: 'string' },
+      { key: 'restInterval11h', label: '出勤後 11 小時間隔', type: 'enum', options: ['有', '無'] },
+      { key: 'nextDayAfterCall', label: '叫回後隔天', type: 'enum',
+        options: ['照常上班', '可晚到或補休', '隔天休假', '視情況'] },
       { key: 'workDuties', label: '業務內容', type: 'multi' },
       { key: 'specialBenefits', label: '特殊福利', type: 'text' },
     ],
@@ -452,7 +458,7 @@ export const CATEGORIES = [
       { key: 'dailyCases', label: '每日案件數', type: 'string' },
       { key: 'staffPerCase', label: '每檯護理人力', type: 'string' },
       { key: 'multiRoom', label: '兼顧多間檢查室', type: 'enum', options: ['經常', '偶爾', '不會'] },
-      { key: 'specialShift', label: '值班型態', type: 'string' },
+      { key: 'shiftPattern', label: '輪班型態', type: 'enum', options: ['固定白班', '白班＋小夜', '三班', '其他'] },
       { key: 'onCallRequired', label: 'On call', type: 'enum', options: ['需要', '不需要'] },
       { key: 'onCallFreq', label: '每月 on call 次數', type: 'string' },
       { key: 'onCallCallback', label: '被叫回頻率', type: 'enum',

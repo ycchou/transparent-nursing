@@ -157,6 +157,10 @@ export const certFields = (subject) => [
 
 // On call 值班（檢查/介入、開刀房共用）：先問是否需要，選「需要」才出現後續各題
 const ON_CALL_IF = { field: 'onCallRequired', equals: '需要' };
+// 檢查／介入、透析共用：輪班型態（on call 各題不受它影響，一律照問）
+export const SHIFT_PATTERN_FIELD = { name: 'shiftPattern', label: '輪班型態', type: 'radio', required: true,
+  options: ['固定白班', '白班＋小夜', '三班', '其他'] };
+
 export const ON_CALL_FIELDS = [
   { name: 'onCallRequired', label: '是否需要 on call', type: 'radio', required: true,
     options: ['需要', '不需要'] },

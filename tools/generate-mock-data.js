@@ -722,7 +722,7 @@ const CFG = [
            'annualSalary','monthlyBase','annualBonus','specialBenefits','workAtmosphere','promotion','recommendIndex','comment'] },
   { slug: 'dialysis', n: 278, gen: generateDialysis,
     cols: ['timestamp','institutionType','institutionName','unitName','location','jobTitle',
-           'dialysisType','hdRatio','hdPeakRatio','pdCount','pdPeakRatio','batchShift','onCallType','onCallRotation','restInterval11h','onCallPay','workDuties',
+           'dialysisType','hdRatio','hdPeakRatio','pdCount','pdPeakRatio','batchShift','shiftPattern','onCallRequired','workDuties',
            'weeklyHours','overtimePolicy','yearsCurrent','yearsTotal',
            'annualSalary','monthlyBase','annualBonus','specialBenefits','workAtmosphere','promotion','recommendIndex','comment'] },
   { slug: 'psych', n: 251, gen: generatePsych,
@@ -856,11 +856,14 @@ const FORM_FIXUPS = {
       row.radiationExposure = pick(['幾乎每天', '每週數次', '偶爾']);
     }
     if (row.specialType === '高壓氧') row.staffPerCase = '不適用';
-    // 值班型態與 on call 一致（同開刀房）
-    row.specialShift = pick(['固定白班＋on call', '固定白班＋on call', '固定白班＋on call', '白班＋輪值夜間班', '固定白班，不需 on call']);
-    if (row.specialShift === '固定白班＋on call') row.onCallRequired = '需要';
-    else if (row.specialShift === '固定白班，不需 on call') row.onCallRequired = '';
-    else row.onCallRequired = pick(['需要', '不需要']);
+    // 輪班型態：多半固定白班＋on call
+    row.shiftPattern = pick(['固定白班', '固定白班', '固定白班', '白班＋小夜', '三班']);
+    row.onCallRequired = row.shiftPattern === '固定白班' ? pick(['需要', '需要', '需要', '不需要']) : pick(['需要', '不需要']);
+  },
+  // 透析：多為白班或白班＋小夜；HD 較常需要 on call（緊急透析）
+  dialysis(row) {
+    row.shiftPattern = pick(['固定白班', '白班＋小夜', '白班＋小夜', '三班', '其他']);
+    row.onCallRequired = row.dialysisType === '腹膜透析' ? pick(['需要', '不需要', '不需要']) : pick(['需要', '需要', '不需要']);
   },
   // 兩頭班與看診時段一致：純早診不會有；有晚診的較常排兩頭班
   clinic(row) {
