@@ -4,6 +4,8 @@
 
 🌐 **網站**：https://transparent-nursing.org.tw/
 
+> 📅 **專案歷程**：本專案自 **2025 年**開始規劃，**2026 年 6 月**起在 GitHub 公開推送原始碼。此後每一次修改（程式、表單題目、統計方式）都留在[公開的修改紀錄](https://github.com/ycchou/transparent-nursing/commits/main)裡，可以完整追溯。
+
 ---
 
 ## 這是什麼？

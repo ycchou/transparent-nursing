@@ -5736,6 +5736,18 @@ body.g2g-modal-open { overflow: hidden; }
   line-height: 1.6;
 }
 .nurse-note .ico-inline { flex-shrink: 0; margin-top: 3px; color: var(--warning-text); }
+
+/* 關於頁：GitHub 卡片的專案歷程 */
+.about-repo-timeline {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
 /* ============================================================
    觸控目標 — 觸控裝置上所有可點元素至少 44×44（WCAG 2.5.5 / Apple HIG）
    外觀尺寸盡量不變，靠 min-height 或 ::after 擴大可點範圍

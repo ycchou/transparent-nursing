@@ -669,3 +669,15 @@
   line-height: 1.6;
 }
 .nurse-note .ico-inline { flex-shrink: 0; margin-top: 3px; color: var(--warning-text); }
+
+/* 關於頁：GitHub 卡片的專案歷程 */
+.about-repo-timeline {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--primary);
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
