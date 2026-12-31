@@ -17,6 +17,7 @@ const SVG = {
   tabs: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 4h10a2 2 0 0 1 2 2v10"/></svg>',
   install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 7v6M9 10l3 3 3-3"/><path d="M8 21h8"/></svg>',
   lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h14"/></svg>',
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20.6c-5.6-3.8-9.2-8.2-9.2-13a4.6 4.6 0 0 1 9.2-1 4.6 4.6 0 0 1 9.2 1c0 4.8-3.6 9.2-9.2 13z" fill="#fff"/><path d="M5.6 10.2h3.4l1.4-2.6 2.4 5.2 1.4-3.2h5.6" stroke="#E63946" stroke-width="1.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 
@@ -31,15 +32,27 @@ function phone(body, { dim = false } = {}) {
 }
 
 // ===== 各畫面 =====
-const safariPage = (target) => phone(`
+// iOS 26／27 預設「精簡」佈局：網址列在下方，旁邊是頁面選單按鈕（iOS 27 在左側「☰」）
+const safariCompact = () => phone(`
   <div class="ig-status"></div>
   ${LINES}
-  <div class="ig-urlbar ig-urlbar-bottom">${SVG.lock}<span>transparent-nursing.org.tw</span></div>
-  <div class="ig-toolbar">
-    <span class="ig-ico">${SVG.back}</span><span class="ig-ico">${SVG.fwd}</span>
-    <span class="ig-ico">${target === 'share' ? hl(SVG.share) : SVG.share}</span>
-    <span class="ig-ico">${SVG.book}</span><span class="ig-ico">${SVG.tabs}</span>
+  <div class="ig-compact">
+    ${hl(`<span class="ig-ico">${SVG.menu}</span>`)}
+    <span class="ig-compact-url">${SVG.lock}transparent-nursing.org.tw</span>
+    <span class="ig-ico">${SVG.tabs}</span>
   </div>`);
+
+const safariPageMenu = () => phone(`
+  <div class="ig-status"></div>
+  ${LINES}
+  <div class="ig-sheet">
+    <div class="ig-sheet-grip"></div>
+    <div class="ig-row ig-row-target">${hl(`<span class="ig-row-txt">分享</span><span class="ig-row-ico">${SVG.share}</span>`)}</div>
+    <div class="ig-row"><span class="ig-row-txt">加入書籤</span></div>
+    <div class="ig-row"><span class="ig-row-txt">在頁面上尋找</span></div>
+    <div class="ig-row"><span class="ig-row-txt">閱讀器</span></div>
+  </div>
+  <div class="ig-compact ig-compact-under"></div>`, { dim: true });
 
 const shareSheet = (items, targetIdx) => phone(`
   <div class="ig-status"></div>
@@ -54,9 +67,9 @@ const shareSheet = (items, targetIdx) => phone(`
 
 const iosAddDialog = (webAppToggle) => phone(`
   <div class="ig-status"></div>
-  <div class="ig-navbar"><span>取消</span><strong>加入主畫面</strong>${hl('<span class="ig-accent">新增</span>')}</div>
+  <div class="ig-navbar"><span>取消</span><strong>加入主畫面</strong>${hl('<span class="ig-accent">加入</span>')}</div>
   <div class="ig-add-card">${APP_ICON}<div><div class="ig-add-name">護理職場透明化</div><div class="ig-add-url">transparent-nursing.org.tw</div></div></div>
-  ${webAppToggle ? '<div class="ig-toggle-row"><span>以網頁 App 開啟</span><span class="ig-toggle on"></span></div>' : ''}
+  ${webAppToggle ? '<div class="ig-toggle-row"><span>打開為網頁 App</span><span class="ig-toggle on"></span></div>' : ''}
   <div class="ig-keyboard"></div>`);
 
 const homeScreen = () => phone(`
@@ -117,18 +130,20 @@ const TABS = {
   'ios-safari': {
     label: 'iPhone（Safari）',
     body: () => `<div class="ig-steps">
-      ${step(1, safariPage('share'), '點下方工具列中間的 <strong>分享</strong> 按鈕。<br><small>較新的 iOS 若沒看到，先點右下角「⋯」，再選「分享」。</small>')}
-      ${step(2, shareSheet(['拷貝', '加入閱讀列表', '加入書籤', '加入主畫面', '標示'], 3), '往上滑動選單，點 <strong>「加入主畫面」</strong>。')}
-      ${step(3, iosAddDialog(true), '確認「以網頁 App 開啟」是開啟的，點右上角 <strong>「新增」</strong>。')}
-      ${step(4, homeScreen(), OPEN_FROM_HOME)}
-    </div>${IOS_DATA_NOTE}`,
+      ${step(1, safariCompact(), '網址列在下方時，點網址列旁的 <strong>頁面選單</strong> 按鈕（iOS 27 在左側「☰」，iOS 26 在右側「⋯」）。<br><small>網址列縮小了就先點一下網址，按鈕才會出現。</small>')}
+      ${step(2, safariPageMenu(), '點 <strong>「分享」</strong>。')}
+      ${step(3, shareSheet(['拷貝', '加入書籤', '加入閱讀列表', '加入主畫面', '編輯動作…'], 3), '往下滑（或點「檢視更多」）找到 <strong>「加入主畫面」</strong>。<br><small>還是沒有：拉到最下面點「編輯動作」，把「加入主畫面」加回來。</small>')}
+      ${step(4, iosAddDialog(true), '確認 <strong>「打開為網頁 App」</strong> 是開啟的，點右上角 <strong>「加入」</strong>。')}
+      ${step(5, homeScreen(), OPEN_FROM_HOME)}
+    </div>
+    <p class="ig-footnote">Safari 分頁佈局設成「下方」或「上方」（或 iOS 18 以前）：工具列上就有 ${'<span class="ig-inline-ico">' + SVG.share + '</span>'} 分享按鈕，點它後直接從步驟 3 開始。</p>${IOS_DATA_NOTE}`,
   },
   'ios-chrome': {
     label: 'iPhone（Chrome）',
     body: () => `<div class="ig-steps">
       ${step(1, chromeIosPage(), '點網址列右側的 <strong>分享</strong> 按鈕。<br><small>需 iOS 16.4 以上；沒看到就改用 Safari 開啟本網站。</small>')}
       ${step(2, shareSheet(['拷貝', '加入閱讀列表', '加入書籤', '加入主畫面', '更多…'], 3), '點 <strong>「加入主畫面」</strong>（沒看到就往下滑或點「更多」）。')}
-      ${step(3, iosAddDialog(false), '點右上角 <strong>「新增」</strong>。')}
+      ${step(3, iosAddDialog(false), '點右上角 <strong>「加入」</strong>。')}
       ${step(4, homeScreen(), OPEN_FROM_HOME)}
     </div>${IOS_DATA_NOTE}`,
   },
