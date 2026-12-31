@@ -393,24 +393,11 @@ body.viol-modal-open { overflow: hidden; }
   animation: data-card-in .42s cubic-bezier(.2,.8,.2,1) both;
   animation-delay: calc(var(--card-i, 0) * 45ms);
 }
-.data-card::after {
-  content: '';
-  position: absolute;
-  top: -60px; right: -60px;
-  width: 140px; height: 140px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 70%);
-  opacity: .6;
-  transition: opacity .3s ease, transform .4s ease;
-  pointer-events: none;
-}
 @media (hover: hover) {
   .data-card:hover {
     transform: translateY(-4px);
-    border-color: color-mix(in srgb, var(--card-accent) 45%, var(--border-soft));
-    box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--card-accent) 45%, transparent), var(--shadow-soft);
+    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.25), var(--shadow-soft);
   }
-  .data-card:hover::after { opacity: 1; transform: scale(1.25); }
   .data-card:hover .data-card-more { color: var(--card-accent); }
   .data-card:hover .data-card-more-arrow { transform: translateX(4px); }
 }
