@@ -5,21 +5,21 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { HOSP_PAGES } from './hospital-url.js?v=2af4331306';
-import { renderIcons } from './icons.js?v=2af4331306';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=2af4331306';
+import { HOSP_PAGES } from './hospital-url.js?v=1460cc8027';
+import { renderIcons } from './icons.js?v=1460cc8027';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=1460cc8027';
 
-import { notePwaIntent } from './pwa-prompt.js?v=2af4331306';
+import { notePwaIntent } from './pwa-prompt.js?v=1460cc8027';
 
-import { skeletonRows } from './skeleton.js?v=2af4331306';
-import { escapeHtml } from './moderation.js?v=2af4331306';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=2af4331306';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=2af4331306';
+import { skeletonRows } from './skeleton.js?v=1460cc8027';
+import { escapeHtml } from './moderation.js?v=1460cc8027';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=1460cc8027';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=1460cc8027';
 
-import { readCodeParam } from './hospital-merges.js?v=2af4331306';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=2af4331306';
-import { showToast } from './toast.js?v=2af4331306';
-import { icon } from './icons.js?v=2af4331306';
+import { readCodeParam } from './hospital-merges.js?v=1460cc8027';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=1460cc8027';
+import { showToast } from './toast.js?v=1460cc8027';
+import { icon } from './icons.js?v=1460cc8027';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -29,7 +29,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=2af4331306';
+} from './hospital-sections.js?v=1460cc8027';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -223,12 +223,14 @@ function renderStaticExtras(hosp) {
   const vi = document.getElementById('hp-kpi-vi');
   if (vi) {
     ensureViolRows().then((rows) => {
-      const cutoff = Date.now() - 3 * 365.25 * 86400000;
       const all = matchViolRows(hosp.code, rows);
-      const recent = all.filter((r) => r.penaltyDate && r.penaltyDate.getTime() >= cutoff);
-      vi.querySelector('.hp-kpi-val').textContent = `${recent.length} 件`;
-      vi.querySelector('.hp-kpi-sub').textContent = all.length ? `近 3 年；累計 ${all.length} 件` : '近 3 年查無紀錄';
-      vi.classList.toggle('is-bad', recent.length > 0);
+      const byTag = {};
+      all.forEach((r) => { byTag[r.feedTag] = (byTag[r.feedTag] || 0) + 1; });
+      vi.querySelector('.hp-kpi-val').textContent = `${all.length} 件`;
+      vi.querySelector('.hp-kpi-sub').textContent = all.length
+        ? Object.entries(byTag).map(([t, n]) => `${t} ${n}`).join('・')
+        : '勞檢・性平・職安查無紀錄';
+      vi.classList.toggle('is-bad', all.length > 0);
     }).catch(() => { vi.querySelector('.hp-kpi-sub').textContent = '暫時無法載入'; });
   }
 

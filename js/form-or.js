@@ -2,7 +2,7 @@
 // 證照公假公費 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js。
 // 開刀房沒有「護病比」，改問一間刀房的護理人力配置；另問接刀晚刀超時、上台協助手術與職業危害。
 
-import { initDepartmentForm } from './form-engine.js?v=2af4331306';
+import { initDepartmentForm } from './form-engine.js?v=1460cc8027';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -15,7 +15,7 @@ import {
   OVERTIME_SECTION,
   LATE_FINISH_FREQ,
   buildSafetySection,
-} from './form-sections.js?v=2af4331306';
+} from './form-sections.js?v=1460cc8027';
 
 // 值班型態：三班輪值或白班＋輪值夜間刀，才問小夜／大夜津貼
 const OR_SHIFTS = ['固定白班＋on call', '三班輪值', '白班＋輪值夜間刀', '固定白班，不需值班', '其他'];

@@ -1,12 +1,12 @@
 // records-page.js — 違規紀錄頁（勞檢／性平／職安共用）的畫面：KPI、篩選、表格（手機為卡片）、分頁、詳情彈窗。
-import { hospitalHref } from './hospital-url.js?v=2af4331306';
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=2af4331306';
-import { normalizeInstitutionName } from './institution-name.js?v=2af4331306';
-import { icon, renderIcons } from './icons.js?v=2af4331306';
-import { ensureTooltip } from './tooltip.js?v=2af4331306';
-import { pageSlice, renderPagination } from './pagination.js?v=2af4331306';
-import { escapeHtml } from './moderation.js?v=2af4331306';
-import { formatROCDate, fmtFine, fineToWan, debounce } from './records-format.js?v=2af4331306';
+import { hospitalHref } from './hospital-url.js?v=1460cc8027';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=1460cc8027';
+import { normalizeInstitutionName } from './institution-name.js?v=1460cc8027';
+import { icon, renderIcons } from './icons.js?v=1460cc8027';
+import { ensureTooltip } from './tooltip.js?v=1460cc8027';
+import { pageSlice, renderPagination } from './pagination.js?v=1460cc8027';
+import { escapeHtml } from './moderation.js?v=1460cc8027';
+import { formatROCDate, fmtFine, fineToWan, debounce } from './records-format.js?v=1460cc8027';
 
 // ============================================================
 // UI Factory：把 violations.html 那套 UI 提煉成可組態的 initRecordsPage
