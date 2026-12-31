@@ -1,13 +1,13 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { hospitalHref } from './hospital-url.js?v=1460cc8027';
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=1460cc8027';
-import { fmt, recommendPill, categoryTag } from './components.js?v=1460cc8027';
-import { icon } from './icons.js?v=1460cc8027';
-import { generateShareCard, showSharePreview } from './share-card.js?v=1460cc8027';
-import { ensureTooltip } from './tooltip.js?v=1460cc8027';
-import { pageSlice, renderPagination } from './pagination.js?v=1460cc8027';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=1460cc8027';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=1460cc8027';
+import { hospitalHref } from './hospital-url.js?v=4411f373f0';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=4411f373f0';
+import { fmt, recommendPill, categoryTag } from './components.js?v=4411f373f0';
+import { icon } from './icons.js?v=4411f373f0';
+import { generateShareCard, showSharePreview } from './share-card.js?v=4411f373f0';
+import { ensureTooltip } from './tooltip.js?v=4411f373f0';
+import { pageSlice, renderPagination } from './pagination.js?v=4411f373f0';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=4411f373f0';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=4411f373f0';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -270,9 +270,9 @@ export function renderTable(container, rows, opts = {}) {
   // 限筆數：未貢獻者切到 gate.limit 筆
   const fullCount = sorted.length;
   const willGate = isGated && fullCount > gate.limit;
+  // 只截筆數、不重設頁碼：可看的這幾筆照常分頁（例：300 筆 = 3 頁 × 100 筆）
   if (willGate) {
     sorted = sorted.slice(0, gate.limit);
-    state.page = 1;
   }
 
   // 切到當前頁（每頁 100 筆，由 pagination.js 預設）
@@ -351,19 +351,18 @@ export function renderTable(container, rows, opts = {}) {
     <div class="g2g-cta-mount"></div>
   `;
 
-  // 限筆數版本：用 CTA 取代分頁；否則正常顯示分頁
+  // 分頁一律顯示（限筆數時在可看的範圍內分頁）；限筆數時分頁下方再加解鎖 CTA
+  renderPagination(container.querySelector('.pagination-mount'), pageInfo, (newPage) => {
+    state.page = newPage;
+    renderTable(container, rows, opts);
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   if (willGate) {
     container.querySelector('.g2g-cta-mount').innerHTML = gateCtaHtml(
       sorted.length,
       fullCount,
       gate.isFilteredView,
     );
-  } else {
-    renderPagination(container.querySelector('.pagination-mount'), pageInfo, (newPage) => {
-      state.page = newPage;
-      renderTable(container, rows, opts);
-      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
   }
 
   // Header click → sort（排序變動也回到第 1 頁，讓使用者看見新排序的頭部）

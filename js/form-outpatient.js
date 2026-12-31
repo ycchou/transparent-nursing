@@ -1,7 +1,7 @@
 // 門診自建表單：只定義門診專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=1460cc8027';
+import { initDepartmentForm } from './form-engine.js?v=4411f373f0';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
@@ -9,7 +9,7 @@ import {
   OVERTIME_SECTION,
   LATE_FINISH_FREQ,
   buildSafetySection,
-} from './form-sections.js?v=1460cc8027';
+} from './form-sections.js?v=4411f373f0';
 
 const OUTPATIENT_FORM_SCHEMA = [
   ...buildInstitutionSection({
