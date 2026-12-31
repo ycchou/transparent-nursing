@@ -2,6 +2,8 @@
 // 由表單欄位說明的 <a data-salary-guide> 開啟（form-engine.js 動態載入），不離開填寫頁。
 // 內容與圖卡整理自臺灣護理產業工會〈護理師薪資解構懶人包〉（圖檔在 assets/salary-guide/）。
 
+import { icon } from './icons.js';
+
 const HTML = `
 <div class="modal sg-modal" role="dialog" aria-modal="true" aria-labelledby="sg-title">
   <div class="modal-header">
@@ -10,7 +12,7 @@ const HTML = `
       <h3 id="sg-title" style="margin:4px 0 0;">看懂你的薪水</h3>
       <div style="color:var(--muted);font-size:0.9rem;margin-top:4px;">為什麼只問「白班底薪＋固定加給」？廣告月薪為什麼跟實領差那麼多？</div>
     </div>
-    <button type="button" class="modal-close" data-sg-close aria-label="關閉">✕</button>
+    <button type="button" class="modal-close" data-sg-close aria-label="關閉">${icon('x', { size: 18 })}</button>
   </div>
   <div class="sg">
       <div class="sg-fill card">
