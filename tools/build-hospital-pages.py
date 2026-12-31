@@ -100,6 +100,23 @@ def nurse_count(pfiles):
     return total, month, (prev if has_prev and prev else None)
 
 
+def over_months(entries, std, n=12):
+    """主院區最近 n 個有資料的月份裡，超過法定標準的月份：([(月份, [(班別, 值, 標準)])], 檢查月數)。"""
+    if not entries or not std:
+        return [], 0
+    main = sorted(entries, key=lambda e: (e.get('branch') or '') != '')[0]
+    hist = main.get('history') or {}
+    ms = [m for m in sorted(hist, reverse=True)
+          if hist[m] and all(hist[m].get(k) is not None for k in ('day', 'eve', 'night'))][:n]
+    out = []
+    for m in ms:
+        bad = [(lab, hist[m][k], sv) for lab, k, sv in (('白班', 'day', std[0]), ('小夜', 'eve', std[1]), ('大夜', 'night', std[2]))
+               if hist[m][k] > sv]
+        if bad:
+            out.append((m, bad))
+    return out, len(ms)
+
+
 def fmt_ratio(x):
     return f'{x:.1f}'.rstrip('0').rstrip('.')
 
@@ -153,7 +170,8 @@ def build_page(tpl, code, data, index):
             state = ' is-bad' if bad else (' is-ok' if sv else '')
             cells.append(f'<span class="hp-shift{state}"><small>{label}</small>1:{fmt_ratio(v[key])}</span>')
         verdict = ('三班都在法定標準內' if not over else f"{'、'.join(over)}超過法定標準") if std else ''
-        nr_tile = tile('三班護病比', f'<span class="hp-shifts">{"".join(cells)}</span>',
+        nr_tile = tile('三班護病比' + (' <span class="hp-over-badge">超標</span>' if over else ''),
+                       f'<span class="hp-shifts">{"".join(cells)}</span>',
                        roc_month(m) + (f'・{verdict}' if verdict else ''), 'nr', ' is-bad' if over else '')
         desc_parts.append(f'{roc_month(m)}三班護病比 {trip}' + (f'（{verdict}）' if verdict else ''))
     else:
@@ -173,6 +191,17 @@ def build_page(tpl, code, data, index):
         desc_parts.append(f'護理人員 {total:,} 人')
     else:
         pm_tile = tile('護理人員', '—', '無醫事人力監測資料', 'pm')
+
+    # ── 超標警示：近 12 個月有任何一個月超過法定標準才顯示 ──
+    alert = ''
+    bad_months, checked = over_months(data['nr'], std)
+    if bad_months:
+        lm, lb = bad_months[0]
+        detail = '、'.join(f'{lab} 1:{fmt_ratio(val)}（標準 1:{sv}）' for lab, val, sv in lb)
+        alert = (f'<a class="hp-alert" href="#hosp-tabs" data-hp-goto="nr"><span class="hp-alert-ico" data-icon="alert-triangle" data-size="18"></span>'
+                 f'<span><strong>最近 {checked} 個月的登錄資料中，有 {len(bad_months)} 個月三班護病比超過法定標準</strong>'
+                 f'<br><small>最近一次：{roc_month(lm)} {detail}</small></span></a>')
+        desc_parts.append(f'最近 {checked} 個月資料中有 {len(bad_months)} 個月超過法定標準')
 
     vi_tile = tile('違規紀錄', '…', '勞檢・性平・職安，載入中', 'vi', tid='hp-kpi-vi')
     pf_tile = tile('平台分享', '…', '載入中', 'pf', tid='hp-kpi-pf')
@@ -207,6 +236,7 @@ def build_page(tpl, code, data, index):
           </div>
         </div>
         <div class="hp-kpis">{nr_tile}{pm_tile}{vi_tile}{pf_tile}</div>
+        {alert}
 
         '''
 
