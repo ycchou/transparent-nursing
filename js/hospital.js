@@ -5,20 +5,21 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { renderIcons } from './icons.js?v=1be46779a0';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=1be46779a0';
+import { HOSP_PAGES } from './hospital-url.js?v=728d100789';
+import { renderIcons } from './icons.js?v=728d100789';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=728d100789';
 
-import { notePwaIntent } from './pwa-prompt.js?v=1be46779a0';
+import { notePwaIntent } from './pwa-prompt.js?v=728d100789';
 
-import { skeletonRows } from './skeleton.js?v=1be46779a0';
-import { escapeHtml } from './moderation.js?v=1be46779a0';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=1be46779a0';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=1be46779a0';
+import { skeletonRows } from './skeleton.js?v=728d100789';
+import { escapeHtml } from './moderation.js?v=728d100789';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=728d100789';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=728d100789';
 
-import { readCodeParam } from './hospital-merges.js?v=1be46779a0';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=1be46779a0';
-import { showToast } from './toast.js?v=1be46779a0';
-import { icon } from './icons.js?v=1be46779a0';
+import { readCodeParam } from './hospital-merges.js?v=728d100789';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=728d100789';
+import { showToast } from './toast.js?v=728d100789';
+import { icon } from './icons.js?v=728d100789';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -28,7 +29,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=1be46779a0';
+} from './hospital-sections.js?v=728d100789';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -37,8 +38,8 @@ import {
 // 在 hospital.html 上維持 ?code=（本機開發沒有獨立網頁）。
 const STATIC_CODE = typeof window !== 'undefined' ? (window.__HOSP_CODE || null) : null;
 // 部署內容（_site）裡有獨立網頁：hospital.html 只當篩選目錄，點醫院就前往獨立網頁。
-// build-site.py 會在 _site/hospital.html 設 window.__HOSP_PAGES；直接開 repo 開發時沒有獨立網頁，維持原地展開。
-const HAS_PAGES = typeof window !== 'undefined' && !!window.__HOSP_PAGES;
+// 直接開 repo 開發時沒有獨立網頁（HOSP_PAGES=false），維持原地展開。見 js/hospital-url.js。
+const HAS_PAGES = HOSP_PAGES;
 const pageHref = (code) => `hospital-${encodeURIComponent(code)}.html`;
 const SITE_ORIGIN = 'https://transparent-nursing.org.tw/';
 export const hospitalPageUrl = (code) => `${SITE_ORIGIN}hospital-${encodeURIComponent(code)}.html`;
@@ -276,7 +277,7 @@ function renderHeader(hosp) {
 
   renderFollowButton(hosp);
 
-  // 本頁自己的分享連結（hospital.html?code=…）
+  // 分享連結一律給獨立網頁
   const shareBtn = document.getElementById('hosp-share-btn');
   if (shareBtn) {
     shareBtn.onclick = () => {
@@ -358,7 +359,8 @@ export async function initHospital() {
 
     const code = parseDeepLinkCode();
     // 目錄頁帶 ?code=（舊連結、推播通知）→ 轉到該院獨立網頁，保留 tab 等其他參數
-    if (HAS_PAGES && !STATIC_CODE && code && state.byCode.has(code)) {
+    // nopage=1：從 404.html 轉回來（該代碼沒有獨立網頁），就地展開，避免來回轉址
+    if (HAS_PAGES && !STATIC_CODE && code && state.byCode.has(code) && !new URL(location.href).searchParams.has('nopage')) {
       const u = new URL(location.href);
       u.searchParams.delete('code');
       location.replace(pageHref(code) + u.search + u.hash);

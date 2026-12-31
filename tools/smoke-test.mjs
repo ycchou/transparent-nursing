@@ -43,7 +43,7 @@ const PAGE_EXPECT = {
 const expectFor = (t) => t.expect || PAGE_EXPECT[t.name] || (/^hospital-\d/.test(t.name) ? '#hospital-detail:not([hidden])' : '');
 // 精簡：表單頁與互動情境只測手機（主要使用情境），其餘頁面手機＋桌機都測
 const mobileOnly = (t) => isFormPage(t.name) || t.name.includes('~');
-const NO_SHELL = new Set(['coming-soon']);                 // 刻意不掛 header／導覽列的頁面
+const NO_SHELL = new Set(['coming-soon', '404']);                 // 刻意不掛 header／導覽列的頁面
 const isFormPage = (name) => /^participate-/.test(name);   // 表單頁不掛底部導覽列
 
 const failures = [];

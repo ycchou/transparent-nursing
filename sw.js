@@ -58,7 +58,7 @@ self.addEventListener('fetch', (event) => {
 });
 
 // ===== 機構追蹤推播（js/follow.js 訂閱；tn-submit Worker 發送，內容已加密）=====
-// payload：{ title, body, url, tag }。url 是相對網站根目錄的路徑（例 hospital.html?code=…&tab=pf）。
+// payload：{ title, body, url, tag }。url 是相對網站根目錄的路徑（例 hospital-<代碼>.html?tab=pf）。
 self.addEventListener('push', (event) => {
   let d = {};
   try { d = event.data ? event.data.json() : {}; } catch {}

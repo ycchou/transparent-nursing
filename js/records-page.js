@@ -1,11 +1,12 @@
 // records-page.js — 違規紀錄頁（勞檢／性平／職安共用）的畫面：KPI、篩選、表格（手機為卡片）、分頁、詳情彈窗。
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=1be46779a0';
-import { normalizeInstitutionName } from './institution-name.js?v=1be46779a0';
-import { icon, renderIcons } from './icons.js?v=1be46779a0';
-import { ensureTooltip } from './tooltip.js?v=1be46779a0';
-import { pageSlice, renderPagination } from './pagination.js?v=1be46779a0';
-import { escapeHtml } from './moderation.js?v=1be46779a0';
-import { formatROCDate, fmtFine, fineToWan, debounce } from './records-format.js?v=1be46779a0';
+import { hospitalHref } from './hospital-url.js?v=728d100789';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=728d100789';
+import { normalizeInstitutionName } from './institution-name.js?v=728d100789';
+import { icon, renderIcons } from './icons.js?v=728d100789';
+import { ensureTooltip } from './tooltip.js?v=728d100789';
+import { pageSlice, renderPagination } from './pagination.js?v=728d100789';
+import { escapeHtml } from './moderation.js?v=728d100789';
+import { formatROCDate, fmtFine, fineToWan, debounce } from './records-format.js?v=728d100789';
 
 // ============================================================
 // UI Factory：把 violations.html 那套 UI 提煉成可組態的 initRecordsPage
@@ -172,7 +173,7 @@ export function initRecordsPage(cfg) {
     if (!name) return '—';
     const code = _violHospitalMap && _violHospitalMap[name];
     if (!code) return escapeHtml(name);
-    return `<a href="hospital.html?code=${encodeURIComponent(code)}" onclick="event.stopPropagation()" title="查看整合檔案">${escapeHtml(name)}</a>`;
+    return `<a href="${hospitalHref(code)}" onclick="event.stopPropagation()" title="查看整合檔案">${escapeHtml(name)}</a>`;
   }
 
   function renderTable() {

@@ -1,7 +1,8 @@
 // hospital-sections.js — 機構總覽頁五個分頁的內容：三班護病比、財務概況、人力監控、分享平台、違規紀錄（含違規詳情彈窗）。
-import { icon, renderIcons } from './icons.js?v=1be46779a0';
-import { getShort } from './hospital-shortname.js?v=1be46779a0';
-import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=1be46779a0';
+import { hospitalHref } from './hospital-url.js?v=728d100789';
+import { icon, renderIcons } from './icons.js?v=728d100789';
+import { getShort } from './hospital-shortname.js?v=728d100789';
+import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=728d100789';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -9,11 +10,11 @@ import {
   shiftStatus,
   classifyHospital,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=1be46779a0';
+} from './nurse-ratio-view.js?v=728d100789';
 
-import { renderKpiStrip } from './stats-kpi.js?v=1be46779a0';
-import { renderTable, showDetailModal } from './table.js?v=1be46779a0';
-import { hasContributed } from './contribution-gate.js?v=1be46779a0';
+import { renderKpiStrip } from './stats-kpi.js?v=728d100789';
+import { renderTable, showDetailModal } from './table.js?v=728d100789';
+import { hasContributed } from './contribution-gate.js?v=728d100789';
 
 import {
   loadFinancialsHospital,
@@ -22,24 +23,24 @@ import {
   formatRocYear as finRocYear,
   renderFinancialTrendChart,
   signClass as finSignClass,
-} from './financials-view.js?v=1be46779a0';
-import { levelSlug } from './picker-filters.js?v=1be46779a0';
-import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=1be46779a0';
-import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=1be46779a0';
+} from './financials-view.js?v=728d100789';
+import { levelSlug } from './picker-filters.js?v=728d100789';
+import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=728d100789';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=728d100789';
 import {
   loadPersonnelHospital,
   ensurePersonnelIndex,
   renderStaffChart as renderPmStaffChart,
   renderBedChart as renderPmBedChart,
   latestMonthTable,
-} from './personnel-view.js?v=1be46779a0';
-import { renderBedFacilities } from './beds-view.js?v=1be46779a0';
+} from './personnel-view.js?v=728d100789';
+import { renderBedFacilities } from './beds-view.js?v=728d100789';
 
-import { fineToWan, formatROCDate } from './records-format.js?v=1be46779a0';
-import { skeletonRows } from './skeleton.js?v=1be46779a0';
-import { escapeHtml } from './moderation.js?v=1be46779a0';
+import { fineToWan, formatROCDate } from './records-format.js?v=728d100789';
+import { skeletonRows } from './skeleton.js?v=728d100789';
+import { escapeHtml } from './moderation.js?v=728d100789';
 
-import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=1be46779a0';
+import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=728d100789';
 
 // 共用院區頁簽：多院區時以 .tabs 頁簽切換，內容區惰性重繪（重用 css .tabs/.tab）。
 // tabs: [{ label, data }]；renderPanel(data, panelEl) 每次切換都重畫（圖表用新 canvas）。
@@ -189,7 +190,7 @@ export function renderFinancialsSection(code) {
     // 有本院財報（含財報合併提報之兩碼）：直接顯示，合併提報者加提示
     if (h && h.rows && h.rows.length) {
       const rm = reportMergedInfo(code);
-      const rmLink = rm ? ` <a href="hospital.html?code=${encodeURIComponent(rm.partner)}" class="link">查看 ${rm.partnerName} →</a>` : '';
+      const rmLink = rm ? ` <a href="${hospitalHref(rm.partner)}" class="link">查看 ${rm.partnerName} →</a>` : '';
       const note = rm
         ? (rm.main
           ? `本院財報與 <strong>${rm.partnerName}</strong> 合併提報，下列數字為兩院合計。${rmLink}`
@@ -205,7 +206,7 @@ export function renderFinancialsSection(code) {
       loadFinancialsHospital(fm.parent).then((ph) => {
         if (state.currentCode !== code) return;
         if (ph && ph.rows && ph.rows.length) {
-          renderFinData(ph, `本院醫療費用併入 <strong>${fm.parentName}</strong> 合併申報，以下為 <strong>${fm.parentName}</strong> 之合併財報數據。 <a href="hospital.html?code=${encodeURIComponent(fm.parent)}" class="link">查看 ${fm.parentName} →</a>`, fm.parent);
+          renderFinData(ph, `本院醫療費用併入 <strong>${fm.parentName}</strong> 合併申報，以下為 <strong>${fm.parentName}</strong> 之合併財報數據。 <a href="${hospitalHref(fm.parent)}" class="link">查看 ${fm.parentName} →</a>`, fm.parent);
         } else {
           empty.innerHTML = `本院醫療費用併入 <strong>${fm.parentName}</strong> 合併申報，健保署未單獨公開本院財務。`;
           empty.hidden = false;

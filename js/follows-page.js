@@ -1,12 +1,13 @@
 // follows-page.js — 「我的追蹤」頁（follows.html）：推播狀態、追蹤清單（逐家切換通知類型）、刪除訂閱資料。
 
-import { icon } from './icons.js?v=1be46779a0';
-import { showToast } from './toast.js?v=1be46779a0';
-import { escapeHtml } from './moderation.js?v=1be46779a0';
+import { hospitalHref } from './hospital-url.js?v=728d100789';
+import { icon } from './icons.js?v=728d100789';
+import { showToast } from './toast.js?v=728d100789';
+import { escapeHtml } from './moderation.js?v=728d100789';
 import {
   getFollows, pushStatus, guideToInstall, setKinds, unfollowHospital, deleteAll, healthCheck,
   KIND_LABELS, ALL_KINDS,
-} from './follow.js?v=1be46779a0';
+} from './follow.js?v=728d100789';
 
 function renderStatus() {
   const box = document.getElementById('follow-status');
@@ -69,7 +70,7 @@ function renderList() {
     const chips = Object.entries(KIND_LABELS).map(([k, label]) =>
       `<button type="button" class="follow-kind" data-code="${code}" data-kind="${k}" aria-pressed="${kinds.includes(k)}">${label}</button>`).join('');
     return `<li class="follow-item">
-        <a class="follow-item-name" href="hospital.html?code=${encodeURIComponent(code)}">${escapeHtml(f.name || code)}</a>
+        <a class="follow-item-name" href="${hospitalHref(code)}">${escapeHtml(f.name || code)}</a>
         <div class="follow-item-actions">${chips}
           <button type="button" class="follow-unfollow" data-code="${code}">取消追蹤</button>
         </div>

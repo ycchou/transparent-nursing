@@ -123,7 +123,7 @@ function buildPayload(code, evs) {
     title: evs[0].name,
     body: evs.map((e) => e.label).join('、'),
     // 新分享：帶 fresh=1，頁面略過瀏覽器的分享資料快取（js/fresh-data.js），點進去才看得到那筆
-    url: `hospital.html?code=${code}&tab=${KINDS[kinds[0]]}${kinds.includes('c') ? '&fresh=1' : ''}`,
+    url: `hospital-${code}.html?tab=${KINDS[kinds[0]]}${kinds.includes('c') ? '&fresh=1' : ''}`,
     tag: `tn-${code}`,
   };
 }

@@ -6,9 +6,10 @@
 //     hospitals: [{ id, name, level, history: { "11207": {day, eve, night} } }]
 //   }
 
-import { renderIcons } from './icons.js?v=1be46779a0';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=1be46779a0';
-import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=1be46779a0';
+import { hospitalHref } from './hospital-url.js?v=728d100789';
+import { renderIcons } from './icons.js?v=728d100789';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=728d100789';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=728d100789';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -16,10 +17,10 @@ import {
   shiftStatus,
   classifyHospital as classifyHospitalView,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=1be46779a0';
-import { skeletonRows } from './skeleton.js?v=1be46779a0';
-import { escapeHtml } from './moderation.js?v=1be46779a0';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=1be46779a0';
+} from './nurse-ratio-view.js?v=728d100789';
+import { skeletonRows } from './skeleton.js?v=728d100789';
+import { escapeHtml } from './moderation.js?v=728d100789';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=728d100789';
 
 const DATA_URL = 'data/nurse-ratio.json?v=01e06bc301';
 
@@ -218,7 +219,7 @@ function renderDetail(hosp) {
   if (hosp.address) lines.push(`地址：${escapeHtml(hosp.address)}`);
   const profileCode = hosp.code || hosp.id;
   if (profileCode) {
-    lines.push(`<a href="hospital.html?code=${encodeURIComponent(profileCode)}" class="link">查看機構總覽 →</a>`);
+    lines.push(`<a href="${hospitalHref(profileCode)}" class="link">查看機構總覽 →</a>`);
   }
   document.getElementById('hosp-code').innerHTML = lines.map((l) => `<div>${l}</div>`).join('');
 

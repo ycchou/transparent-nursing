@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>找不到這個頁面 — 護理職場透明化運動</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+  <link rel="stylesheet" href="/css/styles.css?v=7aa90b2e0c" />
+  <script>
+    // 醫院獨立網頁 hospital-<代碼>.html 不存在（例：非評鑑醫院的代碼、改制前舊代碼）→ 轉回機構總覽用代碼查
+    (function () {
+      var m = location.pathname.match(/\/hospital-([0-9A-Za-z]+)\.html$/);
+      if (!m) return;
+      var q = location.search ? '&' + location.search.slice(1) : '';
+      location.replace('/hospital.html?code=' + encodeURIComponent(m[1]) + '&nopage=1' + q + location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <main style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;">
+    <div style="max-width:560px;text-align:center;">
+      <div style="color:var(--primary);font-weight:600;letter-spacing:0.06em;font-size:0.9rem;">護理職場透明化運動</div>
+      <h1 style="font-size:2rem;line-height:1.4;margin:14px 0;color:var(--ink);">找不到這個頁面</h1>
+      <p style="color:var(--muted);line-height:1.85;margin:0 auto 28px;">
+        網址可能打錯，或這個頁面已經搬家了。你可以回首頁，或到機構總覽重新搜尋醫院；
+        也歡迎花幾分鐘匿名分享你的職場真實樣貌。
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+        <a href="/" style="background:var(--primary);color:#fff;padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600;">回首頁</a>
+        <a href="/hospital.html" style="border:1px solid var(--border);color:var(--ink);padding:12px 24px;border-radius:10px;text-decoration:none;font-weight:600;">機構總覽</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

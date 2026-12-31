@@ -1,12 +1,13 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=1be46779a0';
-import { fmt, recommendPill, categoryTag } from './components.js?v=1be46779a0';
-import { icon } from './icons.js?v=1be46779a0';
-import { generateShareCard, showSharePreview } from './share-card.js?v=1be46779a0';
-import { ensureTooltip } from './tooltip.js?v=1be46779a0';
-import { pageSlice, renderPagination } from './pagination.js?v=1be46779a0';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=1be46779a0';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=1be46779a0';
+import { hospitalHref } from './hospital-url.js?v=728d100789';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=728d100789';
+import { fmt, recommendPill, categoryTag } from './components.js?v=728d100789';
+import { icon } from './icons.js?v=728d100789';
+import { generateShareCard, showSharePreview } from './share-card.js?v=728d100789';
+import { ensureTooltip } from './tooltip.js?v=728d100789';
+import { pageSlice, renderPagination } from './pagination.js?v=728d100789';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=728d100789';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=728d100789';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -19,7 +20,7 @@ function displayInstitutionName(name) {
 function withHospitalLink(name, innerHtml) {
   const code = getHospitalCode(name);
   if (!code) return innerHtml;
-  return `<a href="hospital.html?code=${encodeURIComponent(code)}" onclick="event.stopPropagation()" title="查看機構總覽">${innerHtml}</a>`;
+  return `<a href="${hospitalHref(code)}" onclick="event.stopPropagation()" title="查看機構總覽">${innerHtml}</a>`;
 }
 
 function gateCtaHtml(shownCount, fullCount, isFilteredView) {

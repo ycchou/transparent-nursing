@@ -2,18 +2,19 @@
 // 資料：data/personnel-index.json（picker 清單）＋ data/personnel/{code}.json（單院時間序列）
 // 來源：衛福部「醫院醫事人力持續性監測結果」。
 
-import { renderIcons, icon } from './icons.js?v=1be46779a0';
-import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=1be46779a0';
+import { hospitalHref } from './hospital-url.js?v=728d100789';
+import { renderIcons, icon } from './icons.js?v=728d100789';
+import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=728d100789';
 import {
   CAT_COLORS, BED_COLORS, DEFAULT_ON, mLabel, baseLineCfg,
   renderStaffChart, renderBedChart, loadPersonnelHospital, latestMonthTable,
-} from './personnel-view.js?v=1be46779a0';
-import { renderBedFacilities } from './beds-view.js?v=1be46779a0';
-import { showToast } from './toast.js?v=1be46779a0';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=1be46779a0';
-import { skeletonRows } from './skeleton.js?v=1be46779a0';
-import { escapeHtml } from './moderation.js?v=1be46779a0';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=1be46779a0';
+} from './personnel-view.js?v=728d100789';
+import { renderBedFacilities } from './beds-view.js?v=728d100789';
+import { showToast } from './toast.js?v=728d100789';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=728d100789';
+import { skeletonRows } from './skeleton.js?v=728d100789';
+import { escapeHtml } from './moderation.js?v=728d100789';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=728d100789';
 
 const INDEX_URL = 'data/personnel-index.json?v=f255d5bf10';   // 帶版本號：改版後不會讀到舊快取（stamp-assets 維護）
 const AGG_URL = 'data/personnel-aggregate.json';
@@ -142,7 +143,7 @@ async function selectHospital(id, updateUrl = false) {
   const branchNote = h.branch ? ` ｜ 院區：${escapeHtml(h.branch)}` : '';
   const profileCode = h.code || h.id;
   const profileLink = profileCode
-    ? `<div style="margin-top:4px;"><a href="hospital.html?code=${encodeURIComponent(profileCode)}" class="link">查看機構總覽 →</a></div>`
+    ? `<div style="margin-top:4px;"><a href="${hospitalHref(profileCode)}" class="link">查看機構總覽 →</a></div>`
     : '';
   document.getElementById('pm-meta').innerHTML =
     `機構代號：${escapeHtml(h.code)}${branchNote} ｜ 資料期間：${mLabel(first)}–${mLabel(last)}（${h.months.length} 個月）${profileLink}`;

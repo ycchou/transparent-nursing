@@ -306,7 +306,6 @@ def build_page(tpl, code, data, index):
     must(r'<!-- 機構標頭 -->.*?(?=<!-- 子頁簽)', hero)
     must(r'(\s*</div>\s*</div>\s*</section>\s*<div id="app-footer">)', lambda m: footer + m.group(1))
 
-    s = s.replace('<script>window.__HOSP_PAGES = true;</script>\n  ', '', 1)  # 樣板是已標記的 hospital.html
     boot = f'<script>window.__HOSP_CODE = {json.dumps(code)};</script>\n  <script type="module">'
     assert s.count('<script type="module">') == 1, 'hospital.html 的 module script 不是唯一一個'
     s = s.replace('<script type="module">', boot, 1)
