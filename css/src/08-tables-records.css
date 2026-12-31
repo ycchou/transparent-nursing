@@ -368,18 +368,69 @@ body.viol-modal-open { overflow: hidden; }
   transform: translateY(0);
 }
 
-/* Card view (mobile) */
+/* Card view：桌面多欄網格、手機單欄；頂端分類色條＋進場／hover 動畫 */
 .data-cards {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 16px;
+}
+@media (max-width: 640px) {
+  .data-cards { grid-template-columns: 1fr; gap: 12px; }
 }
 .data-card {
+  --card-accent: var(--primary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
   background: var(--surface);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 18px 16px 14px;
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease;
+  animation: data-card-in .42s cubic-bezier(.2,.8,.2,1) both;
+  animation-delay: calc(var(--card-i, 0) * 45ms);
 }
+.data-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--card-accent), color-mix(in srgb, var(--card-accent) 35%, transparent));
+}
+.data-card::after {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--card-accent) 14%, transparent), transparent 70%);
+  opacity: .6;
+  transition: opacity .3s ease, transform .4s ease;
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .data-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--card-accent) 45%, var(--border-soft));
+    box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--card-accent) 45%, transparent), var(--shadow-soft);
+  }
+  .data-card:hover::after { opacity: 1; transform: scale(1.25); }
+  .data-card:hover .data-card-more { color: var(--card-accent); }
+  .data-card:hover .data-card-more-arrow { transform: translateX(4px); }
+}
+.data-card:active { transform: scale(.985); }
+@keyframes data-card-in {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .data-card { animation: none; transition: none; }
+  .data-card:hover { transform: none; }
+}
+.data-card > * { position: relative; z-index: 1; }
 /* 卡片頂列：類別 tag（左）＋ 推薦 pill（右），兩者常駐 */
 .data-card-top {
   display: flex;
@@ -455,6 +506,40 @@ body.viol-modal-open { overflow: hidden; }
   color: var(--muted);
   margin-left: 3px;
 }
+/* 重點小標籤：類別專屬指標＋工時 */
+.data-card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.data-card-fact {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card-accent) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--card-accent) 22%, transparent);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--ink);
+}
+.data-card-fact-k { font-weight: 500; color: var(--muted); font-size: var(--fs-2xs); }
+/* 卡片底部「查看完整分享」，推到最下方讓同列卡片底部對齊 */
+.data-card-more {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  transition: color .2s ease;
+}
+.data-card-more-arrow { display: inline-flex; transition: transform .2s ease; }
 /* full-width comment block inside card */
 .data-card-comment {
   margin-top: 10px;

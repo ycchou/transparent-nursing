@@ -1,12 +1,12 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=9d502528d3';
-import { fmt, recommendPill, categoryTag } from './components.js?v=9d502528d3';
-import { icon } from './icons.js?v=9d502528d3';
-import { generateShareCard, showSharePreview } from './share-card.js?v=9d502528d3';
-import { ensureTooltip } from './tooltip.js?v=9d502528d3';
-import { pageSlice, renderPagination } from './pagination.js?v=9d502528d3';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=9d502528d3';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=9d502528d3';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=95c771ae1c';
+import { fmt, recommendPill, categoryTag } from './components.js?v=95c771ae1c';
+import { icon } from './icons.js?v=95c771ae1c';
+import { generateShareCard, showSharePreview } from './share-card.js?v=95c771ae1c';
+import { ensureTooltip } from './tooltip.js?v=95c771ae1c';
+import { pageSlice, renderPagination } from './pagination.js?v=95c771ae1c';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=95c771ae1c';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=95c771ae1c';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -68,6 +68,15 @@ function cardStatsHtml(row) {
         <span class="data-card-stat-val">${escapeHtml(row[k])}<span class="data-card-stat-unit">${unit}</span></span>
       </div>`).join('');
   return cells ? `<div class="data-card-stats">${cells}</div>` : '';
+}
+
+// 卡片重點小標籤：該類別的專屬指標（表格第 5 欄）＋每週工時
+function cardFactsHtml(row) {
+  const catCols = DEFAULT_TABLE_COLUMNS[row._category] || [];
+  const keys = [catCols[4], 'weeklyHours'].filter((k, i, a) => k && a.indexOf(k) === i && hasVal(row[k]));
+  if (!keys.length) return '';
+  return `<div class="data-card-facts">${keys.map((k) =>
+    `<span class="data-card-fact"><span class="data-card-fact-k">${KEY_LABELS[k] || k}</span>${escapeHtml(row[k])}</span>`).join('')}</div>`;
 }
 
 const KEY_LABELS = {
@@ -307,8 +316,9 @@ export function renderTable(container, rows, opts = {}) {
         ? `<div class="card" style="text-align:center;color:var(--muted);">沒有符合條件的資料</div>`
         : pageRows.map((r, idx) => {
           const meta = [r.institutionType, r.location, r.jobTitle].filter(Boolean).map(escapeHtml).join(' · ');
+          const catColor = getCategory(r._category)?.color || 'var(--primary)';
           return `
-          <div class="data-card" data-idx="${idx}">
+          <div class="data-card" data-idx="${idx}" style="--card-accent:${catColor};--card-i:${Math.min(idx, 12)}">
             <div class="data-card-top">
               ${categoryTag(r._category)}
               ${recommendPill(r.recommendIndex)}
@@ -319,12 +329,14 @@ export function renderTable(container, rows, opts = {}) {
             </div>
             ${r.unitName ? `<div class="data-card-unit">${escapeHtml(r.unitName)}</div>` : ''}
             ${meta ? `<div class="data-card-meta">${meta}</div>` : ''}
+            ${cardFactsHtml(r)}
             ${cardStatsHtml(r)}
             ${r.comment ? `
               <div class="data-card-comment">
                 <span class="key">短評</span>
                 <div class="comment-text">${commentHtml(r, { compact: true })}</div>
               </div>` : ''}
+            <div class="data-card-more">查看完整分享<span class="data-card-more-arrow">${icon('arrow-right', { size: 14 })}</span></div>
           </div>
         `; }).join('')
       }
