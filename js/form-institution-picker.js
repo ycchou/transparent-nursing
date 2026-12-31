@@ -2,13 +2,13 @@
 // 醫院清單來自 data/hospitals-master.json（評鑑名單＋VPN 補充）；
 // 診所清單來自 data/clinics.json（健保署特約診所＋衛福部自費診所，tools/build-clinics.py），選了「診所」才載入。
 
-import { icon } from './icons.js?v=896ba98088';
+import { icon } from './icons.js?v=c6523e3636';
 
-import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=896ba98088';
+import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=c6523e3636';
 
-import { escapeHtml } from './moderation.js?v=896ba98088';
+import { escapeHtml } from './moderation.js?v=c6523e3636';
 
-import { showToast } from './toast.js?v=896ba98088';
+import { showToast } from './toast.js?v=c6523e3636';
 
 // ===== 機構名稱 autocomplete（依評鑑等級篩選醫院）=====
 
@@ -310,7 +310,7 @@ export function attachInstitutionAutocomplete() {
     document.body.appendChild(sheetEl);
 
     sheetEl.addEventListener('click', (e) => {
-      if (e.target && e.target.dataset && e.target.dataset.close === '1') closeSheet();
+      if (e.target.closest?.('[data-close="1"]')) closeSheet();   // 用 closest：點到 X 圖示的 SVG／path 也算（原本只認按鈕本身，點正中間關不掉）
     });
     sheetEl.querySelector('.dform-picker-search').addEventListener('input', renderSheetList);
     sheetEl.querySelector('.dform-picker-freetext').addEventListener('click', () => {

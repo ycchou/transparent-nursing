@@ -365,8 +365,10 @@
 .dform-picker-close {
   background: transparent;
   border: 0;
-  width: 36px;
-  height: 36px;
+  width: 44px;             /* 手機觸控目標至少 44px */
+  height: 44px;
+  margin: -4px -8px -4px 0;
+  touch-action: manipulation;
   border-radius: 50%;
   font-size: var(--fs-2xl);
   line-height: 1;

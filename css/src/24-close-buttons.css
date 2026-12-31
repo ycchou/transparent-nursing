@@ -29,4 +29,5 @@
   display: block;
   flex-shrink: 0;
   margin: 0;
+  pointer-events: none;    /* 點擊一律落在按鈕本身，不會變成 SVG／path（避免 e.target 判斷失準） */
 }

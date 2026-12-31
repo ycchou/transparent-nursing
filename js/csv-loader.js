@@ -1,6 +1,6 @@
 // csv-loader.js — 從公開 CSV（Google Sheet 發布）載入資料：PapaParse 動態載入＋localStorage 快取＋背景刷新。
-import { isForcedFresh } from './fresh-data.js?v=896ba98088';
-import { fetchCsvText } from './sheet-fetch.js?v=896ba98088';
+import { isForcedFresh } from './fresh-data.js?v=c6523e3636';
+import { fetchCsvText } from './sheet-fetch.js?v=c6523e3636';
 
 // ============================================================
 // PapaParse 動態載入（讓沒掛 <script> 的頁面也能 preload）
