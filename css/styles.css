@@ -1733,7 +1733,7 @@ body.viol-modal-open { overflow: hidden; }
   transform: translateY(0);
 }
 
-/* Card view：桌面多欄網格、手機單欄；頂端分類色條＋進場／hover 動畫 */
+/* Card view：桌面多欄網格、手機單欄；進場／hover 動畫 */
 .data-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -1749,7 +1749,7 @@ body.viol-modal-open { overflow: hidden; }
   flex-direction: column;
   background: var(--surface);
   border-radius: var(--radius-card);
-  padding: 18px 16px 14px;
+  padding: 16px 16px 14px;
   border: 1px solid var(--border-soft);
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -1757,13 +1757,6 @@ body.viol-modal-open { overflow: hidden; }
   transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s ease, border-color .22s ease;
   animation: data-card-in .42s cubic-bezier(.2,.8,.2,1) both;
   animation-delay: calc(var(--card-i, 0) * 45ms);
-}
-.data-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: linear-gradient(90deg, var(--card-accent), color-mix(in srgb, var(--card-accent) 35%, transparent));
 }
 .data-card::after {
   content: '';
