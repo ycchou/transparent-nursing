@@ -1,5 +1,5 @@
-import { C, alpha } from './theme.js?v=728d100789';
-import { unreliableReason } from './nurse-ratio-notes.js?v=728d100789';
+import { C, alpha } from './theme.js?v=2af4331306';
+import { unreliableReason } from './nurse-ratio-notes.js?v=2af4331306';
 // 三班護病比・共用視圖工具
 //
 // 從 nurse-ratio.js 抽出，供護病比頁與單一機構整合頁（hospital.js）共用：
@@ -24,7 +24,7 @@ export const COLORS = {
   std:   alpha(C.dangerFill, 0.55),
 };
 
-// 合規分類容差 ±5% 與四類標籤/顏色
+// 合規分類：觀察帶＝標準往下 5%（標準 ×0.95 ～ 標準）；超過標準即警戒。四類標籤/顏色
 export const COMPLIANCE_TOLERANCE = 0.05;
 export const COMPLIANCE_CLASSES = {
   A: { key: 'A', label: '達標', color: C.success, text: C.successText, bg: alpha(C.success, 0.13) },
@@ -41,11 +41,13 @@ export function formatRocMonth(key) {
 }
 
 // 單一班別狀態：'safe' | 'watch' | 'danger' | null
+//   danger：超過標準（> 標準，法定標準不容許超過）
+//   watch ：落在標準 -5% 邊界（標準 ×0.95 ≤ 值 ≤ 標準，含剛好等於標準）
+//   safe  ：比標準寬鬆 5% 以上（< 標準 ×0.95）
 export function shiftStatus(val, std) {
   if (val == null || std == null) return null;
-  const upper = std * (1 + COMPLIANCE_TOLERANCE);
   const lower = std * (1 - COMPLIANCE_TOLERANCE);
-  if (val > upper) return 'danger';
+  if (val > std) return 'danger';
   if (val >= lower) return 'watch';
   return 'safe';
 }
