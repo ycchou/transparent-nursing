@@ -63,6 +63,9 @@ def main():
         shutil.copy2(src, dst)
         size += os.path.getsize(src)
     print(f'✔ {len(files)} 個檔案（{size / 1024 / 1024:.1f} MB）→ {os.path.relpath(dest, ROOT)}/')
+    # 每家醫院的獨立網頁（只在部署產物裡產生，不進版控）
+    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build-hospital-pages.py'), os.path.relpath(dest, ROOT)],
+                   cwd=ROOT, check=True)
 
 
 if __name__ == '__main__':

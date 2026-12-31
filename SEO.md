@@ -56,7 +56,7 @@ python tools/check-seo.py   # 若有；否則見本檔末的內嵌檢查
   - `records.html` / `stats.html`：既有
 - 分享預覽圖：`assets/og-image.png`（1200×630，由 `og-image.svg` 轉出；FB／LINE／X 不吃 SVG，改圖後要重轉 PNG）
 - 分享筆數：`index.html`／`platform.html` 描述裡的筆數由 `tools/update-share-count.py` 更新，只算真實投稿、直接讀 Google CSV（不經 Worker），隨本機 cron 每 5 天跑一次；不到 10 筆時不寫數字
-- `sitemap.xml`：15 條 URL（含 `changefreq` / `priority`）
+- `sitemap.xml`：由 `tools/build-sitemap.py` 自動產生（build-all 的 final 步驟），列出 git 追蹤、非 noindex、canonical 指向自己的頁面，外加違規紀錄性平／職安分頁；`lastmod` 只在頁面內容（去掉 ?v= 雜湊）或背後資料檔真的變動時更新，狀態記在 `data/sitemap-lastmod.json`
 - `robots.txt`：允許索引、擋 `/data/mock/` 與 `/tools/`、指向 sitemap
 - 重複內容整併：舊頁 `violations.html` / `gender.html` / `osha.html` 的 `canonical`
   指向 `records.html?type=labor|gender|osha`，避免與整併後頁面互搶排名
@@ -70,3 +70,10 @@ python tools/check-seo.py   # 若有；否則見本檔末的內嵌檢查
 4. 三個 Worker（`worker/`、`worker-donate/`、`worker-submit/`）的 `ALLOWED_ORIGINS` 加入新網域並重新部署；Cloudflare Turnstile 的 Hostnames 加入新網域，否則表單驗證會顯示「無法連線至網站」。
 5. 用 [Rich Results Test](https://search.google.com/test/rich-results) 抽驗幾頁 JSON-LD。
 6. 用 FB [Sharing Debugger](https://developers.facebook.com/tools/debug/) 重新抓取 OG 卡片快取。
+
+## 醫院獨立網頁（hospital-<代碼>.html）
+
+- 部署時由 `tools/build-hospital-pages.py` 產生（`tools/build-site.py` 呼叫，只在 `_site/`，不進版控），每家評鑑醫院一頁（同代碼多院區只做一頁）。
+- 以 `hospital.html` 為樣板：改標題、描述（含最新三班護病比與是否達法定標準、護理人員數）、canonical、分享預覽、JSON-LD（Hospital＋BreadcrumbList），頁首放重點摘要，`window.__HOSP_CODE` 讓 `js/hospital.js` 直接載入該院。
+- `hospital.html?code=` 在前端會把 canonical 改指向獨立網頁；「分享此機構」也改給獨立網頁網址。
+- `sitemap.xml` 一併列出這些網頁；該院資料或樣板有變才更新 lastmod。

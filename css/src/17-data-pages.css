@@ -681,3 +681,16 @@
   line-height: 1.7;
   color: var(--ink);
 }
+
+/* 醫院獨立網頁（hospital-<代碼>.html）頁首的重點摘要 */
+.hosp-static-facts {
+  margin: 12px 0 0;
+  padding: 12px 16px 12px 32px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.hosp-static-facts strong { color: var(--ink); }

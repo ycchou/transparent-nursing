@@ -5,20 +5,20 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { renderIcons } from './icons.js?v=95c771ae1c';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=95c771ae1c';
+import { renderIcons } from './icons.js?v=6215165d91';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=6215165d91';
 
-import { notePwaIntent } from './pwa-prompt.js?v=95c771ae1c';
+import { notePwaIntent } from './pwa-prompt.js?v=6215165d91';
 
-import { skeletonRows } from './skeleton.js?v=95c771ae1c';
-import { escapeHtml } from './moderation.js?v=95c771ae1c';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=95c771ae1c';
-import { state, loadBaseData } from './hospital-data.js?v=95c771ae1c';
+import { skeletonRows } from './skeleton.js?v=6215165d91';
+import { escapeHtml } from './moderation.js?v=6215165d91';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=6215165d91';
+import { state, loadBaseData } from './hospital-data.js?v=6215165d91';
 
-import { readCodeParam } from './hospital-merges.js?v=95c771ae1c';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=95c771ae1c';
-import { showToast } from './toast.js?v=95c771ae1c';
-import { icon } from './icons.js?v=95c771ae1c';
+import { readCodeParam } from './hospital-merges.js?v=6215165d91';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=6215165d91';
+import { showToast } from './toast.js?v=6215165d91';
+import { icon } from './icons.js?v=6215165d91';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -26,18 +26,38 @@ import {
   renderPlatformSection,
   renderViolationsSection,
   copyOrShare,
-} from './hospital-sections.js?v=95c771ae1c';
+} from './hospital-sections.js?v=6215165d91';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
+// 正式站每家醫院有獨立網頁 hospital-<代碼>.html（部署時由 tools/build-hospital-pages.py 產生，
+// 頁面會設定 window.__HOSP_CODE）。在獨立網頁上切換醫院 → 網址改成那家的獨立網頁；
+// 在 hospital.html 上維持 ?code=（本機開發沒有獨立網頁）。
+const STATIC_CODE = typeof window !== 'undefined' ? (window.__HOSP_CODE || null) : null;
+const SITE_ORIGIN = 'https://transparent-nursing.org.tw/';
+export const hospitalPageUrl = (code) => `${SITE_ORIGIN}hospital-${encodeURIComponent(code)}.html`;
+
 function parseDeepLinkCode() {
-  return readCodeParam('code');
+  return readCodeParam('code') || STATIC_CODE;
 }
 function setDeepLinkUrl(code, replace = false) {
-  const u = new URL(location.href);
-  if (code == null) u.searchParams.delete('code');
-  else u.searchParams.set('code', String(code));
+  let u;
+  if (STATIC_CODE) {
+    u = new URL(code == null ? 'hospital.html' : `hospital-${encodeURIComponent(code)}.html`, location.href);
+  } else {
+    u = new URL(location.href);
+    if (code == null) u.searchParams.delete('code');
+    else u.searchParams.set('code', String(code));
+  }
   history[replace ? 'replaceState' : 'pushState']({ code }, '', u.toString());
+}
+
+// 選到某家醫院時，canonical／標題指向它的獨立網頁（hospital.html?code= 不會和獨立網頁重複收錄）
+function syncCanonical(hosp) {
+  const link = document.querySelector('link[rel="canonical"]');
+  if (link) link.setAttribute('href', hospitalPageUrl(hosp.code));
+  const short = hosp.shortName || getShort(hosp.name) || hosp.name;
+  document.title = `${short} 護病比、護理人力與違規紀錄 — 護理職場透明化運動`;
 }
 
 // ---------- picker ----------
@@ -150,7 +170,7 @@ function setupHospitalTabs() {
   });
 }
 
-function selectHospital(code, updateUrl = false) {
+function selectHospital(code, updateUrl = false, { scroll = true } = {}) {
   const hosp = state.byCode.get(code);
   if (!hosp) return;
   if (state.currentCode !== code) bumpHospitalViewIntent(code);
@@ -158,6 +178,7 @@ function selectHospital(code, updateUrl = false) {
   if (updateUrl) setDeepLinkUrl(code);
   renderHospitalList();
   renderHeader(hosp);
+  syncCanonical(hosp);
   document.getElementById('hospital-placeholder').hidden = true;
   document.getElementById('hospital-detail').hidden = false;
   renderNurseSection(code, hosp);
@@ -167,7 +188,9 @@ function selectHospital(code, updateUrl = false) {
   renderViolationsSection(code, hosp);
   activateHospTab('nr');   // 每次選院回到第一個頁簽
   renderIcons();
-  try { window.scrollTo({ top: document.getElementById('hospital-detail').offsetTop - 60, behavior: 'smooth' }); } catch {}
+  if (scroll) {
+    try { window.scrollTo({ top: document.getElementById('hospital-detail').offsetTop - 60, behavior: 'smooth' }); } catch {}
+  }
 }
 
 function renderHeader(hosp) {
@@ -199,9 +222,7 @@ function renderHeader(hosp) {
   const shareBtn = document.getElementById('hosp-share-btn');
   if (shareBtn) {
     shareBtn.onclick = () => {
-      const u = new URL(location.href);
-      u.searchParams.set('code', hosp.code);
-      copyOrShare(u.toString(), shareBtn, '分享此機構');
+      copyOrShare(hospitalPageUrl(hosp.code), shareBtn, '分享此機構');
     };
   }
 }
@@ -278,7 +299,8 @@ export async function initHospital() {
 
     const code = parseDeepLinkCode();
     if (code && state.byCode.has(code)) {
-      selectHospital(code, false);
+      // 獨立網頁：首屏是摘要，不自動捲到詳細資料
+      selectHospital(code, false, { scroll: !STATIC_CODE || readCodeParam('code') != null });
       // 推播通知點進來會帶 &tab=（pf 分享平台／fi 財務／nr 護病比），直接打開對應頁簽
       const tab = new URL(location.href).searchParams.get('tab');
       if (tab && document.querySelector(`#hosp-tabs .tab[data-tab="${CSS.escape(tab)}"]`)) activateHospTab(tab);
