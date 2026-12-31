@@ -171,6 +171,8 @@ def main():
             new += [f'護病比 {m}' for m in last_json(r.stdout).get('new', [])]
         else:
             notes.append('護病比：開放資料查詢失敗，詳見上方訊息')
+        if run([PY, 'tools/build-clinics.py'], check=False).returncode != 0:
+            notes.append('診所清單：健保署下載失敗，沿用舊清單')
         if run([PY, 'tools/fetch-hospital-beds.py'], check=False).returncode != 0:
             notes.append('病床設施：下載失敗，詳見上方訊息')
         fin = check_financials()

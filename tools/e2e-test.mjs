@@ -8,7 +8,8 @@
  *   · 機構總覽：用網址開一家醫院 → 五個分頁逐一切換都有內容
  *   · 護病比：縣市／層級／合規篩選 → 醫院清單跟著變
  *   · 機構名稱自動完成：選醫學中心＋地點 → 點欄位開出醫院選單 → 搜尋、點選帶入院名；
- *     類別點錯時以系統記載的層級為準；只選類別（未選縣市）也能開選單，點選後自動帶入縣市
+ *     類別點錯時以系統記載的層級為準；只選類別（未選縣市）也能開選單，點選後自動帶入縣市；
+ *     選「診所」時載入診所清單，搜尋後點選帶入名稱與縣市
  *   · 填寫表單：空白送出 → 標出錯誤；填完＋同意＋驗證碼 → 送出（測試模式）→ 感謝畫面；
  *     另測草稿：填一欄後重新整理 → 出現「繼續填寫」提示
  *   · 底部導覽列：打開「資料查詢」→ 點護病比 → 換到護病比頁
@@ -193,6 +194,26 @@ const FLOWS = [
       await wait(300);
       expect($('#f-institutionName').value === item.dataset.name, '點選醫院後欄位沒有帶入院名');
       expect($('#f-location').value === item.dataset.city.replace(/臺/g, '台'), '點選醫院後沒有自動帶入縣市（' + $('#f-location').value + '）');
+      return fails;`,
+  },
+  {
+    name: '機構名稱：診所',
+    url: 'participate-clinic.html',
+    run: `
+      await waitFor(() => $('#f-institutionName'));
+      // 選「診所」→ 載入診所清單、開選單；沒選縣市也沒打字時先請用戶輸入關鍵字
+      $('.dform-field[data-name="institutionType"] input[value="診所"]').click();
+      const sheet = await waitFor(() => $('.dform-picker-sheet.open'));
+      if (!expect(sheet, '選「診所」沒有打開機構選單')) return fails;
+      const search = sheet.querySelector('.dform-picker-search');
+      search.value = '牙醫'; search.dispatchEvent(new Event('input', { bubbles: true }));
+      const item = await waitFor(() => sheet.querySelector('.dform-picker-item'));
+      if (!expect(item, '搜尋「牙醫」沒有出現診所（診所清單沒載入？）')) return fails;
+      expect(sheet.querySelectorAll('.dform-picker-item').length <= 50, '診所結果沒有限制筆數');
+      item.click();
+      await wait(300);
+      expect($('#f-institutionName').value === item.dataset.name, '點選診所後欄位沒有帶入名稱');
+      expect($('#f-location').value === item.dataset.city, '點選診所後沒有自動帶入縣市（' + $('#f-location').value + '）');
       return fails;`,
   },
   {

@@ -23,6 +23,7 @@
 | `hospitals.json` / `hospitals.csv` | `extract-hospitals.py` | 108–114 評鑑合格名單 PDF | — |
 | `hospitals-merged.json` | `build-nurse-ratio.py` | hospitals.json＋VPN ODS | ✅ hospital / hospital-shortname |
 | `hospitals-master.json` | `build-hospitals-master.py` | hospitals.json＋nurse-ratio＋overlay＋健保署 | ✅ 表單機構建議 |
+| `clinics.json` | `build-clinics.py`（cron 每 5 天） | 健保署特約診所（特約類別 4 基層院所、合約未到期）＋`manual/clinics-mohw.json`（衛福部醫事機構查詢的自費診所，`extract-mohw-clinics.py` 從存下的查詢結果 HTML 抽出，要手動更新） | ✅ 表單機構建議（選「診所」才載入） |
 | `hospitals-address-overlay.json` | `fetch-hospital-addresses.py` | 健保署特約機構開放資料 | ✅ nurse-ratio / hospital |
 | `nurse-ratio.json` | `build-nurse-ratio.py` | VPN 三班護病比 ODS＋hospitals.json | ✅ nurse-ratio（獨立頁） |
 | `nurse-ratio/by-code/{code}.json` | `split-hospital-data.py` | nurse-ratio.json 拆 per-code | ✅ hospital（機構總覽惰性載） |

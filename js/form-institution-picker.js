@@ -1,13 +1,14 @@
-// form-institution-picker.js — 表單的「機構名稱」自動建議：依選的機構層級篩選醫院（手機為底部選單），
-// 清單來自 data/hospitals-master.json（評鑑名單＋VPN 補充）。
+// form-institution-picker.js — 表單的「機構名稱」自動建議：依選的機構層級篩選醫院／診所（手機為底部選單）。
+// 醫院清單來自 data/hospitals-master.json（評鑑名單＋VPN 補充）；
+// 診所清單來自 data/clinics.json（健保署特約診所＋衛福部自費診所，tools/build-clinics.py），選了「診所」才載入。
 
-import { icon } from './icons.js?v=5d9a671088';
+import { icon } from './icons.js?v=2217f091d6';
 
-import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=5d9a671088';
+import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=2217f091d6';
 
-import { escapeHtml } from './moderation.js?v=5d9a671088';
+import { escapeHtml } from './moderation.js?v=2217f091d6';
 
-import { showToast } from './toast.js?v=5d9a671088';
+import { showToast } from './toast.js?v=2217f091d6';
 
 // ===== 機構名稱 autocomplete（依評鑑等級篩選醫院）=====
 
@@ -31,6 +32,29 @@ fetch('data/hospitals-master.json?v=242caa808f')
   .catch((e) => console.warn('[form] 機構主檔載入失敗:', e.message));
 window.addEventListener('hospitalShortNamesReady', reRenderPickerIfOpen);
 
+// 診所清單約 2.4 萬筆（gzip 後約 280 KB）：第一次選「診所」時才下載
+const CLINIC_LEVEL = '診所';
+const CLINIC_CAP = 50;          // 診所一次最多列幾筆（太多時請用戶打關鍵字）
+let CLINICS = [];
+let clinicsPromise = null;
+function loadClinics() {
+  if (!clinicsPromise) {
+    clinicsPromise = fetch('data/clinics.json?v=d2a438d024')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d || !Array.isArray(d.rows)) return;
+        const at = Object.fromEntries(d.fields.map((f, i) => [f, i]));
+        CLINICS = d.rows.map((r) => ({
+          name: r[at.name], city: r[at.city], district: r[at.district] || '', level: CLINIC_LEVEL,
+        }));
+        reRenderPickerIfOpen();
+        window.dispatchEvent(new Event('clinicListReady'));
+      })
+      .catch((e) => { clinicsPromise = null; console.warn('[form] 診所清單載入失敗:', e.message); });
+  }
+  return clinicsPromise;
+}
+
 // 將「臺北 / 臺中 / 臺南」等正規化為「台北 / 台中 / 台南」以對齊表單下拉
 function normalizeCity(s) {
   return String(s || '').replace(/臺/g, '台');
@@ -42,7 +66,15 @@ export function systemRecordFor(name, currentLevel = '') {
   const n = String(name || '').trim();
   if (!n) return null;
   const hits = HOSPITALS_ALL.filter((h) => h.name === n);
-  if (!hits.length) return null;
+  if (!hits.length) {
+    // 診所同名很多（各縣市都有「仁愛診所」）：只有對得出唯一縣市時才帶縣市，否則只帶機構類別
+    const ch = CLINICS.filter((c) => c.name === n);
+    if (!ch.length) return null;
+    const curCity = normalizeCity(document.getElementById('f-location')?.value);
+    const cities = [...new Set(ch.map((c) => normalizeCity(c.city)))];
+    const city = cities.includes(curCity) ? curCity : (cities.length === 1 ? cities[0] : '');
+    return { level: CLINIC_LEVEL, city };
+  }
   const h = hits.find((x) => x.level === currentLevel) || hits[0];
   return { level: h.level, city: normalizeCity(h.city) };
 }
@@ -92,7 +124,9 @@ export function attachInstitutionAutocomplete() {
   const hint = document.createElement('div');
   hint.className = 'dform-suggest-hint';
   hint.hidden = true;
-  hint.innerHTML = `${icon('lightbulb', { size: 16, className: 'ico-inline' })}偵測到您選擇了 <strong>醫學中心 / 區域醫院 / 地區醫院</strong>，請優先從下拉建議中選取<strong>系統列出的完整名稱</strong>（依<a href="https://www.mohw.gov.tw/dl-99552-9299c250-c16f-4227-b655-506ad172b598.html" target="_blank" rel="noopener" class="dform-suggest-link">衛福部 108–114 年評鑑名單<span data-icon="arrow-up-right" data-size="11"></span></a>）；統一名稱可大幅提升資料統計與圖表的精準度。`;
+  const HINT_HOSPITAL = `${icon('lightbulb', { size: 16, className: 'ico-inline' })}偵測到您選擇了 <strong>醫學中心 / 區域醫院 / 地區醫院</strong>，請優先從下拉建議中選取<strong>系統列出的完整名稱</strong>（依<a href="https://www.mohw.gov.tw/dl-99552-9299c250-c16f-4227-b655-506ad172b598.html" target="_blank" rel="noopener" class="dform-suggest-link">衛福部 108–114 年評鑑名單<span data-icon="arrow-up-right" data-size="11"></span></a>）；統一名稱可大幅提升資料統計與圖表的精準度。`;
+  const HINT_CLINIC = `${icon('lightbulb', { size: 16, className: 'ico-inline' })}輸入診所名稱關鍵字，從下拉建議中選取<strong>登記的完整名稱</strong>（健保署特約診所＋衛福部登記的自費診所）；先選縣市可以縮小範圍。找不到也可以直接輸入。`;
+  hint.innerHTML = HINT_HOSPITAL;
   nameField.insertBefore(hint, nameInput);
 
   // 把 input 包進 anchor 容器，讓建議下拉可以用 absolute 飄在底下不擠掉下方欄位
@@ -115,9 +149,18 @@ export function attachInstitutionAutocomplete() {
     const sel = document.getElementById('f-location');
     return sel ? sel.value : '';
   }
-  function isEnabled() {
-    return ACCRED_LEVELS.has(selectedLevel());
+  function isClinic() {
+    return selectedLevel() === CLINIC_LEVEL;
   }
+  function isEnabled() {
+    return ACCRED_LEVELS.has(selectedLevel()) || isClinic();
+  }
+  function syncHint() {
+    hint.hidden = !isEnabled();
+    hint.innerHTML = isClinic() ? HINT_CLINIC : HINT_HOSPITAL;
+    if (isClinic()) loadClinics();
+  }
+  const metaOf = (h) => escapeHtml(h.city) + (h.district ? ' ' + escapeHtml(h.district) : '');
   function highlightMatch(name, q) {
     if (!q) return escapeHtml(name);
     const safeName = escapeHtml(name);
@@ -141,6 +184,13 @@ export function attachInstitutionAutocomplete() {
   // 共用 filter（桌機 inline 與手機 sheet 共用）
   // limit：桌機下拉在「沒選縣市也沒打字」時只列前 15 筆；手機底部選單可捲動，全部列出
   function getMatches(level, loc, q, limit = Infinity) {
+    if (level === CLINIC_LEVEL) {
+      // 診所：沒選縣市也沒打字就先不列（2.4 萬筆）；結果最多 CLINIC_CAP 筆，多的請用戶打關鍵字
+      if (!loc && !q) return { primary: [], crossLevel: [], more: 0, needQuery: true };
+      const all = CLINICS.filter((c) => (!loc || normalizeCity(c.city) === loc)
+        && (!q || c.name.toLowerCase().includes(q) || c.district.includes(q)));
+      return { primary: all.slice(0, CLINIC_CAP), crossLevel: [], more: Math.max(0, all.length - CLINIC_CAP) };
+    }
     const cap = (loc || q) ? Infinity : limit;
     const primary = HOSPITALS_ALL
       .filter((h) => {
@@ -176,11 +226,11 @@ export function attachInstitutionAutocomplete() {
       hint.hidden = true;
       return;
     }
-    hint.hidden = false;
+    syncHint();
     const level = selectedLevel();
     const loc = normalizeCity(selectedLocation());
     const q = nameInput.value.trim().toLowerCase();
-    const { primary, crossLevel } = getMatches(level, loc, q, 15);
+    const { primary, crossLevel, more } = getMatches(level, loc, q, 15);
 
     if (primary.length === 0 && crossLevel.length === 0) {
       wrap.hidden = true;
@@ -195,7 +245,7 @@ export function attachInstitutionAutocomplete() {
       return `
       <li class="dform-suggest-item${isCross ? ' is-cross' : ''}" role="option" data-name="${escapeHtml(h.name)}" data-level="${escapeHtml(h.level)}" data-city="${escapeHtml(h.city)}">
         <span class="suggest-name">${highlightMatch(h.name, q)}</span>
-        <span class="suggest-meta">${isCross ? `<span class="suggest-level">${escapeHtml(h.level)}</span> · ` : ''}${escapeHtml(h.city)}${shortHtml ? ' · ' + shortHtml : ''}</span>
+        <span class="suggest-meta">${isCross ? `<span class="suggest-level">${escapeHtml(h.level)}</span> · ` : ''}${metaOf(h)}${shortHtml ? ' · ' + shortHtml : ''}</span>
       </li>
     `;
     };
@@ -203,6 +253,7 @@ export function attachInstitutionAutocomplete() {
     let html = '';
     if (primary.length > 0) {
       html += `<ul class="dform-suggest-list" role="listbox">${primary.map((h) => itemHtml(h, false)).join('')}</ul>`;
+      if (more) html += `<div class="dform-suggest-divider">還有 ${more} 筆，請輸入更多關鍵字縮小範圍</div>`;
     }
     if (crossLevel.length > 0) {
       html += `<div class="dform-suggest-divider">
@@ -248,7 +299,7 @@ export function attachInstitutionAutocomplete() {
           <button type="button" class="dform-picker-close" data-close="1" aria-label="關閉">${icon('x', { size: 20 })}</button>
         </div>
         <div class="dform-picker-search-wrap">
-          <input class="dform-picker-search" type="search" placeholder="搜尋醫院關鍵字..." autocomplete="off" inputmode="search" enterkeyhint="search" />
+          <input class="dform-picker-search" type="search" placeholder="搜尋機構名稱關鍵字..." autocomplete="off" inputmode="search" enterkeyhint="search" />
         </div>
         <div class="dform-picker-content"></div>
         <div class="dform-picker-footer">
@@ -306,7 +357,7 @@ export function attachInstitutionAutocomplete() {
     const q = (search.value || '').trim().toLowerCase();
     const level = selectedLevel();
     const loc = normalizeCity(selectedLocation());
-    const { primary, crossLevel } = getMatches(level, loc, q);
+    const { primary, crossLevel, more, needQuery } = getMatches(level, loc, q);
 
     const itemHtml = (h, isCross) => {
       const short = HOSPITAL_SHORT_MAP.get(h.name);
@@ -314,16 +365,19 @@ export function attachInstitutionAutocomplete() {
       return `
       <li class="dform-picker-item${isCross ? ' is-cross' : ''}" data-name="${escapeHtml(h.name)}" data-level="${escapeHtml(h.level)}" data-city="${escapeHtml(h.city)}">
         <span class="picker-name">${highlightMatch(h.name, q)}</span>
-        <span class="picker-meta">${isCross ? `<span class="picker-level">${escapeHtml(h.level)}</span> · ` : ''}${escapeHtml(h.city)}${shortHtml}</span>
+        <span class="picker-meta">${isCross ? `<span class="picker-level">${escapeHtml(h.level)}</span> · ` : ''}${metaOf(h)}${shortHtml}</span>
       </li>
     `;
     };
     let html = '';
-    if (primary.length === 0 && crossLevel.length === 0) {
-      html = `<div class="dform-picker-empty">${icon('search', { size: 16, className: 'ico-inline' })}找不到符合的醫院<br><small>可調整關鍵字或點下方「找不到？自行輸入」</small></div>`;
+    if (needQuery) {
+      html = `<div class="dform-picker-empty">${icon('search', { size: 16, className: 'ico-inline' })}輸入診所名稱關鍵字開始搜尋<br><small>先選工作縣市可以縮小範圍</small></div>`;
+    } else if (primary.length === 0 && crossLevel.length === 0) {
+      html = `<div class="dform-picker-empty">${icon('search', { size: 16, className: 'ico-inline' })}找不到符合的${level === CLINIC_LEVEL ? '診所' : '醫院'}<br><small>可調整關鍵字或點下方「找不到？自行輸入」</small></div>`;
     } else {
       if (primary.length > 0) {
         html += `<ul class="dform-picker-list">${primary.map((h) => itemHtml(h, false)).join('')}</ul>`;
+        if (more) html += `<div class="dform-picker-divider">還有 ${more} 筆，請輸入更多關鍵字縮小範圍</div>`;
       }
       if (crossLevel.length > 0) {
         html += `<div class="dform-picker-divider">${icon('alert-triangle', { size: 14, className: 'ico-inline' })}其他類別的${loc ? '同縣市' : ''}醫院（可能類別選錯）</div>`;
@@ -380,7 +434,7 @@ export function attachInstitutionAutocomplete() {
 
   // 選了醫學中心／區域／地區 → 手機開 sheet（欄位空才開）、桌機 focus + inline
   function maybeAutoOpen() {
-    hint.hidden = !isEnabled();
+    syncHint();
     if (suppressAutoOpen) return;
     // sheet 開啟中 → 即時換清單（用戶在 sheet 開著時換 location/level）
     if (sheetEl && !sheetEl.hidden) {
@@ -408,4 +462,8 @@ export function attachInstitutionAutocomplete() {
   });
   const locSel = document.getElementById('f-location');
   if (locSel) locSel.addEventListener('change', maybeAutoOpen);
+  // 診所清單下載完：手機底部選單開著就換上新清單
+  window.addEventListener('clinicListReady', () => { if (sheetEl && !sheetEl.hidden) renderSheetList(); });
+  // 草稿還原後若已是「診所」，先在背景載入清單
+  if (isClinic()) { syncHint(); }
 }

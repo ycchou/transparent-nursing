@@ -52,3 +52,6 @@ _site/
 
 # 本機自動更新排程的記錄（tools/auto-update.sh）
 logs/
+
+# 衛福部醫事機構查詢存下的原始頁（約 30 MB）；用 tools/extract-mohw-clinics.py 抽成 data/manual/clinics-mohw.json
+衛生福利部-醫事機構查詢結果*
