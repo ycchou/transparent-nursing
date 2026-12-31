@@ -2,19 +2,19 @@
 // 資料：data/personnel-index.json（picker 清單）＋ data/personnel/{code}.json（單院時間序列）
 // 來源：衛福部「醫院醫事人力持續性監測結果」。
 
-import { hospitalHref } from './hospital-url.js?v=2a78185c72';
-import { renderIcons, icon } from './icons.js?v=2a78185c72';
-import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=2a78185c72';
+import { hospitalHref } from './hospital-url.js?v=36598a1f92';
+import { renderIcons, icon } from './icons.js?v=36598a1f92';
+import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=36598a1f92';
 import {
   CAT_COLORS, BED_COLORS, DEFAULT_ON, mLabel, baseLineCfg,
   renderStaffChart, renderBedChart, loadPersonnelHospital, latestMonthTable,
-} from './personnel-view.js?v=2a78185c72';
-import { renderBedFacilities } from './beds-view.js?v=2a78185c72';
-import { showToast } from './toast.js?v=2a78185c72';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=2a78185c72';
-import { skeletonRows } from './skeleton.js?v=2a78185c72';
-import { escapeHtml } from './moderation.js?v=2a78185c72';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=2a78185c72';
+} from './personnel-view.js?v=36598a1f92';
+import { renderBedFacilities } from './beds-view.js?v=36598a1f92';
+import { showToast } from './toast.js?v=36598a1f92';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=36598a1f92';
+import { skeletonRows } from './skeleton.js?v=36598a1f92';
+import { escapeHtml } from './moderation.js?v=36598a1f92';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=36598a1f92';
 
 const INDEX_URL = 'data/personnel-index.json?v=f255d5bf10';   // 帶版本號：改版後不會讀到舊快取（stamp-assets 維護）
 const AGG_URL = 'data/personnel-aggregate.json';

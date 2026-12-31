@@ -1,13 +1,13 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { hospitalHref } from './hospital-url.js?v=2a78185c72';
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=2a78185c72';
-import { fmt, recommendPill, categoryTag } from './components.js?v=2a78185c72';
-import { icon } from './icons.js?v=2a78185c72';
-import { generateShareCard, showSharePreview } from './share-card.js?v=2a78185c72';
-import { ensureTooltip } from './tooltip.js?v=2a78185c72';
-import { pageSlice, renderPagination } from './pagination.js?v=2a78185c72';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=2a78185c72';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=2a78185c72';
+import { hospitalHref } from './hospital-url.js?v=36598a1f92';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=36598a1f92';
+import { fmt, recommendPill, categoryTag } from './components.js?v=36598a1f92';
+import { icon } from './icons.js?v=36598a1f92';
+import { generateShareCard, showSharePreview } from './share-card.js?v=36598a1f92';
+import { ensureTooltip } from './tooltip.js?v=36598a1f92';
+import { pageSlice, renderPagination } from './pagination.js?v=36598a1f92';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=36598a1f92';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=36598a1f92';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
@@ -40,18 +40,19 @@ function gateCtaHtml(shownCount, fullCount, isFilteredView) {
 }
 
 const DEFAULT_TABLE_COLUMNS = {
-  // 欄位順序：地點 → 機構類別 → 機構名稱 → 單位名稱 → [類別專屬] → 工時 → 推薦
-  all:        ['_category', 'location', 'institutionType', 'institutionName', 'unitName', 'weeklyHours', 'recommendIndex'],
-  icu:        ['location', 'institutionType', 'institutionName', 'unitName', 'dayShiftRatio', 'weeklyHours', 'recommendIndex'],
-  dialysis:   ['location', 'institutionType', 'institutionName', 'unitName', 'hdRatio', 'weeklyHours', 'recommendIndex'],
-  er:         ['location', 'institutionType', 'institutionName', 'unitName', 'criticalRatio', 'weeklyHours', 'recommendIndex'],
-  ward:       ['location', 'institutionType', 'institutionName', 'unitName', 'dayShiftRatio', 'weeklyHours', 'recommendIndex'],
-  psych:      ['location', 'institutionType', 'institutionName', 'unitName', 'psychType', 'nightShiftRatio', 'recommendIndex'],
-  outpatient: ['location', 'institutionType', 'institutionName', 'unitName', 'clinicsPerNurse', 'weeklyHours', 'recommendIndex'],
-  clinic:     ['location', 'institutionType', 'institutionName', 'unitName', 'clinicSpecialty', 'weeklyHours', 'recommendIndex'],
-  or:         ['location', 'institutionType', 'institutionName', 'unitName', 'orSpecialty', 'weeklyHours', 'recommendIndex'],
-  special:    ['location', 'institutionType', 'institutionName', 'unitName', 'specialType', 'weeklyHours', 'recommendIndex'],
-  other:      ['location', 'institutionType', 'institutionName', 'unitName', 'workplaceType', 'weeklyHours', 'recommendIndex'],
+  // 欄位順序：地點 → 機構類別 → 機構名稱 → 單位名稱 → 職稱 → [類別專屬] → 工時 → 累計年資 → 年薪 → 推薦
+  // （與卡片顯示的項目一致：職稱、類別專屬指標、工時、累計年資、年薪）
+  all:        ['_category', 'location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  icu:        ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'dayShiftRatio', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  dialysis:   ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'hdRatio', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  er:         ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'criticalRatio', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  ward:       ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'dayShiftRatio', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  psych:      ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'psychType', 'nightShiftRatio', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  outpatient: ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'clinicsPerNurse', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  clinic:     ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'clinicSpecialty', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  or:         ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'orSpecialty', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  special:    ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'specialType', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
+  other:      ['location', 'institutionType', 'institutionName', 'unitName', 'jobTitle', 'workplaceType', 'weeklyHours', 'yearsTotal', 'annualSalary', 'recommendIndex'],
 };
 
 // 卡片統計列：累計年資 + 年薪（兩個亮點數值，空值自動略過；全空回空字串）
@@ -190,8 +191,16 @@ const KEY_LABELS = {
   promotion: '升遷前景',
 };
 
+// 表格表頭用的短標籤（詳情彈窗仍用 KEY_LABELS 的完整名稱）
+const TABLE_HEAD_LABELS = { annualSalary: '年薪' };
+// 表格裡數值加上單位（詳情彈窗的標籤已含單位，不重複加）
+const TABLE_UNITS = { yearsTotal: '年', annualSalary: '萬' };
+
 function renderCellValue(row, key, opts = {}) {
   const v = row[key];
+  if (!opts.modal && TABLE_UNITS[key] && hasVal(v)) {
+    return `${escapeHtml(v)}<span class="cell-unit">${TABLE_UNITS[key]}</span>`;
+  }
   if (key === '_category') return categoryTag(v);
   if (key === 'recommendIndex') return recommendPill(v);
   if (key === 'timestamp') return fmt.date(v);
@@ -292,7 +301,7 @@ export function renderTable(container, rows, opts = {}) {
             <th class="seq-col ${sortCls('_seq')}${lockedCls}"${sortAttr('_seq')}>#</th>
             ${cols.map((k) => `
               <th class="${sortCls(k)}${lockedCls}"${sortAttr(k)}>
-                ${KEY_LABELS[k] || k}
+                ${TABLE_HEAD_LABELS[k] || KEY_LABELS[k] || k}
               </th>`).join('')}
           </tr>
         </thead>

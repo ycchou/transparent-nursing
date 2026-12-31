@@ -2105,6 +2105,9 @@ body.viol-modal-open { overflow: hidden; }
   .viol-table .viol-law-cell:empty { display: none; }
   .viol-table .viol-fine:empty { display: none; }
 }
+
+/* 表格數值單位（年、萬） */
+.cell-unit { margin-left: 2px; font-size: var(--fs-2xs); color: var(--muted); }
 /* ---------- Recommend pill ---------- */
 .pill {
   display: inline-flex;
