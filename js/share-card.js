@@ -1,8 +1,8 @@
 // 一鍵產生單筆資料分享圖片（1080 × 1350，IG 4:5 直式）
-import { C, alpha } from './theme.js?v=0393ffa581';
-import { getCategory } from './config.js?v=0393ffa581';
-import { icon } from './icons.js?v=0393ffa581';
-import { escapeHtml, isBlocked, isFieldBlocked } from './moderation.js?v=0393ffa581';
+import { C, alpha } from './theme.js?v=9d502528d3';
+import { getCategory } from './config.js?v=9d502528d3';
+import { icon } from './icons.js?v=9d502528d3';
+import { escapeHtml, isBlocked, isFieldBlocked } from './moderation.js?v=9d502528d3';
 
 const KEY_LABELS = {
   // ICU

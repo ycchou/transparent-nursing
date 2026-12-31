@@ -1,7 +1,7 @@
 // 急診自建表單：只定義急診專屬區塊，其餘（機構基本資料 / 輪班別與津貼 / 人力與支援 /
 // 勞動強度 / 職場安全 / 職場暴力 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
 
-import { initDepartmentForm } from './form-engine.js?v=0393ffa581';
+import { initDepartmentForm } from './form-engine.js?v=9d502528d3';
 import {
   buildInstitutionSection,
   SHIFT_ALLOWANCE_SECTION,
@@ -15,7 +15,7 @@ import {
   certFields,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=0393ffa581';
+} from './form-sections.js?v=9d502528d3';
 
 // 急診各區負荷差很多，護病比改「依區域」問，不依白／小夜／大夜（急診三班的人力配置通常相近）。
 // 重症／急救區比照加護病房的刻度；留觀／一般診療區比照病房刻度。都加「沒待過此區」。
@@ -24,7 +24,7 @@ const CRITICAL_RATIO = ['1:1', '1:2', '1:3', '1:4', '1:5 以上', NOT_IN_AREA];
 const GENERAL_RATIO = [...WARD_RATIO, NOT_IN_AREA];
 
 const RATIO_INTRO = `<strong>急診護理人力標準</strong><br><br>
-急診沒有像病房一樣的「三班護病比」公告標準，人力主要看<strong>醫院評鑑</strong>與<strong>緊急醫療能力分級（急救責任醫院）</strong>的要求，
+急診沒有像病房一樣的「三班護病比」法定標準，人力主要看<strong>醫院評鑑</strong>與<strong>緊急醫療能力分級（急救責任醫院）</strong>的要求，
 各區負荷也差很多，所以這裡<strong>依區域</strong>問你實際照顧的病人數。沒輪過的區域選「${NOT_IN_AREA}」即可。
 <details style="margin-top:12px;">
   <summary style="cursor:pointer;color:var(--primary);font-weight:600;"><span data-icon="book-open" data-size="16" class="ico-inline"></span>點此查看相關規範</summary>

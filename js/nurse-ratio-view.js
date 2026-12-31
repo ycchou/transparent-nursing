@@ -1,5 +1,5 @@
-import { C, alpha } from './theme.js?v=0393ffa581';
-import { unreliableReason } from './nurse-ratio-notes.js?v=0393ffa581';
+import { C, alpha } from './theme.js?v=9d502528d3';
+import { unreliableReason } from './nurse-ratio-notes.js?v=9d502528d3';
 // 三班護病比・共用視圖工具
 //
 // 從 nurse-ratio.js 抽出，供護病比頁與單一機構整合頁（hospital.js）共用：
@@ -9,7 +9,7 @@ import { unreliableReason } from './nurse-ratio-notes.js?v=0393ffa581';
 //
 // 皆為純函式，需要的 months（ROC 年月字串陣列）由呼叫端傳入，不依賴任何全域 state。
 
-// 三班護病比・衛福部公告標準（依醫院層級）
+// 三班護病比・法定標準（醫療機構設置標準，2026/12 修正入法；醫學中心 2027/5/1、區域 2028/1/1、地區 2028/5/1 上路）
 export const STANDARDS = {
   '醫學中心': { day: 6, eve: 9, night: 11 },
   '區域醫院': { day: 7, eve: 11, night: 13 },

@@ -1,7 +1,7 @@
 // 病房自建表單：只定義病房專屬區塊，其餘（機構基本資料 / 輪班別與津貼 /
 // 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本。
 
-import { initDepartmentForm } from './form-engine.js?v=0393ffa581';
+import { initDepartmentForm } from './form-engine.js?v=9d502528d3';
 import {
   buildInstitutionSection,
   WARD_SHIFT_SECTION,
@@ -12,13 +12,13 @@ import {
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=0393ffa581';
+} from './form-sections.js?v=9d502528d3';
 
 // 護病比刻度（WARD_RATIO）、班別與 on call、非護理人力、新人訓練皆與精神科共用，定義在 form-sections.js。
 
 // 護病比配置引導文字：可展開查看完整法規條文
 const RATIO_INTRO = `<strong>一般病房護病比標準</strong><br><br>
-重點：衛福部公告的<strong>三班護病比</strong>標準——<strong>醫學中心 白班 1:6、小夜 1:9、大夜 1:11</strong>；區域醫院 1:7、1:11、1:13；地區醫院 1:10、1:13、1:15。
+重點：<strong>三班護病比</strong>已正式入法——<strong>醫學中心 白班 1:6、小夜 1:9、大夜 1:11</strong>；區域醫院 1:7、1:11、1:13；地區醫院 1:10、1:13、1:15。醫學中心 2027/5/1 起上路，區域醫院 2028/1/1、地區醫院 2028/5/1。
 <details style="margin-top:12px;">
   <summary style="cursor:pointer;color:var(--primary);font-weight:600;"><span data-icon="book-open" data-size="16" class="ico-inline"></span>點此查看完整法規條文</summary>
   <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.1);">
@@ -28,11 +28,12 @@ const RATIO_INTRO = `<strong>一般病房護病比標準</strong><br><br>
     ・區域醫院：12 人以下<br>
     ・地區醫院：15 人以下<br>
     （因人事異動不符規定者，應自事實發生之日起 30 日內補正。）<br><br>
-    <strong>2. 三班護病比標準（衛福部公告，健保署並據以加成護理費）</strong><br>
-    此為分班別的照護上限，比全日平均更貼近第一線實際負荷：<br>
-    ・醫學中心：白班 1:6、小夜 1:9、大夜 1:11<br>
-    ・區域醫院：白班 1:7、小夜 1:11、大夜 1:13<br>
-    ・地區醫院：白班 1:10、小夜 1:13、大夜 1:15<br>
+    <strong>2. 三班護病比（2026 年 12 月修正入法，分階段上路）</strong><br>
+    此為分班別的照護上限，比全日平均更貼近第一線實際負荷；標準沿用 2024 年 3 月起試辦的數字：<br>
+    ・醫學中心：白班 1:6、小夜 1:9、大夜 1:11（2027 年 5 月 1 日上路）<br>
+    ・區域醫院：白班 1:7、小夜 1:11、大夜 1:13（2028 年 1 月 1 日上路）<br>
+    ・地區醫院（含花東、離島、原民及醫療資源不足地區）：白班 1:10、小夜 1:13、大夜 1:15（2028 年 5 月 1 日上路）<br>
+    上路後未達標，可依《醫療法》第 102 條之 1 處罰，最高 200 萬元。<br>
     各醫院每月於健保 VPN 登錄的三班護病比，可在本站「三班護病比」頁查詢。
   </div>
 </details>`;

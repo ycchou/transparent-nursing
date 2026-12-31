@@ -187,6 +187,11 @@
   padding-bottom: 8px;
 }
 
+/* 標準表：層級徽章下方的上路日期與說明 */
+.nurse-std-level { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.nurse-std-level small { font-size: var(--fs-2xs); color: var(--muted); white-space: nowrap; }
+.nurse-std-note { margin: 12px 0 0; font-size: var(--fs-xs); line-height: 1.6; color: var(--ink-soft); }
+
 /* 醫院選擇區 */
 .nurse-picker {
   background: var(--surface);

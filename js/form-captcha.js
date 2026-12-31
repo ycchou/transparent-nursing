@@ -1,5 +1,5 @@
 // form-captcha.js — 表單的人機驗證：Cloudflare Turnstile（live 模式且有 Site Key 才掛上）。
-import { turnstileSiteKey } from './env.js?v=0393ffa581';
+import { turnstileSiteKey } from './env.js?v=9d502528d3';
 
 // ===== Cloudflare Turnstile =====
 //
