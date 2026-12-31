@@ -22,17 +22,23 @@ export const VIEWPORTS = [
   { name: 'd', width: 1280, height: 800, mobile: false, dpr: 1 },
 ];
 
-/** 根目錄下的所有頁面（排除隱藏的 platform-full-*） */
+const HOSP_SAMPLE = '1132070011';   // 林口長庚：護病比、人力、財務資料都齊全
+
+/** 根目錄下的所有頁面（排除隱藏的 platform-full-*）。
+ *  醫院獨立網頁 hospital-<代碼> 部署時有幾百頁、內容同一個樣板，只抽一頁代表。 */
 export function allPages(root) {
-  return fs.readdirSync(root)
+  const pages = fs.readdirSync(root)
     .filter((f) => f.endsWith('.html') && !/^platform-full-/.test(f))
     .map((f) => f.replace(/\.html$/, ''))
     .sort();
+  const hospPages = pages.filter((p) => /^hospital-\d/.test(p));
+  const sample = hospPages.includes(`hospital-${HOSP_SAMPLE}`) ? `hospital-${HOSP_SAMPLE}` : hospPages[0];
+  return pages.filter((p) => !/^hospital-\d/.test(p) || p === sample);
 }
 
 // 互動情境：url 為相對路徑（會自動加 data=mock）；run 在頁面載入後執行（可 await）；
 // viewport 表示截圖時只截可視區（彈窗）；expect 是冒煙測試要找得到的元素
-const HOSP = '1132070011';   // 林口長庚：護病比、人力、財務資料都齊全
+const HOSP = HOSP_SAMPLE;
 export const SCENARIOS = [
   { name: 'hospital~chart', url: `hospital.html?code=${HOSP}`, expect: '#hospital-detail:not([hidden]) canvas' },
   { name: 'nurse-ratio~chart', url: `nurse-ratio.html?id=${HOSP}`, expect: '#ratio-chart' },

@@ -39,6 +39,10 @@ const PAGE_EXPECT = {
   'participate-ward': '.dform-section',
   support: '.donate-tier',
 };
+// 醫院獨立網頁（hospital-<代碼>）：該院詳細資料要直接展開
+const expectFor = (t) => t.expect || PAGE_EXPECT[t.name] || (/^hospital-\d/.test(t.name) ? '#hospital-detail:not([hidden])' : '');
+// 精簡：表單頁與互動情境只測手機（主要使用情境），其餘頁面手機＋桌機都測
+const mobileOnly = (t) => isFormPage(t.name) || t.name.includes('~');
 const NO_SHELL = new Set(['coming-soon']);                 // 刻意不掛 header／導覽列的頁面
 const isFormPage = (name) => /^participate-/.test(name);   // 表單頁不掛底部導覽列
 
@@ -46,10 +50,12 @@ const failures = [];
 const s = await openSession({ root: ROOT });
 let n = 0;
 const all = targets(ROOT);
+const total = VIEWPORTS.reduce((sum, vp) => sum + all.filter((t) => vp.mobile || !mobileOnly(t)).length, 0);
 try {
   for (const vp of VIEWPORTS) {
     await s.setViewport(vp);
     for (const t of all) {
+      if (!vp.mobile && mobileOnly(t)) continue;
       const where = `${t.name}@${vp.name}`;
       const fail = (msg) => failures.push(`${where}：${msg}`);
       let page;
@@ -66,7 +72,7 @@ try {
         bottomNav: !!document.querySelector('.bottom-nav'),
         text: document.body.innerText.trim().length,
         loadFailed: /資料載入失敗|載入失敗：/.test(document.body.innerText),
-        expect: ${JSON.stringify(t.expect || PAGE_EXPECT[t.name] || '')} ? !!document.querySelector(${JSON.stringify(t.expect || PAGE_EXPECT[t.name] || 'body')}) : true,
+        expect: ${JSON.stringify(expectFor(t))} ? !!document.querySelector(${JSON.stringify(expectFor(t) || 'body')}) : true,
       }))()`);
       if (!NO_SHELL.has(base)) {
         if (!checks.header) fail('沒有 header');
@@ -74,9 +80,9 @@ try {
       }
       if (checks.text < 80) fail(`頁面幾乎沒有內容（${checks.text} 字）`);
       if (checks.loadFailed) fail('頁面顯示「載入失敗」');
-      if (!checks.expect) fail(`找不到主要內容 ${t.expect || PAGE_EXPECT[t.name]}`);
+      if (!checks.expect) fail(`找不到主要內容 ${expectFor(t)}`);
       n++;
-      process.stdout.write(`\r冒煙測試 ${n}/${all.length * VIEWPORTS.length}  ${where}        `);
+      process.stdout.write(`\r冒煙測試 ${n}/${total}  ${where}        `);
     }
   }
 } finally {
@@ -90,5 +96,5 @@ if (failures.length) {
   failures.forEach((f) => console.log('   ' + f));
   process.exit(1);
 }
-console.log(`✔ 冒煙測試通過：${all.length} 個頁面／情境 × ${VIEWPORTS.length} 種尺寸，無錯誤、無 404`);
+console.log(`✔ 冒煙測試通過：${total} 次載入（${all.length} 個頁面／情境；表單與情境只測手機），無錯誤、無 404`);
 process.exit(0);
