@@ -1761,7 +1761,8 @@ body.viol-modal-open { overflow: hidden; }
 @media (hover: hover) {
   .data-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 24px -12px rgba(15, 23, 42, 0.25), var(--shadow-soft);
+    border-color: color-mix(in srgb, var(--card-accent) 45%, var(--border-soft));
+    box-shadow: 0 12px 28px -10px color-mix(in srgb, var(--card-accent) 45%, transparent), var(--shadow-soft);
   }
   .data-card:hover .data-card-more { color: var(--card-accent); }
   .data-card:hover .data-card-more-arrow { transform: translateX(4px); }
