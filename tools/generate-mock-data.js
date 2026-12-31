@@ -548,8 +548,8 @@ function genOtherAttrs(cat) {
       : '排班制（輪班）';
   const seesRedDays = scheduleSystem.startsWith('見紅休');
   const shiftPattern = seesRedDays
-    ? '純白班'
-    : pick(['純白班', '需輪小夜', '需輪三班']);
+    ? '固定白班'
+    : pick(['固定白班', '白班＋小夜', '三班']);
   const practiceRegistration = isIndustrial
     ? pick(['需要', '需要', '不需要'])
     : cat === '學校單位' ? pick(['需要', '不需要']) : '需要';

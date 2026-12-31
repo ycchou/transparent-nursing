@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=ca5be0adfb';
-import { csvUrlFor } from './env.js?v=ca5be0adfb';
+import { C } from './theme.js?v=5d9a671088';
+import { csvUrlFor } from './env.js?v=5d9a671088';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -512,7 +512,7 @@ export const CATEGORIES = [
       { key: 'scheduleSystem', label: '排班制度', type: 'enum',
         options: ['見紅休（週休二日＋國定假日）', '排班制（輪班）', '其他'] },
       { key: 'shiftPattern', label: '輪班型態', type: 'enum',
-        options: ['純白班', '需輪小夜', '需輪三班', '其他'] },
+        options: ['固定白班', '白班＋小夜', '三班', '其他'] },
       { key: 'fieldWork', label: '需外出值勤', type: 'enum', options: ['是', '否'] },
       { key: 'violenceRisk', label: '暴力風險', type: 'enum', options: ['高', '中', '低', '無'] },
       { key: 'dailyOvertime', label: '每日平均加班', type: 'enum',

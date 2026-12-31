@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
   <!-- 軟鎖總開關（js/gate.js）：鎖定期非公開頁導向 coming-soon -->
-  <script src="./js/gate.js?v=ca5be0adfb"></script>
-  <script src="./js/shell.js?v=ca5be0adfb"></script>
+  <script src="./js/gate.js?v=5d9a671088"></script>
+  <script src="./js/shell.js?v=5d9a671088"></script>
 
   <!-- SEO -->
   <title>統計摘要 — 護理職場透明化運動</title>
@@ -49,23 +49,26 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=b67fcc2711" />
+  <link rel="stylesheet" href="css/styles.css?v=99e6b4df6c" />
 
     <!-- modulepreload：平行載入 ES module 鏈（首次造訪快 30-50%） -->
-  <link rel="modulepreload" href="./js/charts.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/components.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/config.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/data-loader.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/env.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/fresh-data.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/icons.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/official-stats.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/pwa-prompt.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/scroll-hint.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/sheet-fetch.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/theme.js?v=ca5be0adfb" />
-  <link rel="modulepreload" href="./js/toast.js?v=ca5be0adfb" />
+  <link rel="modulepreload" href="./js/charts.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/components.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/config.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/data-loader.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/env.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/fresh-data.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/icons.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/official-stats.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/pwa-prompt.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/scroll-hint.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/sheet-fetch.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/stats-detail.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/stats-kpi.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/stats-schema.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/theme.js?v=5d9a671088" />
+  <link rel="modulepreload" href="./js/toast.js?v=5d9a671088" />
 
   <!-- JSON-LD Structured Data：官方參考數據四份資料集 -->
   <script type="application/ld+json">
@@ -151,7 +154,7 @@
       <span class="eyebrow">Statistics</span>
       <h1 class="page-title">統計摘要</h1>
       <p class="page-lede">
-        以下圖表呈現所有分享資料的整體分布。可使用篩選器只看特定類別。
+        以下圖表呈現所有分享資料的整體分布：樣本、薪資、工時、跨場域比較，以及各場域表單專屬題目的逐題結果。可使用篩選器只看特定類別、機構或地區。
       </p>
     </div>
   </section>
@@ -177,17 +180,21 @@
   <!-- ============================================== -->
   <div id="stats-tab-user">
 
-  <!-- 整體 KPI -->
+  <!-- 整體 KPI（跟著下方篩選條件變動） -->
   <section style="padding-top:0;padding-bottom:32px;">
     <div class="container">
-      <div class="grid grid-4">
+      <div class="grid grid-4 sd-kpis">
         <div class="card stat-card">
           <div class="stat-num kpi-num" id="kpi-total">—</div>
           <div class="stat-label">總分享筆數</div>
         </div>
         <div class="card stat-card">
-          <div class="stat-num kpi-num" id="kpi-avg-hours">—</div>
-          <div class="stat-label">最多工時區間</div>
+          <div class="stat-num kpi-num" id="kpi-inst">—</div>
+          <div class="stat-label">涵蓋機構數</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num kpi-num" id="kpi-salary">—</div>
+          <div class="stat-label">年薪中位數</div>
         </div>
         <div class="card stat-card">
           <div class="stat-num kpi-num" id="kpi-rec">—</div>
@@ -205,6 +212,18 @@
               </span>
             </span>
           </div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num kpi-num" id="kpi-longhours">—</div>
+          <div class="stat-label">週工時 55 小時以上</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num kpi-num" id="kpi-nomeal">—</div>
+          <div class="stat-label">吃飯時間沒保障</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-num kpi-num" id="kpi-violence">—</div>
+          <div class="stat-label">每月遇到職場暴力</div>
         </div>
       </div>
     </div>
@@ -242,101 +261,129 @@
     </div>
   </section>
 
-  <!-- 圖表 grid -->
+  <!-- 段落導覽 -->
+  <section style="padding:0 0 8px;">
+    <div class="container">
+      <nav class="sd-toc" aria-label="統計段落">
+        <a href="#sd-overview">樣本概況</a>
+        <a href="#sd-salary">薪資與年資</a>
+        <a href="#sd-hours">工時與加班</a>
+        <a href="#sd-compare">跨類別比較</a>
+        <a href="#sd-eval">整體評價</a>
+        <a href="#sd-specific">各場域專屬題目</a>
+      </nav>
+    </div>
+  </section>
+
   <section style="padding-top:0;">
     <div class="container">
+
+      <!-- ① 樣本概況 -->
+      <h2 class="sd-section-title" id="sd-overview">樣本概況<small>資料來自哪些場域、機構與地區</small></h2>
       <div class="grid grid-2">
         <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>各類別投稿分布</h3>
-              <div class="chart-sub">了解各工作場域回應比例</div>
-            </div>
-          </div>
+          <div class="chart-card-header"><div>
+            <h3>各類別投稿分布</h3>
+            <div class="chart-sub">各工作場域的回應比例（不受篩選影響）</div>
+          </div></div>
           <div class="chart-canvas-wrap"><canvas id="chart-category"></canvas></div>
         </div>
-
         <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>機構類別 × 工作場域</h3>
-              <div class="chart-sub">回應來自哪些等級的醫療機構</div>
-            </div>
-          </div>
+          <div class="chart-card-header"><div>
+            <h3>機構類別 × 工作場域</h3>
+            <div class="chart-sub">回應來自哪些等級的醫療機構</div>
+          </div></div>
           <div class="chart-canvas-wrap"><canvas id="chart-institution"></canvas></div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>每週工時分布</h3>
-              <div class="chart-sub">紅色為 55 小時以上，過勞警訊區</div>
-            </div>
-          </div>
-          <div class="chart-canvas-wrap"><canvas id="chart-hours"></canvas></div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>加班費合規情況</h3>
-              <div class="chart-sub">綠色=完全給；紅色=完全不給</div>
-            </div>
-          </div>
-          <div class="chart-canvas-wrap"><canvas id="chart-overtime"></canvas></div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>整體推薦指數</h3>
-              <div class="chart-sub">填寫者願意推薦這份工作的程度</div>
-            </div>
-          </div>
-          <div class="chart-canvas-wrap"><canvas id="chart-recommend"></canvas></div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>各類別工作氣氛平均</h3>
-              <div class="chart-sub">1=最差 ~ 5=最佳</div>
-            </div>
-          </div>
-          <div class="chart-canvas-wrap"><canvas id="chart-atmosphere"></canvas></div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>地點分布</h3>
-              <div class="chart-sub">各縣市分享筆數（依數量降冪排序）</div>
-            </div>
-          </div>
-          <div class="chart-canvas-wrap" style="height:380px;"><canvas id="chart-location"></canvas></div>
-        </div>
-
-        <div class="chart-card">
-          <div class="chart-card-header">
-            <div>
-              <h3>年薪分布（萬元）</h3>
-            </div>
-          </div>
-          <div class="chart-canvas-wrap"><canvas id="chart-salary"></canvas></div>
-          <div id="salary-stats" class="salary-stats"></div>
         </div>
       </div>
 
-      <!-- 勞動強度與職場安全：10 類表單共通題，跨類別比較（js/charts.js chartFieldByCategory） -->
       <div class="chart-card" style="margin-top:24px;">
-        <div class="chart-card-header">
-          <div>
-            <h3>勞動強度與職場安全：各類別比較</h3>
-            <div class="chart-sub">10 類表單都問的題目，可直接跨類別比較。綠色較好、紅色較差；括號內為作答筆數，少於 5 筆不顯示。不受上方「工作場域」篩選影響。</div>
-          </div>
+        <div class="chart-card-header"><div>
+          <h3>地點分布</h3>
+          <div class="chart-sub">各縣市分享筆數（依數量降冪排序）</div>
+        </div></div>
+        <div class="chart-canvas-wrap" style="height:380px;"><canvas id="chart-location"></canvas></div>
+      </div>
+
+      <!-- ② 薪資 -->
+      <h2 class="sd-section-title" id="sd-salary">薪資與年資<small>年薪、月薪、年資與各場域比較</small></h2>
+      <div class="grid grid-2">
+        <div class="chart-card">
+          <div class="chart-card-header"><div><h3>年薪分布（萬元）</h3></div></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-salary"></canvas></div>
+          <div id="salary-stats" class="salary-stats"></div>
         </div>
-        <div class="filter-options" id="labor-field-chips" style="margin:4px 0 12px;"></div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div>
+            <h3>年資分布</h3>
+            <div class="chart-sub">填寫者的累計護理年資與現職年資</div>
+          </div></div>
+          <div id="sd-years"></div>
+        </div>
+      </div>
+
+      <div class="chart-card" style="margin-top:24px;">
+        <div class="chart-card-header"><div>
+          <h3>各工作場域薪資</h3>
+          <div class="chart-sub">P25／中位數／P75，只套用機構類別與地點篩選</div>
+        </div></div>
+        <div id="sd-salary-table"></div>
+      </div>
+
+      <!-- ③ 工時與加班 -->
+      <h2 class="sd-section-title" id="sd-hours">工時與加班</h2>
+      <div class="grid grid-2">
+        <div class="chart-card">
+          <div class="chart-card-header"><div>
+            <h3>每週工時分布</h3>
+            <div class="chart-sub">紅色為 55 小時以上，過勞警訊區</div>
+          </div></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-hours"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div>
+            <h3>加班費合規情況</h3>
+            <div class="chart-sub">綠色=完全給；紅色=完全不給</div>
+          </div></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-overtime"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ④ 跨類別比較：10 類表單共通題（js/charts.js chartFieldByCategory） -->
+      <h2 class="sd-section-title" id="sd-compare">跨類別比較<small>10 類表單都問的題目，可以直接比較各場域</small></h2>
+      <div class="chart-card">
+        <div class="chart-card-header"><div>
+          <h3 id="labor-title">各類別比較</h3>
+          <div class="chart-sub">綠色較好、紅色較差；括號內為作答筆數，少於 5 筆不顯示。只套用機構類別與地點篩選。</div>
+        </div></div>
+        <div id="labor-field-chips" class="sd-chip-groups"></div>
         <div class="chart-canvas-wrap" style="height:460px;"><canvas id="chart-labor"></canvas></div>
+      </div>
+
+      <!-- ⑤ 整體評價 -->
+      <h2 class="sd-section-title" id="sd-eval">整體評價</h2>
+      <div class="grid grid-2">
+        <div class="chart-card">
+          <div class="chart-card-header"><div>
+            <h3>整體推薦指數</h3>
+            <div class="chart-sub">填寫者願意推薦這份工作的程度</div>
+          </div></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-recommend"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-card-header"><div>
+            <h3>各類別工作氣氛平均</h3>
+            <div class="chart-sub">1=最差 ~ 5=最佳</div>
+          </div></div>
+          <div class="chart-canvas-wrap"><canvas id="chart-atmosphere"></canvas></div>
+        </div>
+      </div>
+
+      <!-- ⑥ 各場域專屬題目（js/stats-schema.js 由表單自動產生） -->
+      <h2 class="sd-section-title" id="sd-specific">各場域專屬題目<small>每個場域表單獨有的題目，逐題看作答分布</small></h2>
+      <div class="chart-card">
+        <div class="filter-options" id="sd-spec-chips" style="margin-bottom:14px;"></div>
+        <div id="sd-spec"></div>
       </div>
 
     </div>
@@ -719,18 +766,21 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
   <script type="module">
-    import { CATEGORIES } from './js/config.js?v=ca5be0adfb';
-    import { mountLayout } from './js/components.js?v=ca5be0adfb';
-    import { renderIcons } from './js/icons.js?v=ca5be0adfb';
-    import { loadAll } from './js/data-loader.js?v=ca5be0adfb';
+    import { CATEGORIES } from './js/config.js?v=5d9a671088';
+    import { mountLayout } from './js/components.js?v=5d9a671088';
+    import { renderIcons } from './js/icons.js?v=5d9a671088';
+    import { loadAll } from './js/data-loader.js?v=5d9a671088';
     import {
       chartCategoryDistribution, chartInstitutionStacked, chartHoursHistogram,
       chartOvertimePolicy, chartRecommend, chartAtmosphereByCategory,
       chartLocationDistribution, chartSalaryDistribution, chartFieldByCategory,
-    } from './js/charts.js?v=ca5be0adfb';
+    } from './js/charts.js?v=5d9a671088';
     import {
       renderOfficialSourceA, renderOfficialSourceB, renderOfficialSourceC, renderOfficialSourceD,
-    } from './js/official-stats.js?v=ca5be0adfb';
+    } from './js/official-stats.js?v=5d9a671088';
+    import {
+      computeExtraKpis, renderSpecificSection, renderSalaryTable, renderYearsDistribution,
+    } from './js/stats-detail.js?v=5d9a671088';
 
     mountLayout();
     renderIcons();
@@ -793,25 +843,44 @@
     // 機構類別（與 filters.js / 表格一致）
     const INSTITUTION_TYPES = ['醫學中心', '區域醫院', '地區醫院', '診所', '護理之家', '長照機構', '居護所', '其他'];
 
-    const state = { category: 'all', institutionType: 'all', location: 'all', rows: [], laborField: 'lateLeave' };
+    const state = { category: 'all', institutionType: 'all', location: 'all', rows: [], laborField: 'weeklyHours', specCat: 'ward' };
 
-    // 勞動強度／職場安全比較圖可切換的題目；選項依「好 → 差」排列（決定綠→紅的顏色順序）
-    const LABOR_FIELDS = [
-      { key: 'lateLeave',        name: '延遲下班',     options: ['基本不用', '30 分鐘', '60 分鐘', '90 分鐘', '120 分鐘以上'] },
-      { key: 'earlyArrival',     name: '提早到班',     options: ['基本不用', '15 分鐘', '30 分鐘', '60 分鐘'] },
-      { key: 'mealBreak',        name: '可以吃飯嗎',   options: ['通常可以', '不一定', '通常不行'] },
-      { key: 'rosterChange',     name: '批班／刪人／換休', options: ['不會', '會，但詢問意願', '會，但不詢問意見'] },
-      { key: 'leaveRequestDays', name: '每月預假天數', options: ['6 天以上', '4-5 天', '3 天內'] },
-      { key: 'rosterNotice',     name: '多久前出班表', options: ['兩週前', '一週前', '快到才出'] },
-      { key: 'violenceFreq',     name: '暴力事件頻率', options: ['完全沒有', '1-5 次', '6-10 次', '11-20 次', '幾乎每天'] },
-      { key: 'securitySupport',  name: '警衛協助',     options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
-      { key: 'postIncidentSupport', name: '暴力事件後支持', options: ['非常完善', '良好', '普通', '不太足夠', '非常不足'] },
+    // 跨類別比較可切換的題目（10 類表單共通題）；選項依「好 → 差」排列（決定綠→紅的顏色順序）
+    const RATING_DESC = ['5', '4', '3', '2', '1'];
+    const RATING_LABELS = ['5 分', '4 分', '3 分', '2 分', '1 分'];
+    const LABOR_GROUPS = [
+      { name: '工時與加班', fields: [
+        { key: 'weeklyHours',  name: '每週工時',   options: ['35-40', '40-45', '45-50', '50-55', '55-60', '60+'],
+          labels: ['35-40 小時', '40-45 小時', '45-50 小時', '50-55 小時', '55-60 小時', '60 小時以上'] },
+        { key: 'overtimePolicy', name: '加班費',   options: ['一律給', '合理範圍給', '主管判斷', '一律不給'] },
+        { key: 'earlyArrival', name: '提早到班',   options: ['基本不用', '15 分鐘', '30 分鐘', '60 分鐘'] },
+        { key: 'lateLeave',    name: '延遲下班',   options: ['基本不用', '30 分鐘', '60 分鐘', '90 分鐘', '120 分鐘以上'] },
+        { key: 'mealBreak',    name: '可以吃飯嗎', options: ['通常可以', '不一定', '通常不行'] },
+      ] },
+      { name: '排班與休假', fields: [
+        { key: 'leaveRequestDays', name: '每月預假天數', options: ['6 天以上', '4-5 天', '3 天內'] },
+        { key: 'rosterNotice',     name: '多久前出班表', options: ['兩週前', '一週前', '快到才出'] },
+        { key: 'rosterChange',     name: '批班／刪人／換休', options: ['不會', '會，但詢問意願', '會，但不詢問意見'] },
+      ] },
+      { name: '職場安全', fields: [
+        { key: 'violenceFreq',        name: '暴力事件頻率',   options: ['完全沒有', '1-5 次', '6-10 次', '11-20 次', '幾乎每天'] },
+        { key: 'securitySupport',     name: '警衛協助',       options: ['有，隨叫隨到', '有，但常需等待', '無，靠護理人員自己'] },
+        { key: 'postIncidentSupport', name: '暴力事件後支持', options: ['非常完善', '良好', '普通', '不太足夠', '非常不足'] },
+      ] },
+      { name: '整體評價', fields: [
+        { key: 'recommendIndex', name: '推薦指數', options: RATING_DESC, labels: RATING_LABELS },
+        { key: 'workAtmosphere', name: '工作氣氛', options: RATING_DESC, labels: RATING_LABELS },
+        { key: 'promotion',      name: '升遷前景', options: ['機會多', '普通', '難以升遷'] },
+      ] },
     ];
+    const LABOR_FIELDS = LABOR_GROUPS.flatMap((g) => g.fields);
     const laborChipsEl = document.getElementById('labor-field-chips');
     function renderLaborChips() {
-      laborChipsEl.innerHTML = LABOR_FIELDS.map((f) =>
-        `<span class="filter-chip ${state.laborField === f.key ? 'active' : ''}" data-key="${f.key}">${f.name}</span>`
-      ).join('');
+      laborChipsEl.innerHTML = LABOR_GROUPS.map((g) => `
+        <div class="sd-chip-group"><span class="sd-chip-group-name">${g.name}</span>
+          <div class="filter-options">${g.fields.map((f) =>
+            `<span class="filter-chip ${state.laborField === f.key ? 'active' : ''}" data-key="${f.key}">${f.name}</span>`).join('')}
+          </div></div>`).join('');
       laborChipsEl.querySelectorAll('.filter-chip').forEach((chip) => {
         chip.addEventListener('click', () => {
           state.laborField = chip.dataset.key;
@@ -826,6 +895,7 @@
       if (state.institutionType !== 'all') rs = rs.filter((r) => r.institutionType === state.institutionType);
       if (state.location !== 'all') rs = rs.filter((r) => r.location === state.location);
       const field = LABOR_FIELDS.find((f) => f.key === state.laborField) || LABOR_FIELDS[0];
+      document.getElementById('labor-title').textContent = `${field.name}：各類別比較`;
       chartFieldByCategory(document.getElementById('chart-labor'), rs, field);
     }
 
@@ -861,6 +931,26 @@
       makeChipRenderer(locFilterEl, 'location', items, renderLocFilter);
     }
 
+    // 各場域專屬題目：自己的類別選擇；上方篩了單一類別時跟著切過去
+    const specChipsEl = document.getElementById('sd-spec-chips');
+    function renderSpecChips() {
+      specChipsEl.innerHTML = CATEGORIES.map((c) =>
+        `<span class="filter-chip ${state.specCat === c.slug ? 'active' : ''}" data-slug="${c.slug}">${c.name}</span>`).join('');
+      specChipsEl.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.addEventListener('click', () => { state.specCat = chip.dataset.slug; renderSpecChips(); renderSpec(); });
+      });
+    }
+    // 只套用機構類別、地點篩選（類別由上方 chips 決定）
+    function rowsInstLoc() {
+      let rs = state.rows;
+      if (state.institutionType !== 'all') rs = rs.filter((r) => r.institutionType === state.institutionType);
+      if (state.location !== 'all') rs = rs.filter((r) => r.location === state.location);
+      return rs;
+    }
+    function renderSpec() {
+      renderSpecificSection(document.getElementById('sd-spec'), rowsInstLoc(), state.specCat);
+    }
+
     function filtered() {
       let rs = state.rows;
       if (state.category !== 'all') rs = rs.filter((r) => r._category === state.category);
@@ -878,29 +968,24 @@
 
     function renderKPI() {
       const rs = filtered();
+      const x = computeExtraKpis(rs);
+      const pctOr = (v) => (v == null ? '—' : `${Math.round(v)}<span class="kpi-unit">%</span>`);
 
-      // 總分享筆數 → 「N + 筆」
       setKpi('kpi-total', `${rs.length.toLocaleString()}<span class="kpi-unit">筆</span>`);
+      setKpi('kpi-inst', `${x.institutions.toLocaleString()}<span class="kpi-unit">家</span>`);
+      setKpi('kpi-salary', x.salaryMedian == null ? '—' : `${Math.round(x.salaryMedian)}<span class="kpi-unit">萬</span>`);
 
-      // 最多工時區間（文字格式 "40-45"）→ 「N + 小時」
-      const hoursCount = {};
-      rs.forEach((r) => { if (r.weeklyHours) hoursCount[r.weeklyHours] = (hoursCount[r.weeklyHours] || 0) + 1; });
-      const topHours = Object.entries(hoursCount).sort((a,b)=>b[1]-a[1])[0];
-      setKpi('kpi-avg-hours',
-        topHours ? `${topHours[0]}<span class="kpi-unit">小時</span>` : '—',
-        { isText: true });
-
-      // 平均推薦（小數）→ 「N + /5」
       const recVals = rs.map((r) => Number(r.recommendIndex)).filter((v) => Number.isFinite(v) && v > 0);
       const avg = recVals.length ? (recVals.reduce((a,b)=>a+b,0) / recVals.length) : 0;
-      setKpi('kpi-rec',
-        avg ? `${avg.toFixed(2)}<span class="kpi-unit">/5</span>` : '—');
+      setKpi('kpi-rec', avg ? `${avg.toFixed(2)}<span class="kpi-unit">/5</span>` : '—');
 
-      // 加班費合規率 → 「N + %」
       const compliant = rs.filter((r) => r.overtimePolicy === '一律給' || r.overtimePolicy === '合理範圍給').length;
       const totalOT = rs.filter((r) => r.overtimePolicy).length;
-      setKpi('kpi-overtime',
-        totalOT ? `${Math.round(compliant / totalOT * 100)}<span class="kpi-unit">%</span>` : '—');
+      setKpi('kpi-overtime', totalOT ? `${Math.round(compliant / totalOT * 100)}<span class="kpi-unit">%</span>` : '—');
+
+      setKpi('kpi-longhours', pctOr(x.longHoursPct));
+      setKpi('kpi-nomeal', pctOr(x.noMealPct));
+      setKpi('kpi-violence', pctOr(x.violencePct));
     }
 
     function updateFilterBadge() {
@@ -927,7 +1012,12 @@
       chartAtmosphereByCategory(document.getElementById('chart-atmosphere'), state.rows /* 永遠跨類別 */);
       chartLocationDistribution(document.getElementById('chart-location'), rs);
       chartSalaryDistribution(document.getElementById('chart-salary'), rs, document.getElementById('salary-stats'));
+      renderYearsDistribution(document.getElementById('sd-years'), rs);
+      renderSalaryTable(document.getElementById('sd-salary-table'), rowsInstLoc());
       renderLaborChart();
+      // 上方只篩一個類別時，專屬題目跟著切到那一類
+      if (state.category !== 'all' && state.category !== state.specCat) { state.specCat = state.category; renderSpecChips(); }
+      renderSpec();
     }
 
     try {
@@ -936,6 +1026,7 @@
       renderInstFilter();
       renderLocFilter();
       renderLaborChips();
+      renderSpecChips();
       renderAll();
     } catch (e) {
       console.error(e);

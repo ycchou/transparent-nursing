@@ -61,6 +61,7 @@ STEPS = [
      ['data/hospital-financials.json', 'data/nurse-ratio.json']),
     ('final', ['python', 'tools/build-css.py'],                 'css/src/*.css → css/styles.css', []),
     ('final', ['python', 'tools/build-forms.py'],               '表單頁樣板 → participate-<slug>.html', []),
+    ('final', ['node',   'tools/build-stats-schema.mjs'],       '表單 schema → 統計頁專屬題目清單', []),
     ('final', ['python', 'tools/stamp-assets.py'],               '破快取：內容雜湊 ?v=', []),
     ('final', ['python', 'tools/validate-data.py'],              '資料結構驗證', []),
 ]

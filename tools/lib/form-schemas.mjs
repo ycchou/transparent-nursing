@@ -21,14 +21,25 @@ export async function resolve(specifier, context, next) {
 }`;
 register('data:text/javascript,' + encodeURIComponent(HOOKS));
 
-export async function loadFormSchemas() {
-  const out = {};
+// 原始 schema（含分區標題、label、help），統計頁的題目清單由此產生（tools/build-stats-schema.mjs）
+const RAW = {};
+export async function loadRawFormSchemas() {
   for (const slug of FORM_SLUGS) {
+    if (RAW[slug]) continue;
     globalThis.__formSchemas = [];
     await import(pathToFileURL(path.join(ROOT, 'js', `form-${slug}.js`)).href);
     if (globalThis.__formSchemas.length !== 1) throw new Error(`form-${slug}.js 沒有呼叫 initDepartmentForm`);
+    RAW[slug] = globalThis.__formSchemas[0];
+  }
+  return RAW;
+}
+
+export async function loadFormSchemas() {
+  const out = {};
+  const raw = await loadRawFormSchemas();
+  for (const slug of FORM_SLUGS) {
     // 只留資料欄位（去掉分區標題、intro 等純顯示用屬性）
-    out[slug] = globalThis.__formSchemas[0]
+    out[slug] = raw[slug]
       .filter((f) => !f.section && f.name)
       .map((f) => ({
         name: f.name, type: f.type, required: !!f.required,

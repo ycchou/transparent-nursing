@@ -1,6 +1,6 @@
 // Chart.js 視覺化封裝
-import { C } from './theme.js?v=ca5be0adfb';
-import { CATEGORIES, isPlausible } from './config.js?v=ca5be0adfb';
+import { C } from './theme.js?v=5d9a671088';
+import { CATEGORIES, isPlausible } from './config.js?v=5d9a671088';
 
 const FONT_FAMILY = "'Noto Sans TC', 'Inter', sans-serif";
 const PALETTE = [C.primaryFill, C.success, C.dangerFill, C.warning, C.purple, C.accent, C.ink, C.inkSoft];
@@ -380,18 +380,21 @@ export function chartAtmosphereByCategory(canvas, rows) {
 export const LABOR_MIN_N = 5;
 export function chartFieldByCategory(canvas, rows, field, minN = LABOR_MIN_N) {
   destroyIfExists(canvas);
-  const ramp = [C.success, C.primaryFill, C.warning, C.dangerFill, C.dangerDeep];
+  // 選項多於 5 個（例：每週工時 6 段）改用 6 色，避免相鄰兩段同色
+  const ramp = field.options.length > 5
+    ? [C.success, C.primaryFill, C.yellow, C.warning, C.dangerFill, C.dangerDeep]
+    : [C.success, C.primaryFill, C.warning, C.dangerFill, C.dangerDeep];
   const colorAt = (i, n) => ramp[n <= 1 ? 0 : Math.round((i * (ramp.length - 1)) / (n - 1))];
 
   const cats = CATEGORIES.map((cat) => {
-    const answered = rows.filter((r) => r._category === cat.slug && field.options.includes(r[field.key]));
+    const answered = rows.filter((r) => r._category === cat.slug && field.options.includes(String(r[field.key])));
     return { cat, n: answered.length, answered };
   });
   const labels = cats.map(({ cat, n }) => (n >= minN ? `${cat.name}（${n}）` : `${cat.name}（樣本不足）`));
   const datasets = field.options.map((opt, i) => ({
-    label: opt,
+    label: field.labels?.[i] || opt,
     data: cats.map(({ n, answered }) => (n >= minN
-      ? Math.round((answered.filter((r) => r[field.key] === opt).length / n) * 1000) / 10
+      ? Math.round((answered.filter((r) => String(r[field.key]) === opt).length / n) * 1000) / 10
       : null)),
     backgroundColor: colorAt(i, field.options.length),
     borderWidth: 0,

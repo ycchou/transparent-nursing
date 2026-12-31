@@ -103,4 +103,4 @@ export function getCachedCount(storageKey) {
 
 // HTML escape（給 modal 內文字用）
 // 與全站共用同一份（含引號跳脫）；其他模組仍可從這裡 import
-export { escapeHtml } from './moderation.js?v=ca5be0adfb';
+export { escapeHtml } from './moderation.js?v=5d9a671088';

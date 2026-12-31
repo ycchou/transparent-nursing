@@ -3,14 +3,14 @@
 // 只定義本類別專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 / 薪資與年資 / 整體評價）
 // 沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=ca5be0adfb';
+import { initDepartmentForm } from './form-engine.js?v=5d9a671088';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
   EVALUATION_SECTION,
   OVERTIME_SECTION,
   buildSafetySection,
-} from './form-sections.js?v=ca5be0adfb';
+} from './form-sections.js?v=5d9a671088';
 
 // 職場類型：多元護理職涯的常見場域（選最接近者，可於短評補充）
 // 專科護理師（NP）等院內進階護理職務、特別護士（一對一受僱照護）未被前 8 類收錄，於此類分享。
@@ -48,7 +48,7 @@ const OTHER_FORM_SCHEMA = [
     options: ['見紅休（週休二日＋國定假日）', '排班制（輪班）', '其他'],
     help: '見紅休＝比照行事曆紅字放假，多為純白班職務' },
   { name: 'shiftPattern', label: '輪班型態', type: 'radio',
-    options: ['純白班', '需輪小夜', '需輪三班', '其他'] },
+    options: ['固定白班', '白班＋小夜', '三班', '其他'] },
 
   { section: '業務內容' },
   { name: 'fieldWork', label: '是否需外出值勤', type: 'radio', required: true,
