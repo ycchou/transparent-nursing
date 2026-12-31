@@ -302,6 +302,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowrap; }
 .nurse-hospital-chip:hover {
   border-color: var(--primary);
   background: rgba(46, 134, 171, 0.04);

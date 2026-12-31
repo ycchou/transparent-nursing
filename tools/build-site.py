@@ -63,7 +63,13 @@ def main():
         shutil.copy2(src, dst)
         size += os.path.getsize(src)
     print(f'✔ {len(files)} 個檔案（{size / 1024 / 1024:.1f} MB）→ {os.path.relpath(dest, ROOT)}/')
-    # 每家醫院的獨立網頁（只在部署產物裡產生，不進版控）
+    # 每家醫院的獨立網頁（只在部署產物裡產生，不進版控）；hospital.html 標記「有獨立網頁」→ 點醫院改為前往獨立網頁
+    hp = os.path.join(dest, 'hospital.html')
+    with open(hp, encoding='utf-8') as f:
+        hp_html = f.read()
+    assert hp_html.count('<script type="module">') == 1, 'hospital.html 的 module script 不是唯一一個'
+    with open(hp, 'w', encoding='utf-8') as f:
+        f.write(hp_html.replace('<script type="module">', '<script>window.__HOSP_PAGES = true;</script>\n  <script type="module">', 1))
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'build-hospital-pages.py'), os.path.relpath(dest, ROOT)],
                    cwd=ROOT, check=True)
 

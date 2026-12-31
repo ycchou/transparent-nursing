@@ -40,7 +40,7 @@ export function allPages(root) {
 // viewport 表示截圖時只截可視區（彈窗）；expect 是冒煙測試要找得到的元素
 const HOSP = HOSP_SAMPLE;
 export const SCENARIOS = [
-  { name: 'hospital~chart', url: `hospital.html?code=${HOSP}`, expect: '#hospital-detail:not([hidden]) canvas' },
+  { name: 'hospital~chart', url: `hospital-${HOSP}.html`, expect: '#hospital-detail canvas' },
   { name: 'nurse-ratio~chart', url: `nurse-ratio.html?id=${HOSP}`, expect: '#ratio-chart' },
   { name: 'personnel~chart', url: `personnel.html?code=${HOSP}`, expect: '#personnel-detail:not([hidden]) canvas' },
   { name: 'financials~chart', url: `financials.html?code=${HOSP}`, expect: 'canvas' },

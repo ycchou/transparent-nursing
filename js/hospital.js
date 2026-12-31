@@ -5,20 +5,20 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { renderIcons } from './icons.js?v=0434bfa6b2';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=0434bfa6b2';
+import { renderIcons } from './icons.js?v=1be46779a0';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=1be46779a0';
 
-import { notePwaIntent } from './pwa-prompt.js?v=0434bfa6b2';
+import { notePwaIntent } from './pwa-prompt.js?v=1be46779a0';
 
-import { skeletonRows } from './skeleton.js?v=0434bfa6b2';
-import { escapeHtml } from './moderation.js?v=0434bfa6b2';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=0434bfa6b2';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=0434bfa6b2';
+import { skeletonRows } from './skeleton.js?v=1be46779a0';
+import { escapeHtml } from './moderation.js?v=1be46779a0';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=1be46779a0';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=1be46779a0';
 
-import { readCodeParam } from './hospital-merges.js?v=0434bfa6b2';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=0434bfa6b2';
-import { showToast } from './toast.js?v=0434bfa6b2';
-import { icon } from './icons.js?v=0434bfa6b2';
+import { readCodeParam } from './hospital-merges.js?v=1be46779a0';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=1be46779a0';
+import { showToast } from './toast.js?v=1be46779a0';
+import { icon } from './icons.js?v=1be46779a0';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -28,7 +28,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=0434bfa6b2';
+} from './hospital-sections.js?v=1be46779a0';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -36,6 +36,10 @@ import {
 // 頁面會設定 window.__HOSP_CODE）。在獨立網頁上切換醫院 → 網址改成那家的獨立網頁；
 // 在 hospital.html 上維持 ?code=（本機開發沒有獨立網頁）。
 const STATIC_CODE = typeof window !== 'undefined' ? (window.__HOSP_CODE || null) : null;
+// 部署內容（_site）裡有獨立網頁：hospital.html 只當篩選目錄，點醫院就前往獨立網頁。
+// build-site.py 會在 _site/hospital.html 設 window.__HOSP_PAGES；直接開 repo 開發時沒有獨立網頁，維持原地展開。
+const HAS_PAGES = typeof window !== 'undefined' && !!window.__HOSP_PAGES;
+const pageHref = (code) => `hospital-${encodeURIComponent(code)}.html`;
 const SITE_ORIGIN = 'https://transparent-nursing.org.tw/';
 export const hospitalPageUrl = (code) => `${SITE_ORIGIN}hospital-${encodeURIComponent(code)}.html`;
 
@@ -118,6 +122,12 @@ function renderHospitalList() {
           ${grouped[lv].map((h) => {
             const short = h.shortName || getShort(h.name);
             const tip = [h.name, h.city, `代號 ${h.code}`].filter(Boolean).join(' · ');
+            if (HAS_PAGES) {
+              return `
+              <a class="nurse-hospital-chip" href="${pageHref(h.code)}" title="${escapeHtml(tip)}">
+                <span class="nurse-hospital-chip-name">${escapeHtml(short || h.name)}</span>
+              </a>`;
+            }
             return `
               <button type="button" class="nurse-hospital-chip ${h.code === state.currentCode ? 'active' : ''}" data-code="${h.code}" title="${escapeHtml(tip)}">
                 <span class="nurse-hospital-chip-name">${escapeHtml(short || h.name)}</span>
@@ -126,7 +136,7 @@ function renderHospitalList() {
         </div>
       </div>`).join('');
 
-  container.querySelectorAll('.nurse-hospital-chip').forEach((btn) => {
+  container.querySelectorAll('button.nurse-hospital-chip').forEach((btn) => {
     btn.addEventListener('click', () => selectHospital(btn.dataset.code, true));
   });
 }
@@ -347,6 +357,13 @@ export async function initHospital() {
     }
 
     const code = parseDeepLinkCode();
+    // 目錄頁帶 ?code=（舊連結、推播通知）→ 轉到該院獨立網頁，保留 tab 等其他參數
+    if (HAS_PAGES && !STATIC_CODE && code && state.byCode.has(code)) {
+      const u = new URL(location.href);
+      u.searchParams.delete('code');
+      location.replace(pageHref(code) + u.search + u.hash);
+      return;
+    }
     if (code && state.byCode.has(code)) {
       // 獨立網頁：首屏是摘要，不自動捲到詳細資料
       selectHospital(code, false, { scroll: !STATIC_CODE || readCodeParam('code') != null });

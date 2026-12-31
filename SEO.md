@@ -78,3 +78,4 @@ python tools/check-seo.py   # 若有；否則見本檔末的內嵌檢查
 - `hospital.html?code=` 在前端會把 canonical 改指向獨立網頁；「分享此機構」也改給獨立網頁網址。
 - `sitemap.xml` 一併列出這些網頁；該院資料或樣板有變才更新 lastmod。
 - 2026-12-31 改版：獨立網頁拿掉「選擇醫院」篩選區，改為麵包屑＋醫院主卡（簡稱、全名、追蹤／分享）＋四格重點數字（三班護病比與法定標準比對、護理人員與一年前比、近 3 年違規件數、平台分享筆數與平均推薦）；頁尾加匿名分享邀請與同縣市其他醫院連結。`hospital.html` 維持原樣。
+- 2026-12-31：`hospital.html` 改為篩選目錄。部署版（`build-site.py` 在 `_site/hospital.html` 設 `window.__HOSP_PAGES`）醫院清單是指向 `hospital-<代碼>.html` 的連結；`hospital.html?code=` 會轉到獨立網頁並保留 `tab` 等參數（舊連結、推播通知照常可用）。直接開 repo 開發時沒有獨立網頁，維持原地展開。

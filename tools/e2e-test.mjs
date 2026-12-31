@@ -75,7 +75,7 @@ const FLOWS = [
   },
   {
     name: '機構總覽',
-    url: `hospital.html?code=${HOSP}`,
+    url: `hospital-${HOSP}.html`,
     run: `
       await waitFor(() => visible($('#hospital-detail')));
       expect(/長庚/.test($('#hospital-detail')?.textContent || ''), '醫院標頭沒有顯示院名');
