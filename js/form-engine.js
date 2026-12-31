@@ -2,22 +2,22 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=36598a1f92';
-import { renderIcons, icon } from './icons.js?v=36598a1f92';
-import { markContributed } from './contribution-gate.js?v=36598a1f92';
+import { mountLayout } from './components.js?v=8b78a7e600';
+import { renderIcons, icon } from './icons.js?v=8b78a7e600';
+import { markContributed } from './contribution-gate.js?v=8b78a7e600';
 
-import { showToast } from './toast.js?v=36598a1f92';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=36598a1f92';
-import { notePwaIntent } from './pwa-prompt.js?v=36598a1f92';
-import { markSubmitted } from './fresh-data.js?v=36598a1f92';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=36598a1f92';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=36598a1f92';
+import { showToast } from './toast.js?v=8b78a7e600';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=8b78a7e600';
+import { notePwaIntent } from './pwa-prompt.js?v=8b78a7e600';
+import { markSubmitted } from './fresh-data.js?v=8b78a7e600';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=8b78a7e600';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=8b78a7e600';
 import {
   initTurnstile,
   turnstileActive,
   turnstileToken,
   resetTurnstile,
-} from './form-captcha.js?v=36598a1f92';
+} from './form-captcha.js?v=8b78a7e600';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -888,6 +888,12 @@ export function initDepartmentForm({ schema, draftKey, slug = '', submitEndpoint
 
   mountLayout();
   renderForm();
+  // 欄位說明裡的「臺護產說明」：開懸浮視窗，不離開填寫頁
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-salary-guide]')) return;
+    e.preventDefault();
+    import('./salary-guide.js').then((m) => m.openSalaryGuide());
+  });
   restoreDraftIfAny();
   updateAllNumberHints();   // 草稿還原後，數字欄的換算與提醒也要顯示
   attachProgress();         // 草稿還原後才算，進度一開始就正確

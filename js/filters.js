@@ -1,7 +1,7 @@
 // 篩選器：縣市、機構類別、推薦指數、工時、加班費 + 機構名稱搜尋
-import { COMMON_FIELDS } from './config.js?v=36598a1f92';
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=36598a1f92';
-import { escapeHtml, isFieldBlocked } from './moderation.js?v=36598a1f92';
+import { COMMON_FIELDS } from './config.js?v=8b78a7e600';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=8b78a7e600';
+import { escapeHtml, isFieldBlocked } from './moderation.js?v=8b78a7e600';
 
 const INSTITUTION_TYPES = ['醫學中心', '區域醫院', '地區醫院', '診所', '護理之家', '長照機構', '居護所', '其他'];
 const RECOMMEND_LABELS = { 5: '非常推薦', 4: '推薦', 3: '保留', 2: '不推薦', 1: '非常不推薦' };

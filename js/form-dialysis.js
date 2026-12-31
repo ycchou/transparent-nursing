@@ -1,7 +1,7 @@
 // 洗腎室自建表單：只定義洗腎室專屬區塊，其餘（機構基本資料 / 勞動強度 / 職場安全 /
 // 薪資與年資 / 整體評價）沿用 form-sections.js 的共用正本；引擎邏輯在 form-engine.js。
 
-import { initDepartmentForm } from './form-engine.js?v=36598a1f92';
+import { initDepartmentForm } from './form-engine.js?v=8b78a7e600';
 import {
   buildInstitutionSection,
   SALARY_SECTION,
@@ -10,7 +10,7 @@ import {
   buildSafetySection,
   SHIFT_PATTERN_FIELD,
   ON_CALL_FIELDS,
-} from './form-sections.js?v=36598a1f92';
+} from './form-sections.js?v=8b78a7e600';
 
 // 護病比刻度：常態 / 最忙時 各自的乾淨比例選擇（比照 ICU；非該類選「不適用」）
 // HD＝血液透析，床護比（1 名護理師顧幾床，評鑑基準 1:4）；

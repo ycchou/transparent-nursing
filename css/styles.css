@@ -5902,6 +5902,48 @@ a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowr
 .hp-sim-name { font-weight: 600; }
 .hp-sim-meta { font-size: var(--fs-2xs); color: var(--muted); }
 .hp-more { display: inline-block; margin-top: 12px; font-size: var(--fs-sm); }
+
+/* ===== 「臺護產說明」懸浮視窗（js/salary-guide.js） ===== */
+.sg-modal { max-width: 760px; }
+.sg { color: var(--ink-soft); line-height: 1.85; }
+.sg h3.sg-h { margin: 32px 0 10px; color: var(--ink); font-size: 1.15rem; }
+.sg h4 { margin: 0 0 6px; font-size: 1rem; color: var(--ink); }
+.sg ul, .sg ol { margin: 8px 0 12px 1.2em; padding: 0; }
+.sg-fill { padding: 20px 22px; border: 2px solid color-mix(in srgb, var(--primary) 35%, transparent); }
+.sg-fill .sg-fill-title { margin: 0 0 8px; font-size: 1.08rem; }
+.sg-fill-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+.sg-in, .sg-out { padding: 12px 14px; border-radius: 12px; }
+.sg-in { background: color-mix(in srgb, var(--success, #16a34a) 9%, transparent); }
+.sg-out { background: color-mix(in srgb, var(--danger) 8%, transparent); }
+.sg-in ul, .sg-out ul { margin-bottom: 0; }
+.sg-example { margin: 8px 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2, rgba(0,0,0,.04)); color: var(--ink); }
+.sg-why { margin: 8px 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.sg-fig { margin: 12px auto 16px; max-width: 520px; }
+.sg-fig img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow-card); }
+.sg-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0 16px; }
+.sg-type { padding: 12px 14px; border-radius: 12px; border-top: 4px solid; background: var(--surface); box-shadow: var(--shadow-card); }
+.sg-type p { margin: 0; font-size: var(--fs-sm); }
+.sg-type--fixed { border-color: #10b981; }
+.sg-type--float { border-color: #eab308; }
+.sg-type--other { border-color: #60a5fa; }
+.sg-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: var(--fs-sm); }
+.sg-table th, .sg-table td { padding: 8px 10px; border-bottom: 1px solid var(--line, rgba(0,0,0,.08)); text-align: left; }
+.sg-table th { color: var(--muted); font-weight: 600; }
+.sg-note { font-size: var(--fs-sm); color: var(--muted); }
+.sg-gap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 16px; }
+.sg-gap > div { padding: 14px 16px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-card); }
+.sg-gap-title { font-weight: 700; color: var(--ink); }
+.sg-gap ul { font-size: var(--fs-sm); }
+.sg-gap-sum { font-size: 1.4rem; font-weight: 700; color: #047857; }
+.sg-gap-sum--ad { color: #ea580c; }
+.sg-tricks li, .sg-check li { margin-bottom: 6px; }
+.sg-cta { display: flex; justify-content: center; margin: 24px 0 8px; }
+.sg-credit { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-sm); color: var(--muted); }
+.sg-credit img { flex: none; border-radius: 50%; }
+.sg-credit p { margin: 0; }
+@media (max-width: 640px) {
+  .sg-fill-grid, .sg-gap, .sg-types { grid-template-columns: 1fr; }
+}
 /* ============================================================
    觸控目標 — 觸控裝置上所有可點元素至少 44×44（WCAG 2.5.5 / Apple HIG）
    外觀尺寸盡量不變，靠 min-height 或 ::after 擴大可點範圍

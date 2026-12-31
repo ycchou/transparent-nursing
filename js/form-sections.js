@@ -216,7 +216,7 @@ export const SALARY_SECTION = [
   { name: 'monthlyBase',    label: '月底薪+津貼（千）', type: 'number', min: 30, max: 150, step: 1, unit: '千',
     yuanFactor: 1000,
     help: '以<strong>純白班</strong>計，<strong>不含衛福部津貼、不含績效獎金</strong>。單位為「千」(例：38 表示 38,000 元)'
-      + '（<a href="https://www.facebook.com/share/p/1EXhqxE7CB/" target="_blank" rel="noopener">台護產說明</a>）',
+      + '（<a href="#" data-salary-guide>臺護產說明</a>）',
     unitGuesses: [
       { from: '元', test: (v) => v >= 1000, fix: (v) => Math.round(v / 1000) },
       { from: '萬', test: (v) => v > 0 && v < 30, fix: (v) => Math.round(v * 10) },

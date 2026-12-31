@@ -1,4 +1,4 @@
-import { C, alpha } from './theme.js?v=36598a1f92';
+import { C, alpha } from './theme.js?v=8b78a7e600';
 // 醫院財務・共用視圖工具
 //
 // 供「醫院財務」頁（financials.js）與「機構總覽」頁（hospital.js）共用：
