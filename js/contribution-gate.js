@@ -11,6 +11,7 @@ export const GATE_LIMITS = Object.freeze({
   none: 300,   // 0 個篩選：landing 預設視圖
   single: 100, // 1 個篩選：使用者在探索
   multi: 40,   // 2+ 個篩選：鎖定具體查詢
+  keyword: 10, // 有關鍵字搜尋：不論其他篩選，一律最多 10 筆（避免逐家搜尋就看完全部）
 });
 
 export function hasContributed() {
@@ -64,9 +65,10 @@ export function getGate(filterState, slug) {
     return { gated: false, limit: Infinity, isFilteredView: false, activeFilterCount: 0 };
   }
   const n = countActiveFilters(filterState, slug);
+  const hasKeyword = !!(filterState && String(filterState.q || '').trim());
   return {
     gated: true,
-    limit: limitForFilterCount(n),
+    limit: hasKeyword ? Math.min(GATE_LIMITS.keyword, limitForFilterCount(n)) : limitForFilterCount(n),
     isFilteredView: n > 0,
     activeFilterCount: n,
   };

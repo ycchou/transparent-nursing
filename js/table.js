@@ -1,13 +1,13 @@
 // 表格 / 卡片 渲染、排序、Modal
-import { hospitalHref } from './hospital-url.js?v=4411f373f0';
-import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=4411f373f0';
-import { fmt, recommendPill, categoryTag } from './components.js?v=4411f373f0';
-import { icon } from './icons.js?v=4411f373f0';
-import { generateShareCard, showSharePreview } from './share-card.js?v=4411f373f0';
-import { ensureTooltip } from './tooltip.js?v=4411f373f0';
-import { pageSlice, renderPagination } from './pagination.js?v=4411f373f0';
-import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=4411f373f0';
-import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=4411f373f0';
+import { hospitalHref } from './hospital-url.js?v=2a78185c72';
+import { CATEGORIES, COMMON_FIELDS, getCategory, getAllFields } from './config.js?v=2a78185c72';
+import { fmt, recommendPill, categoryTag } from './components.js?v=2a78185c72';
+import { icon } from './icons.js?v=2a78185c72';
+import { generateShareCard, showSharePreview } from './share-card.js?v=2a78185c72';
+import { ensureTooltip } from './tooltip.js?v=2a78185c72';
+import { pageSlice, renderPagination } from './pagination.js?v=2a78185c72';
+import { getHospitalCode, getShort, getShortByCode } from './hospital-shortname.js?v=2a78185c72';
+import { commentHtml, commentCellHtml, initCommentUnlock, isBlocked, escapeHtml, MOD_TEXT_FIELDS } from './moderation.js?v=2a78185c72';
 
 // 顯示用機構名稱：對得上評鑑醫院時改用 VPN 簡稱，否則沿用原填寫名稱。
 function displayInstitutionName(name) {
