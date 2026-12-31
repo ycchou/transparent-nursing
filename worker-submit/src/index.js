@@ -195,7 +195,10 @@ async function rateLimited(env, ip, ua, device, day) {
 //   · 使用者自帶的 mod* 欄位一律剔除（見轉發段），避免偽造「已通過」。
 // ─────────────────────────────────────────────────────────────────────────────
 
-const GEMINI_MODEL = 'gemini-3.8-flash';   // 模型 ID；換模型改這行即可
+const GEMINI_MODEL = 'gemini-helium';      // 模型 ID；換模型改這行即可
+// 壓低思考：Helium 預設 high 思考，延遲長尾會撞逾時 → 靜默放行。改用最低的 minimal 等級。
+// （舊的 3.x flash 用 { thinkingBudget: 0 }；模型不支援時會回 400，下方會退回預設重試）
+const THINKING_LOW = { thinkingLevel: 'minimal' };
 const MOD_TIMEOUT_MS = 10000;              // 逾時就放行，不讓使用者卡在送出中（關思考後實測 1.3-1.5 秒）
 const MOD_MAX_CHARS = 2000;                // 送進模型的文字上限（短評本來就短）
 // 需要審的自由文字欄位（與 js/moderation.js 的 MOD_TEXT_FIELDS 對應；判 block 時前端這幾欄一律模糊）
@@ -348,7 +351,7 @@ async function moderate(text, env) {
             maxOutputTokens: 1024,
             responseMimeType: 'application/json',
             responseSchema: MOD_SCHEMA,
-            ...(thinking ? {} : { thinkingConfig: { thinkingBudget: 0 } }),
+            ...(thinking ? {} : { thinkingConfig: THINKING_LOW }),
           },
         }),
       },
