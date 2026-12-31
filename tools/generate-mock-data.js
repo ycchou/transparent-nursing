@@ -127,21 +127,50 @@ function genSalary(institutionType, jobTitle) {
   };
 }
 
+// 自評短評：由整句組合成約 100 字（實際表單上限 1000 字，真實投稿多半是一小段），語氣依推薦指數
+const COMMENT_TARGET = 100;
 const COMMENTS = {
   positive: [
-    '團隊互助強', '主管支持度高', '訓練體系完整', '專科很強值得待', '同事關係好',
-    '排班相對人性化', '資深領班受重視', '可學到很多技術', '案件多但學得快',
-    '氣氛輕鬆', '薪資與制度都優', '兒科氣氛溫暖', '安寧團隊互相 support',
+    '團隊感情很好，忙的時候大家會主動互相 cover，不會有人袖手旁觀。',
+    '護理長很願意聽基層意見，排班有困難直接講都會盡量幫忙喬。',
+    '新人訓練有完整的 preceptor 制度，前三個月都有學姊帶，不會被直接丟下去。',
+    '單位專科性強，個案多元，待一兩年能學到很多照護技術和臨床判斷。',
+    '加班都照實報，主管不會刁難，也不會要求提早到或下班後回來開會。',
+    '排班會先問大家的需求，預假通常都排得到，班表很少臨時改。',
+    '醫師和護理師溝通順暢，有狀況打電話不會被罵，查房時也會一起討論。',
+    '薪資在同地區算前段，夜班費給得合理，年終也有照制度發。',
+    '院方每年有進修補助，想考專科護理師或念在職研究所都蠻支持的。',
+    '雖然病人量不少，但人力配置還算足夠，忙歸忙至少下班時間正常。',
+    '單位氣氛輕鬆，學姊不會兇新人，有問題問了都會耐心教。',
+    '院內有暴力事件通報和保全支援，遇到鬧事家屬不用一個人硬扛。',
   ],
   neutral: [
-    '工時長但待遇可', '案件量大但有規矩', '新人訓練紮實', '主管管太細', '專科氣氛 OK',
-    '人力穩定但行政會議多', '夜班輪轉公平', '加班頻率可接受', '訓練體系完整',
-    '中部醫院 case 量適中', '可學到很多技術', '門診作息穩定',
+    '工作量偏大，不過福利和制度都算透明，該有的加班費和補休都有。',
+    '主管管得比較細，文書和品管指標要求多，習慣了就還好。',
+    '人力時好時壞，有人離職時會比較吃緊，平常大致可以應付。',
+    '行政會議和在職教育時數不少，常佔到下班時間，但有算時數。',
+    '夜班輪轉算公平，不過小夜接大夜的花花班偶爾還是會出現。',
+    '新人訓練紮實但壓力大，前半年要背的東西很多，撐過去就好了。',
+    '薪資普通，跟同層級醫院差不多，年資加給調得比較慢。',
+    '病人屬性單純，節奏比較穩定，適合想先打基礎的人。',
+    '學姊們大多友善，少數比較嚴格，看運氣分到哪一組。',
+    '預假可以排，但連假和過年要輪，資淺的通常排不到。',
+    '交班時間常延長到半小時以上，單位有在檢討但還沒改善。',
+    '醫療設備有點舊，耗材偶爾要跟其他單位借，院方說會汰換。',
   ],
   negative: [
-    '人力嚴重不足', '主管偏心嚴重', '加班沒給', '常被臨時調班', '工時超長',
-    '人力過勞且無加班費', 'leader 形同虛設', '被當打雜', '夜班暴力事件多',
-    '沒人沒錢沒尊重', '新人零保護', '主管常 stand-by 不夠', '工時長到爆', '人力極端不足',
+    '人力長期不足，一班常要照顧超過標準的病人數，根本做不完。',
+    '加班要事先申請才算，實際上忙到沒空申請，最後都變成做白工。',
+    '班表常被臨時更動，前一天晚上才通知隔天換班，很難安排生活。',
+    '主管有明顯偏心，好班和假都給特定的人，反映了也沒用。',
+    '新人沒有保護期，第二週就獨立上班，出事還被怪學得不夠快。',
+    '常被要求做非護理工作，傳送、補貨、整理病歷都落在護理師身上。',
+    '夜班遇過家屬暴力，事後院方只叫我們多忍耐，沒有任何支持。',
+    '吃飯時間常被打斷，一整班喝不到水、上不到廁所是常態。',
+    '薪水跟工作量完全不成比例，年終和績效獎金標準也不公開。',
+    'leader 自己也要帶滿床，遇到急救或入院潮根本沒人能支援。',
+    '離職率很高，一直在帶新人，資深的人越來越少，惡性循環。',
+    '下班前常被叫去補紀錄或開會，準時下班會被說不負責任。',
   ],
 };
 function genComment(recommendIndex) {
@@ -151,7 +180,14 @@ function genComment(recommendIndex) {
   else if (recommendIndex >= 3) pool = [...COMMENTS.positive, ...COMMENTS.neutral];
   else if (recommendIndex >= 2) pool = [...COMMENTS.neutral, ...COMMENTS.negative];
   else pool = COMMENTS.negative;
-  return pick(pool);
+  // 不重複地抽整句，湊到約 COMMENT_TARGET 字
+  const bag = [...pool].sort(() => Math.random() - 0.5);
+  let out = '';
+  for (const sent of bag) {
+    if (out.length >= COMMENT_TARGET - 10) break;
+    out += sent;
+  }
+  return out;
 }
 
 // ============ Per-category generators ============
@@ -980,6 +1016,37 @@ function assignModeration(rows, slug, auditRows) {
       }).join('；'),
     });
   });
+}
+
+// node tools/generate-mock-data.js --comments-only
+//   只重寫既有 data/mock/*.csv 的 comment 欄（其他欄位與筆數不動）；audit.csv 是審稿測試資料，不動
+if (process.argv.includes('--comments-only')) {
+  const parseCsv = (text) => {
+    const rows = []; let row = [], f = '', q = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (q) {
+        if (ch === '"' && text[i + 1] === '"') { f += '"'; i++; }
+        else if (ch === '"') q = false;
+        else f += ch;
+      } else if (ch === '"') q = true;
+      else if (ch === ',') { row.push(f); f = ''; }
+      else if (ch === '\n') { row.push(f); rows.push(row); row = []; f = ''; }
+      else if (ch !== '\r') f += ch;
+    }
+    if (f !== '' || row.length) { row.push(f); rows.push(row); }
+    return rows;
+  };
+  for (const file of fs.readdirSync(OUT_DIR).filter((n) => n.endsWith('.csv') && n !== 'audit.csv')) {
+    const fp = path.join(OUT_DIR, file);
+    const [head, ...body] = parseCsv(fs.readFileSync(fp, 'utf8'));
+    const ci = head.indexOf('comment'), ri = head.indexOf('recommendIndex');
+    if (ci < 0) continue;
+    for (const r of body) r[ci] = genComment(Number(r[ri]) || 3);
+    fs.writeFileSync(fp, [head, ...body].map((r) => r.map(escapeCsvField).join(',')).join('\n') + '\n', 'utf8');
+    console.log(`  ${file}: ${body.length} 筆 comment 已更新`);
+  }
+  process.exit(0);
 }
 
 const { perCat, all, realCount } = generateAll();
