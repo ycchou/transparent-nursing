@@ -5,28 +5,30 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { renderIcons } from './icons.js?v=6215165d91';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=6215165d91';
+import { renderIcons } from './icons.js?v=ca6264e157';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=ca6264e157';
 
-import { notePwaIntent } from './pwa-prompt.js?v=6215165d91';
+import { notePwaIntent } from './pwa-prompt.js?v=ca6264e157';
 
-import { skeletonRows } from './skeleton.js?v=6215165d91';
-import { escapeHtml } from './moderation.js?v=6215165d91';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=6215165d91';
-import { state, loadBaseData } from './hospital-data.js?v=6215165d91';
+import { skeletonRows } from './skeleton.js?v=ca6264e157';
+import { escapeHtml } from './moderation.js?v=ca6264e157';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=ca6264e157';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=ca6264e157';
 
-import { readCodeParam } from './hospital-merges.js?v=6215165d91';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=6215165d91';
-import { showToast } from './toast.js?v=6215165d91';
-import { icon } from './icons.js?v=6215165d91';
+import { readCodeParam } from './hospital-merges.js?v=ca6264e157';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=ca6264e157';
+import { showToast } from './toast.js?v=ca6264e157';
+import { icon } from './icons.js?v=ca6264e157';
 import {
   renderNurseSection,
   renderFinancialsSection,
   renderPersonnelSection,
   renderPlatformSection,
   renderViolationsSection,
+  matchPlatformRows,
+  matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=6215165d91';
+} from './hospital-sections.js?v=ca6264e157';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -176,10 +178,12 @@ function selectHospital(code, updateUrl = false, { scroll = true } = {}) {
   if (state.currentCode !== code) bumpHospitalViewIntent(code);
   state.currentCode = code;
   if (updateUrl) setDeepLinkUrl(code);
-  renderHospitalList();
+  if (!STATIC_CODE) renderHospitalList();
   renderHeader(hosp);
   syncCanonical(hosp);
-  document.getElementById('hospital-placeholder').hidden = true;
+  if (STATIC_CODE) renderStaticExtras(hosp);
+  const ph = document.getElementById('hospital-placeholder');
+  if (ph) ph.hidden = true;
   document.getElementById('hospital-detail').hidden = false;
   renderNurseSection(code, hosp);
   renderFinancialsSection(code);
@@ -193,7 +197,59 @@ function selectHospital(code, updateUrl = false, { scroll = true } = {}) {
   }
 }
 
+// ---------- 醫院獨立網頁：重點數字（違規／分享）、法定護病比倒數 ----------
+// 護病比、護理人員兩格與提醒條文字由 tools/build-hospital-pages.py 部署時寫好；這裡補上要即時資料的部分。
+function renderStaticExtras(hosp) {
+  const goTab = (key) => {
+    activateHospTab(key);
+    const bar = document.getElementById('hosp-tabs');
+    if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' });
+  };
+  document.querySelectorAll('[data-hp-goto]').forEach((el) => {
+    el.onclick = (e) => { e.preventDefault(); goTab(el.dataset.hpGoto); };
+  });
+
+  // 法定護病比倒數（天數要用造訪當天算）
+  const law = document.getElementById('hp-law-days');
+  if (law && law.dataset.start) {
+    const days = Math.ceil((new Date(law.dataset.start + 'T00:00:00+08:00') - Date.now()) / 86400000);
+    law.textContent = days > 0 ? `還有 ${days} 天` : '已上路';
+    law.closest('.hp-law')?.classList.toggle('is-live', days <= 0);
+  }
+
+  const vi = document.getElementById('hp-kpi-vi');
+  if (vi) {
+    ensureViolRows().then((rows) => {
+      const cutoff = Date.now() - 3 * 365.25 * 86400000;
+      const all = matchViolRows(hosp.code, rows);
+      const recent = all.filter((r) => r.penaltyDate && r.penaltyDate.getTime() >= cutoff);
+      vi.querySelector('.hp-kpi-val').textContent = `${recent.length} 件`;
+      vi.querySelector('.hp-kpi-sub').textContent = all.length ? `近 3 年；累計 ${all.length} 件` : '近 3 年查無紀錄';
+      vi.classList.toggle('is-bad', recent.length > 0);
+    }).catch(() => { vi.querySelector('.hp-kpi-sub').textContent = '暫時無法載入'; });
+  }
+
+  const pf = document.getElementById('hp-kpi-pf');
+  if (pf) {
+    ensurePlatformRows().then((rows) => {
+      const mine = matchPlatformRows(hosp, rows);
+      const recs = mine.map((r) => Number(r.recommendIndex)).filter((v) => v >= 1 && v <= 5);
+      pf.querySelector('.hp-kpi-val').textContent = `${mine.length} 筆`;
+      pf.querySelector('.hp-kpi-sub').textContent = recs.length
+        ? `平均推薦 ${(recs.reduce((a, b) => a + b, 0) / recs.length).toFixed(1)} / 5`
+        : '還沒有人分享，歡迎第一個';
+    }).catch(() => { pf.querySelector('.hp-kpi-sub').textContent = '暫時無法載入'; });
+  }
+}
+
 function renderHeader(hosp) {
+  // 獨立網頁的醫院主卡（名稱、標籤、地址）部署時已寫好，只需接上追蹤／分享按鈕
+  if (STATIC_CODE) {
+    renderFollowButton(hosp);
+    const btn = document.getElementById('hosp-share-btn');
+    if (btn) btn.onclick = () => copyOrShare(hospitalPageUrl(hosp.code), btn, '分享');
+    return;
+  }
   document.getElementById('hosp-name').textContent = hosp.name;
   const short = hosp.shortName || getShort(hosp.name);
 
@@ -288,14 +344,15 @@ export async function initHospital() {
   if (container) container.innerHTML = skeletonRows(6);
   try {
     await Promise.all([loadBaseData(), ensureShortLoaded().catch(() => {})]);
-    setupSearch();
-    setupLevelFilter();
     setupHospitalTabs();
-    renderCityFilter();
-    renderHospitalList();
-
-    // 簡稱載完後重繪清單（顯示簡稱）
-    window.addEventListener('hospitalShortNamesReady', () => renderHospitalList(), { once: true });
+    if (!STATIC_CODE) {
+      setupSearch();
+      setupLevelFilter();
+      renderCityFilter();
+      renderHospitalList();
+      // 簡稱載完後重繪清單（顯示簡稱）
+      window.addEventListener('hospitalShortNamesReady', () => renderHospitalList(), { once: true });
+    }
 
     const code = parseDeepLinkCode();
     if (code && state.byCode.has(code)) {

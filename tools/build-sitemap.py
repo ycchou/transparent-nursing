@@ -120,7 +120,7 @@ def main():
         new_state[u] = [fp, date]
 
     # 醫院獨立網頁：該院資料（總表、護病比、病床、人力檔）或樣板 hospital.html 變了才更新日期
-    tpl_fp = fingerprint(['hospital.html'])
+    tpl_fp = fingerprint(['hospital.html', 'tools/build-hospital-pages.py'])
     for u, blob, pfiles in hospital_urls():
         h = hashlib.sha256((tpl_fp + blob).encode('utf-8'))
         h.update(fingerprint([os.path.relpath(p, ROOT) for p in pfiles]).encode())

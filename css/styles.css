@@ -5815,18 +5815,83 @@ body.g2g-modal-open { overflow: hidden; }
   color: var(--ink);
 }
 
-/* 醫院獨立網頁（hospital-<代碼>.html）頁首的重點摘要 */
-.hosp-static-facts {
-  margin: 12px 0 0;
-  padding: 12px 16px 12px 32px;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--border-soft);
-  font-size: var(--fs-sm);
-  line-height: 1.8;
-  color: var(--ink-soft);
+/* ===== 醫院獨立網頁（hospital-<代碼>.html，tools/build-hospital-pages.py 產生） ===== */
+.hp-top { padding: 18px 0 6px; }
+.hp-crumb { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: var(--fs-sm); }
+.hp-back { font-weight: 600; color: var(--primary); text-decoration: none; }
+.hp-back:hover { text-decoration: underline; }
+.hp-crumb-path { color: var(--muted); }
+.hp-crumb-path a { color: var(--muted); }
+
+.hp-hero {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+  padding: 20px 22px; border-radius: var(--radius-card);
+  background: var(--surface); border: 1px solid var(--border-soft); box-shadow: var(--shadow-soft);
 }
-.hosp-static-facts strong { color: var(--ink); }
+.hp-hero-main { min-width: 0; flex: 1 1 320px; }
+.hp-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.hp-name { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.25; color: var(--ink); }
+.hp-fullname { margin-top: 4px; font-size: var(--fs-sm); color: var(--muted); }
+.hp-info { margin-top: 10px; font-size: var(--fs-xs); color: var(--muted); }
+.hp-info summary { cursor: pointer; color: var(--ink-soft); width: max-content; }
+.hp-info > div { margin-top: 6px; line-height: 1.7; }
+.hp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.hp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 860px) { .hp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.hp-kpi {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: var(--radius-md);
+  background: var(--surface); border: 1px solid var(--border-soft); color: var(--ink); text-decoration: none;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+@media (hover: hover) {
+  .hp-kpi:hover { transform: translateY(-2px); border-color: var(--primary); box-shadow: var(--shadow-soft); }
+}
+.hp-kpi-label { font-size: var(--fs-xs); color: var(--muted); font-weight: 600; }
+.hp-kpi-val { font-size: var(--fs-xl); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.hp-kpi-val small { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+.hp-kpi-sub { font-size: var(--fs-2xs); color: var(--muted); line-height: 1.5; }
+.hp-kpi.is-bad { border-color: rgba(230, 57, 70, 0.45); }
+.hp-shifts { display: flex; gap: 10px; flex-wrap: wrap; font-size: var(--fs-lg); }
+.hp-shift { display: inline-flex; align-items: baseline; gap: 2px; }
+.hp-shift small { font-size: var(--fs-2xs); color: var(--muted); font-weight: 600; margin-right: 2px; }
+.hp-shift.is-ok { color: var(--success-text); }
+.hp-shift.is-bad { color: var(--danger); }
+.hp-trend { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
+.hp-trend.up { color: var(--success-text); }
+.hp-trend.down { color: var(--danger); }
+
+.hp-law {
+  display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 12px 16px;
+  border-radius: var(--radius-md); background: rgba(244, 162, 97, 0.12); border: 1px solid rgba(244, 162, 97, 0.45);
+  font-size: var(--fs-sm); line-height: 1.7; color: var(--ink);
+}
+.hp-law.is-live { background: rgba(230, 57, 70, 0.08); border-color: rgba(230, 57, 70, 0.35); }
+.hp-law-ico { color: var(--warning-text); flex-shrink: 0; margin-top: 3px; }
+
+/* 手機：頁簽列往下捲時固定在頂端 */
+@media (max-width: 768px) {
+  .hp .hosp-tabs { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg); padding: 6px 0; margin-top: 14px !important; }
+}
+
+.hp-h2 { margin: 0 0 6px; font-size: var(--fs-lg); }
+.hp-cta {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin-top: 28px; padding: 20px 22px; border-radius: var(--radius-card);
+  background: linear-gradient(135deg, rgba(46,134,171,0.10), rgba(168,218,220,0.18)); border: 1px solid rgba(46,134,171,0.2);
+}
+.hp-cta p { margin: 0; color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.7; }
+.hp-similar { margin-top: 28px; }
+.hp-sim-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
+.hp-sim {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--radius-md);
+  background: var(--surface); border: 1px solid var(--border-soft); text-decoration: none; color: var(--ink);
+  transition: border-color .2s ease, transform .2s ease;
+}
+@media (hover: hover) { .hp-sim:hover { border-color: var(--primary); transform: translateY(-2px); } }
+.hp-sim-name { font-weight: 600; }
+.hp-sim-meta { font-size: var(--fs-2xs); color: var(--muted); }
+.hp-more { display: inline-block; margin-top: 12px; font-size: var(--fs-sm); }
 /* ============================================================
    觸控目標 — 觸控裝置上所有可點元素至少 44×44（WCAG 2.5.5 / Apple HIG）
    外觀尺寸盡量不變，靠 min-height 或 ::after 擴大可點範圍
