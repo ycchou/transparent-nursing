@@ -49,7 +49,7 @@
     集結 10 大護理工作場域的真實資料 ・ 完全匿名分享 ・ 不可追溯
   </text>
   <text x="80" y="448" font-family="Noto Sans TC, sans-serif" font-size="22" fill="#6B7C93">
-    病房 ・ 加護病房 ・ 急診 ・ 門診 ・ 洗腎室 ・ 手術房 ・ 特殊檢查 ・ 其他
+    病房 ・ 加護病房 ・ 急診 ・ 開刀房 ・ 門診 ・ 診所 ・ 洗腎室 ・ 精神科 ・ 檢查／介入 ・ 其他
   </text>
 
   <!-- Tags row -->
@@ -67,6 +67,6 @@
   </g>
   <g transform="translate(674, 510)">
     <rect width="200" height="62" rx="31" fill="#F4A261"/>
-    <text x="100" y="42" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="middle">300+ 筆社群分享</text>
+    <text x="100" y="42" font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="600" fill="white" text-anchor="middle">匿名社群分享</text>
   </g>
 </svg>

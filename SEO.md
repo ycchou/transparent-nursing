@@ -54,6 +54,8 @@ python tools/check-seo.py   # 若有；否則見本檔末的內嵌檢查
   - `nurse-ratio.html` / `personnel.html` / `financials.html`：Dataset
   - `hospital.html`：WebApplication
   - `records.html` / `stats.html`：既有
+- 分享預覽圖：`assets/og-image.png`（1200×630，由 `og-image.svg` 轉出；FB／LINE／X 不吃 SVG，改圖後要重轉 PNG）
+- 分享筆數：`index.html`／`platform.html` 描述裡的筆數由 `tools/update-share-count.py` 更新，只算真實投稿、直接讀 Google CSV（不經 Worker），隨本機 cron 每 5 天跑一次；不到 10 筆時不寫數字
 - `sitemap.xml`：15 條 URL（含 `changefreq` / `priority`）
 - `robots.txt`：允許索引、擋 `/data/mock/` 與 `/tools/`、指向 sitemap
 - 重複內容整併：舊頁 `violations.html` / `gender.html` / `osha.html` 的 `canonical`

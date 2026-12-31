@@ -180,6 +180,10 @@ def main():
     print('\n歸檔手動下載的檔案（~/Downloads、data/_inbox/）…')
     new += import_downloads()
 
+    # 搜尋／分享描述裡的分享筆數（只算真實投稿，直接讀 Google CSV，不經 Worker）
+    if fetch and run([PY, 'tools/update-share-count.py'], check=False).returncode != 0:
+        notes.append('分享筆數：讀取失敗，沿用舊描述')
+
     run([PY, 'tools/build-all.py'])
     p_last, n_last = update_readme()
     r = run([PY, 'tools/build-feed.py'] + (['--silent'] if silent else []), capture=True)
