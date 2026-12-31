@@ -3,8 +3,8 @@
 替每家評鑑醫院產生獨立網頁 hospital-<代碼>.html（給搜尋引擎收錄與分享用）。
 
 - 以（已破快取的）hospital.html 為樣板：<head> 改標題／描述／canonical／分享預覽／結構化資料；
-  版面拿掉「選擇醫院」篩選區，換成醫院主卡、四格重點數字（護病比、護理人員部署時寫好；違規、分享由 JS 補）、
-  法定護病比提醒條，頁尾加分享邀請與同縣市醫院。設定 window.__HOSP_CODE，頁簽等互動功能照舊由 js/hospital.js 載入。
+  版面拿掉「選擇醫院」篩選區，換成醫院主卡、四格重點數字（護病比、護理人員部署時寫好；違規、分享由 JS 補），
+  頁尾加分享邀請與同縣市醫院。設定 window.__HOSP_CODE，頁簽等互動功能照舊由 js/hospital.js 載入。
 - 只在部署時產生（tools/build-site.py 呼叫，輸出到 _site/），不進版控，避免 repo 多出幾百個檔案。
 - 網址清單同時供 tools/build-sitemap.py 使用（hospital_entries()）。
 
@@ -100,25 +100,10 @@ def nurse_count(pfiles):
     return total, month, (prev if has_prev and prev else None)
 
 
-def months_over(entries, std, n=12):
-    """主院區最近 n 個有資料的月份中，有任一班超過標準的月數：(超標月數, 月數)。"""
-    if not entries or not std:
-        return None
-    main = sorted(entries, key=lambda e: (e.get('branch') or '') != '')[0]
-    hist = main.get('history') or {}
-    ms = [m for m in sorted(hist, reverse=True)
-          if hist[m] and all(hist[m].get(k) is not None for k in ('day', 'eve', 'night'))][:n]
-    if not ms:
-        return None
-    over = sum(1 for m in ms if hist[m]['day'] > std[0] or hist[m]['eve'] > std[1] or hist[m]['night'] > std[2])
-    return over, len(ms)
-
-
 def fmt_ratio(x):
     return f'{x:.1f}'.rstrip('0').rstrip('.')
 
 
-START_ISO = {'醫學中心': '2027-05-01', '區域醫院': '2028-01-01', '地區醫院': '2028-05-01'}
 LEVEL_SLUG = {'醫學中心': 'mc', '區域醫院': 'rg', '地區醫院': 'dt'}
 
 
@@ -192,15 +177,6 @@ def build_page(tpl, code, data, index):
     vi_tile = tile('違規紀錄', '…', '勞檢・性平・職安，載入中', 'vi', tid='hp-kpi-vi')
     pf_tile = tile('平台分享', '…', '載入中', 'pf', tid='hp-kpi-pf')
 
-    # ── 法定護病比提醒條 ──
-    law = ''
-    if std:
-        mo = months_over(data['nr'], std)
-        tail = f'；本院近 {mo[1]} 個月有 <strong>{mo[0]}</strong> 個月超標' if mo else ''
-        law = (f'<div class="hp-law"><span class="hp-law-ico" data-icon="scale" data-size="16"></span>'
-               f'<span>{e(level)}三班護病比法定標準（白班 1:{std[0]}・小夜 1:{std[1]}・大夜 1:{std[2]}）{start}起上路，'
-               f'<strong id="hp-law-days" data-start="{START_ISO[level]}">即將上路</strong>{tail}。</span></div>')
-
     # ── 主卡 ──
     info = [f'機構代號 {e(code)}']
     if h.get('address'):
@@ -231,7 +207,6 @@ def build_page(tpl, code, data, index):
           </div>
         </div>
         <div class="hp-kpis">{nr_tile}{pm_tile}{vi_tile}{pf_tile}</div>
-        {law}
 
         '''
 

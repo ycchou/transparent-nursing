@@ -5,20 +5,20 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { renderIcons } from './icons.js?v=ca6264e157';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=ca6264e157';
+import { renderIcons } from './icons.js?v=0434bfa6b2';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=0434bfa6b2';
 
-import { notePwaIntent } from './pwa-prompt.js?v=ca6264e157';
+import { notePwaIntent } from './pwa-prompt.js?v=0434bfa6b2';
 
-import { skeletonRows } from './skeleton.js?v=ca6264e157';
-import { escapeHtml } from './moderation.js?v=ca6264e157';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=ca6264e157';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=ca6264e157';
+import { skeletonRows } from './skeleton.js?v=0434bfa6b2';
+import { escapeHtml } from './moderation.js?v=0434bfa6b2';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=0434bfa6b2';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=0434bfa6b2';
 
-import { readCodeParam } from './hospital-merges.js?v=ca6264e157';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=ca6264e157';
-import { showToast } from './toast.js?v=ca6264e157';
-import { icon } from './icons.js?v=ca6264e157';
+import { readCodeParam } from './hospital-merges.js?v=0434bfa6b2';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=0434bfa6b2';
+import { showToast } from './toast.js?v=0434bfa6b2';
+import { icon } from './icons.js?v=0434bfa6b2';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -28,7 +28,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=ca6264e157';
+} from './hospital-sections.js?v=0434bfa6b2';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -197,8 +197,8 @@ function selectHospital(code, updateUrl = false, { scroll = true } = {}) {
   }
 }
 
-// ---------- 醫院獨立網頁：重點數字（違規／分享）、法定護病比倒數 ----------
-// 護病比、護理人員兩格與提醒條文字由 tools/build-hospital-pages.py 部署時寫好；這裡補上要即時資料的部分。
+// ---------- 醫院獨立網頁：重點數字（違規／分享） ----------
+// 護病比、護理人員兩格由 tools/build-hospital-pages.py 部署時寫好；這裡補上要即時資料的部分。
 function renderStaticExtras(hosp) {
   const goTab = (key) => {
     activateHospTab(key);
@@ -208,14 +208,6 @@ function renderStaticExtras(hosp) {
   document.querySelectorAll('[data-hp-goto]').forEach((el) => {
     el.onclick = (e) => { e.preventDefault(); goTab(el.dataset.hpGoto); };
   });
-
-  // 法定護病比倒數（天數要用造訪當天算）
-  const law = document.getElementById('hp-law-days');
-  if (law && law.dataset.start) {
-    const days = Math.ceil((new Date(law.dataset.start + 'T00:00:00+08:00') - Date.now()) / 86400000);
-    law.textContent = days > 0 ? `還有 ${days} 天` : '已上路';
-    law.closest('.hp-law')?.classList.toggle('is-live', days <= 0);
-  }
 
   const vi = document.getElementById('hp-kpi-vi');
   if (vi) {
