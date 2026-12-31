@@ -1,8 +1,8 @@
 // 統計摘要頁（stats.html）的細項：擴充 KPI、各類別薪資表、年資分布、各場域專屬題目。
 // 專屬題目清單由 tools/build-stats-schema.mjs 從表單產生（js/stats-schema.js），表單改題目後自動跟上。
-import { CATEGORIES, isPlausible } from './config.js?v=c6523e3636';
-import { STATS_SCHEMA } from './stats-schema.js?v=c6523e3636';
-import { percentile } from './stats-kpi.js?v=c6523e3636';
+import { CATEGORIES, isPlausible } from './config.js?v=1322d14bb8';
+import { STATS_SCHEMA } from './stats-schema.js?v=1322d14bb8';
+import { percentile } from './stats-kpi.js?v=1322d14bb8';
 
 export const MIN_N = 5;   // 少於這個筆數不顯示比例（避免一兩筆就下結論，也降低被反推的風險）
 

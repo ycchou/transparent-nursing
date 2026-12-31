@@ -76,18 +76,30 @@ self.addEventListener('push', (event) => {
 // 點通知：App 已開著（含在背景）→ 切到前景，並發訊息請頁面自己換到該醫院；沒開 → 直接開新視窗到該頁。
 // 不用 WindowClient.navigate()：iOS 的 PWA 上它常常不支援或靜默無效（不報錯也不換頁），點了只會回到原畫面。
 // 頁面端的接收在 js/components.js（listenForNotificationNavigate）。
+// 外部網址（非本站）：iOS 的 PWA 直接 openWindow 外站常常無效，只會回到 App。
+//   改成先開本站首頁並帶一次性代號（?tn_go=<id>），網址本身存在 Cache Storage（NAV_CACHE），
+//   頁面讀到代號才跳轉、用完即刪——外人自己組的 ?tn_go= 連結查不到代號，不會變成任意轉址。
+const NAV_CACHE = 'tnnav';   // 不用 tn- 開頭：activate 時不會被當成舊版快取清掉
+async function rememberExternal(url) {
+  const id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+  const c = await caches.open(NAV_CACHE);
+  await c.put(new Request(new URL(`__tn_go/${id}`, SCOPE).href), new Response(url));
+  return new URL(`index.html?tn_go=${id}`, SCOPE).href;
+}
+
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const url = (event.notification.data && event.notification.data.url) || SCOPE.href;
+  const external = new URL(url).origin !== new URL(SCOPE.href).origin;
   event.waitUntil((async () => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const win = wins.find((w) => w.url.startsWith(SCOPE.href));
     if (win) {
       try { await win.focus(); } catch {}
-      win.postMessage({ type: 'tn:navigate', url });
+      win.postMessage({ type: 'tn:navigate', url });   // 頁面端：來自 Service Worker 的訊息，外站也照跳
       return;
     }
-    return self.clients.openWindow(url);
+    return self.clients.openWindow(external ? await rememberExternal(url) : url);
   })());
 });
 
