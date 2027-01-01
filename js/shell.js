@@ -12,6 +12,21 @@
 (function () {
   'use strict';
 
+  // ── 流量統計：Cloudflare Web Analytics ──
+  // 不用 Cookie、不追蹤個人、不保留 IP（符合 terms.html 的隱私承諾），只看整體瀏覽量、熱門頁面、來源與裝置。
+  // 只在正式網域載入（本機測試、CI 不計）；頁面載入完成後才插入，不影響首屏速度。
+  // token 由 Cloudflare 後台 → Web Analytics → 網站設定取得；留空＝不載入。
+  var CF_ANALYTICS_TOKEN = 'eb603b1c304044c0a9d95ee4c6d9f21c';
+  if (CF_ANALYTICS_TOKEN && location.hostname === 'transparent-nursing.org.tw') {
+    window.addEventListener('load', function () {
+      var sc = document.createElement('script');
+      sc.defer = true;
+      sc.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      sc.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_ANALYTICS_TOKEN }));
+      document.head.appendChild(sc);
+    }, { once: true });
+  }
+
   var NAV_ITEMS = [
     // 首頁改用點左上 logo 回去（網站慣例），頂層不再放「首頁」以精簡導覽
     { href: 'platform.html',    label: '分享平台', match: ['platform.html'] },
