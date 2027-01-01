@@ -1393,6 +1393,33 @@ h1[id], h2[id], h3[id] {
   color: white;
 }
 
+
+/* 可折疊的篩選區塊（js/filters.js section()）：手機預設收起、標題旁顯示「已選 N」 */
+.fs-collapsible > summary {
+  display: flex; align-items: center; gap: 8px;
+  list-style: none; cursor: pointer; user-select: none;
+  min-height: 40px; margin: 0 0 6px;
+}
+.fs-collapsible > summary::-webkit-details-marker { display: none; }
+.fs-collapsible > summary h4 { margin: 0; }
+.fs-collapsible:not([open]) > summary { margin-bottom: 0; }
+.fs-sel {
+  font-size: var(--fs-2xs); font-weight: 600; color: var(--primary);
+  background: var(--accent-soft); padding: 2px 8px; border-radius: var(--radius-tag);
+}
+.fs-chev { margin-left: auto; color: var(--muted-light); display: grid; transition: transform .15s; }
+.fs-collapsible[open] > summary .fs-chev { transform: rotate(180deg); }
+.fs-more {
+  margin-top: 8px; padding: 6px 0; background: none; border: 0;
+  color: var(--primary); font: inherit; font-size: var(--fs-sm); font-weight: 600; cursor: pointer;
+}
+@media (min-width: 641px) { .fs-more { display: none; } }
+@media (max-width: 640px) {
+  .fs-collapsible:not(.fs-show-all) .filter-chip.fs-extra { display: none; }
+  .stat-filter-panel .stat-filter-body .filter-section { margin-bottom: 0; border-bottom: 1px solid var(--border-soft); padding-bottom: 6px; }
+  .stat-filter-panel .stat-filter-body .filter-section:last-of-type { margin-bottom: 0; }
+  .fs-collapsible[open] { padding-bottom: 12px; }
+}
 /* ---------- Data Table ---------- */
 .data-table-wrap {
   background: var(--surface);

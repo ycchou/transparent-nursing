@@ -1,7 +1,8 @@
 // 篩選器：縣市、機構類別、推薦指數、工時、加班費 + 機構名稱搜尋
-import { COMMON_FIELDS } from './config.js?v=2e0960a64c';
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=2e0960a64c';
-import { escapeHtml, isFieldBlocked } from './moderation.js?v=2e0960a64c';
+import { COMMON_FIELDS } from './config.js?v=ffa66bcf76';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=ffa66bcf76';
+import { escapeHtml, isFieldBlocked } from './moderation.js?v=ffa66bcf76';
+import { icon } from './icons.js?v=ffa66bcf76';
 
 const INSTITUTION_TYPES = ['醫學中心', '區域醫院', '地區醫院', '診所', '護理之家', '長照機構', '居護所', '其他'];
 const RECOMMEND_LABELS = { 5: '非常推薦', 4: '推薦', 3: '保留', 2: '不推薦', 1: '非常不推薦' };
@@ -43,6 +44,26 @@ export function createFilterState() {
  * @param {Object} state
  * @param {Function} onChange
  */
+// ── 可折疊的篩選區塊 ──
+// 手機上條件一多，面板會很長：每個區塊做成 <details>，手機預設收起（有選條件的自動展開），
+// 標題旁顯示「已選 N」；電腦預設全開。使用者手動開合的狀態記住，重繪（切類別、資料載入）後不變。
+const sectionOpen = new Map();   // key → boolean
+const isMobile = () => typeof matchMedia === 'function' && matchMedia('(max-width: 640px)').matches;
+const LOCATION_PREVIEW = 8;      // 手機上「地點」先顯示前幾名，其餘按「更多」展開
+
+function section(key, title, optionsHtml, selected, extra = '') {
+  const open = sectionOpen.has(key) ? sectionOpen.get(key) : (!isMobile() || selected > 0);
+  return `
+    <details class="filter-section fs-collapsible" data-fs="${key}"${open ? ' open' : ''}>
+      <summary>
+        <h4>${title}</h4>
+        <span class="fs-sel"${selected ? '' : ' hidden'}>已選 ${selected}</span>
+        <span class="fs-chev" aria-hidden="true">${icon('chevron-down', { size: 16 })}</span>
+      </summary>
+      <div class="filter-options">${optionsHtml}</div>${extra}
+    </details>`;
+}
+
 export function renderFilters(container, state, onChange, rows = []) {
   container.innerHTML = `
     <div class="filter-panel">
@@ -74,7 +95,19 @@ export function renderFilters(container, state, onChange, rows = []) {
       const v = key === 'recommendIndex' ? Number(val) : val;
       if (set.has(v)) set.delete(v); else set.add(v);
       chip.classList.toggle('active');
+      const sel = chip.closest('.fs-collapsible')?.querySelector('.fs-sel');
+      if (sel) { sel.textContent = `已選 ${set.size}`; sel.hidden = !set.size; }
       onChange();
+    });
+  });
+  container.querySelectorAll('.fs-collapsible').forEach((d) => {
+    d.addEventListener('toggle', () => sectionOpen.set(d.dataset.fs, d.open));
+  });
+  container.querySelectorAll('[data-fs-more]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const sec = btn.closest('.fs-collapsible');
+      const all = sec.classList.toggle('fs-show-all');
+      btn.textContent = all ? '收起' : btn.dataset.fsMore;
     });
   });
 
@@ -92,6 +125,7 @@ export function renderFilters(container, state, onChange, rows = []) {
   // reset
   container.querySelector('#filter-reset').addEventListener('click', () => {
     Object.assign(state, defaultState());
+    sectionOpen.clear();
     renderFilters(container, state, onChange, rows);
     onChange();
   });
@@ -108,35 +142,27 @@ function locationGroup(state, rows) {
   const ordered = keys.length
     ? keys.sort((a, b) => counts[b] - counts[a])
     : LOCATIONS;
-  return `
-    <div class="filter-section">
-      <h4>地點</h4>
-      <div class="filter-options">
-        ${ordered.map((c) => {
-          const isOn = state.location.has(c);
-          const n = counts[c] || 0;
-          const badge = n ? ` <span style="opacity:.55;font-size:0.82em;">${n}</span>` : '';
-          // c 來自投稿的 location 欄位（使用者可填任意字串）→ 必須跳脫
-          const safe = escapeHtml(c);
-          return `<span class="filter-chip ${isOn ? 'active' : ''}" data-key="location" data-value="${safe}">${safe}${badge}</span>`;
-        }).join('')}
-      </div>
-    </div>
-  `;
+  const chips = ordered.map((c, i) => {
+    const isOn = state.location.has(c);
+    const n = counts[c] || 0;
+    const badge = n ? ` <span style="opacity:.55;font-size:0.82em;">${n}</span>` : '';
+    // c 來自投稿的 location 欄位（使用者可填任意字串）→ 必須跳脫
+    const safe = escapeHtml(c);
+    // 前幾名以外的縣市：手機上先收起（已選的照樣顯示）
+    const extra = i >= LOCATION_PREVIEW && !isOn ? ' fs-extra' : '';
+    return `<span class="filter-chip ${isOn ? 'active' : ''}${extra}" data-key="location" data-value="${safe}">${safe}${badge}</span>`;
+  }).join('');
+  const hidden = ordered.filter((c, i) => i >= LOCATION_PREVIEW && !state.location.has(c)).length;
+  const more = hidden ? `<button type="button" class="fs-more" data-fs-more="更多 ${hidden} 個縣市">更多 ${hidden} 個縣市</button>` : '';
+  return section('location', '地點', chips, state.location.size, more);
 }
 
 function chipGroup(key, title, values, state, labelFn) {
-  return `
-    <div class="filter-section">
-      <h4>${title}</h4>
-      <div class="filter-options">
-        ${values.map((v) => {
-          const isOn = state[key].has(key === 'recommendIndex' ? Number(v) : v);
-          return `<span class="filter-chip ${isOn ? 'active' : ''}" data-key="${key}" data-value="${v}">${labelFn ? labelFn(v) : v}</span>`;
-        }).join('')}
-      </div>
-    </div>
-  `;
+  const chips = values.map((v) => {
+    const isOn = state[key].has(key === 'recommendIndex' ? Number(v) : v);
+    return `<span class="filter-chip ${isOn ? 'active' : ''}" data-key="${key}" data-value="${v}">${labelFn ? labelFn(v) : v}</span>`;
+  }).join('');
+  return section(key, title, chips, state[key].size);
 }
 
 /** 套用篩選 */
