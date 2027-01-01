@@ -71,16 +71,15 @@ export const SHIFT_ALLOWANCE_SECTION = [
     help: '每班津貼金額（元），<strong class="dform-warn">不含衛福部津貼</strong>；無則填「無」' },
   { name: 'hasOnCall', label: '是否有 on call 班', type: 'radio', required: true,
     options: ['是', '否'] },
+  // on call 選「是」才出現的自由描述（病房、加護病房、急診、精神科都有）
+  { name: 'onCallPattern', label: 'on call 樣態', type: 'textarea', rows: 3, maxLength: 150,
+    showIf: { field: 'hasOnCall', equals: '是' },
+    help: '例：多久輪一次、需待命的時段、被叫回的頻率、有無 on call 費或補休' },
 ];
 
-// 輪班別與津貼（病房版，病房／精神科共用）：班別不提供「其他」，on call 選「是」時多一題自由描述樣態
+// 輪班別與津貼（病房版，病房／精神科共用）：班別不提供「其他」
 export const WARD_SHIFT_SECTION = SHIFT_ALLOWANCE_SECTION.flatMap((f) => {
   if (f.name === 'shiftSystem') return [{ ...f, options: f.options.filter((o) => o !== '其他') }];
-  if (f.name === 'hasOnCall') {
-    return [f, { name: 'onCallPattern', label: 'on call 樣態', type: 'textarea', rows: 3, maxLength: 150,
-      showIf: { field: 'hasOnCall', equals: '是' },
-      help: '例：多久輪一次、需待命的時段、被叫回的頻率、有無 on call 費或補休' }];
-  }
   return [f];
 });
 

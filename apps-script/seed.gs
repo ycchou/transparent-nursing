@@ -142,6 +142,13 @@ function reseedAll() {
   return report.join('\n');
 }
 
+/** 只重建加護病房、急診兩個分頁（2027-01 加「on call 樣態」）；其他分頁不動，真投稿保留。 */
+function reseedIcuEr() {
+  const report = ['icu', 'er'].map(function (slug) { return reseedCategory(slug); });
+  Logger.log(report.join('\n'));
+  return report.join('\n');
+}
+
 /**
  * 只重建表頭、不灌 mock：清空資料後要讓表頭對齊目前的表單時用這支。
  * 表頭以線上 data/mock/*.csv 的表頭為準（與目前表單欄位一致，含審稿欄位）；

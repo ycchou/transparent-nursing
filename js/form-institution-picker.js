@@ -2,13 +2,13 @@
 // 醫院清單來自 data/hospitals-master.json（評鑑名單＋VPN 補充）；
 // 診所清單來自 data/clinics.json（健保署特約診所＋衛福部自費診所，tools/build-clinics.py），選了「診所」才載入。
 
-import { icon } from './icons.js?v=cbf721a74b';
+import { icon } from './icons.js?v=4242565208';
 
-import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=cbf721a74b';
+import { HOSPITAL_SHORT_MAP as _SHORT_MAP } from './hospital-shortname.js?v=4242565208';
 
-import { escapeHtml } from './moderation.js?v=cbf721a74b';
+import { escapeHtml } from './moderation.js?v=4242565208';
 
-import { showToast } from './toast.js?v=cbf721a74b';
+import { showToast } from './toast.js?v=4242565208';
 
 // ===== 機構名稱 autocomplete（依評鑑等級篩選醫院）=====
 

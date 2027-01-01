@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=cbf721a74b';
-import { csvUrlFor } from './env.js?v=cbf721a74b';
+import { C } from './theme.js?v=4242565208';
+import { csvUrlFor } from './env.js?v=4242565208';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -148,6 +148,7 @@ export const CATEGORIES = [
       { key: 'nightAllowanceNonPack', label: '大夜津貼/班(非包班)', type: 'string' },
       { key: 'nightAllowancePack', label: '大夜津貼/班(包班)', type: 'string' },
       { key: 'hasOnCall', label: 'on call 班', type: 'enum', options: ['是', '否'] },
+      { key: 'onCallPattern', label: 'on call 樣態', type: 'text' },
       { key: 'dailyOvertime', label: '每日平均加班時間', type: 'enum',
         options: ['無', '1 小時內', '1-2 小時', '2-3 小時', '4 小時'] },
       { key: 'icuTrainingRequired', label: '硬性規定 ICU Training', type: 'enum',
@@ -191,6 +192,7 @@ export const CATEGORIES = [
       { key: 'nightAllowanceNonPack', label: '大夜津貼/班(非包班)', type: 'string' },
       { key: 'nightAllowancePack', label: '大夜津貼/班(包班)', type: 'string' },
       { key: 'hasOnCall', label: 'on call 班', type: 'enum', options: ['是', '否'] },
+      { key: 'onCallPattern', label: 'on call 樣態', type: 'text' },
       { key: 'erHazardPay', label: '急診特殊加給', type: 'enum', options: ['有', '無', '不清楚'] },
       { key: 'criticalTeam', label: '重症專責／固定分工', type: 'enum', options: ['是', '否'] },
       { key: 'nonNursingHelp', label: '非護理人力協助', type: 'enum', options: ['有', '無'] },
