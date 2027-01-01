@@ -92,6 +92,11 @@ self.addEventListener('notificationclick', (event) => {
   const url = (event.notification.data && event.notification.data.url) || SCOPE.href;
   const external = new URL(url).origin !== new URL(SCOPE.href).origin;
   event.waitUntil((async () => {
+    // 外站網址：直接請系統開（iOS 會用 App 內瀏覽器或 Safari 開），不依賴 App 頁面上的程式
+    //（背景中的舊頁面可能還是舊版 JS，收到訊息也不會跳）；開不了才走下面的舊流程
+    if (external) {
+      try { await self.clients.openWindow(url); return; } catch {}
+    }
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const win = wins.find((w) => w.url.startsWith(SCOPE.href));
     if (win) {
