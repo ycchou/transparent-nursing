@@ -1,10 +1,10 @@
 // 勞檢紀錄頁面 — 使用共用的 records-page.js／csv-loader.js
 // 資料來源：勞動部公開資料
 
-import { parseROCDate, parseFine, extractLawArticles, shortenLocation, getCachedCount } from './records-format.js?v=b9fac73232';
-import { createCsvLoader } from './csv-loader.js?v=b9fac73232';
-import { initRecordsPage } from './records-page.js?v=b9fac73232';
-import { VIOL_FEEDS } from './config.js?v=b9fac73232';
+import { parseROCDate, parseFine, extractLawArticles, shortenLocation, getCachedCount } from './records-format.js?v=cbf721a74b';
+import { createCsvLoader } from './csv-loader.js?v=cbf721a74b';
+import { initRecordsPage } from './records-page.js?v=cbf721a74b';
+import { VIOL_FEEDS } from './config.js?v=cbf721a74b';
 
 const FEED = VIOL_FEEDS.find((x) => x.key === 'labor');   // Sheet 網址與快取鍵集中在 config.js
 const LOG_TAG = '[violations]';

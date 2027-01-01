@@ -79,14 +79,19 @@ self.addEventListener('push', (event) => {
 // 外部網址（非本站）：iOS 的 PWA 直接 openWindow 外站常常無效，只會回到 App。
 //   改成先開本站首頁並帶一次性代號（?tn_go=<id>），網址本身存在 Cache Storage（NAV_CACHE），
 //   頁面讀到代號才跳轉、用完即刪——外人自己組的 ?tn_go= 連結查不到代號，不會變成任意轉址。
+// 不論本站或外站，點通知時都另存一份「待跳轉」（rememberPending）：iOS 冷啟動時 openWindow 可能不理會
+//   指定網址、直接開起始頁；App 在背景時也可能收不到 postMessage。頁面載入或回到前景時 60 秒內讀到就補跳。
 const NAV_CACHE = 'tnnav';   // 不用 tn- 開頭：activate 時不會被當成舊版快取清掉
+async function rememberPending(url) {
+  try {
+    const c = await caches.open(NAV_CACHE);
+    await c.put(new Request(new URL('__tn_go/pending', SCOPE).href), new Response(JSON.stringify({ url, at: Date.now() })));
+  } catch {}   // 存不進去也要繼續走原本的跳轉
+}
 async function rememberExternal(url) {
   const id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   const c = await caches.open(NAV_CACHE);
   await c.put(new Request(new URL(`__tn_go/${id}`, SCOPE).href), new Response(url));
-  // iOS 冷啟動時 openWindow 可能不理會指定網址、直接開起始頁（?tn_go= 就丟了）→ 另存一份「待跳轉」，
-  // 任何頁面載入時 60 秒內讀到就跳（js/components.js）
-  await c.put(new Request(new URL('__tn_go/pending', SCOPE).href), new Response(JSON.stringify({ url, at: Date.now() })));
   return new URL(`index.html?tn_go=${id}`, SCOPE).href;
 }
 
@@ -97,10 +102,10 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil((async () => {
     // 外站網址不直接 openWindow(外站)：iOS PWA 對範圍外網址常「不報錯也不開」（實測 2027-01 GitHub／FB 都沒反應），
     // 一律由本站頁面自己 location.href 跳轉（App 開著 → postMessage；沒開 → 先開 index.html?tn_go=）。
+    await rememberPending(url);
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const win = wins.find((w) => w.url.startsWith(SCOPE.href));
     if (win) {
-      if (external) await rememberExternal(url);   // 萬一頁面收不到訊息（被 iOS 重新載入），載入時也會跳
       try { await win.focus(); } catch {}
       win.postMessage({ type: 'tn:navigate', url });   // 頁面端：來自 Service Worker 的訊息，外站也照跳
       return;

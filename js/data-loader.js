@@ -1,9 +1,9 @@
 // CSV 載入 + 解析 + 雙層 cache（記憶體 + localStorage）
 // 之後把 CATEGORIES[].csvUrl 改成 Google Sheet 發布 CSV URL 即可
-import { CATEGORIES } from './config.js?v=b9fac73232';
-import { currentMode } from './env.js?v=b9fac73232';
-import { fetchCsvText } from './sheet-fetch.js?v=b9fac73232';
-import { needsFreshData, isForcedFresh } from './fresh-data.js?v=b9fac73232';
+import { CATEGORIES } from './config.js?v=cbf721a74b';
+import { currentMode } from './env.js?v=cbf721a74b';
+import { fetchCsvText } from './sheet-fetch.js?v=cbf721a74b';
+import { needsFreshData, isForcedFresh } from './fresh-data.js?v=cbf721a74b';
 
 // 記憶體 cache：同 session 內不重抓
 const cache = new Map();

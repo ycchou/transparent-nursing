@@ -1,10 +1,10 @@
 // 共用 header / footer 注入 + 工具函式
-import { SITE, CATEGORIES } from './config.js?v=b9fac73232';
-import { icon, renderIcons } from './icons.js?v=b9fac73232';
-import { initPWAPrompt, showInstallGuide, isAppInstalled } from './pwa-prompt.js?v=b9fac73232';
-import { initScrollHints } from './scroll-hint.js?v=b9fac73232';
-import { initPullToRefresh } from './pull-to-refresh.js?v=b9fac73232';
-import { mountModeBadge } from './env.js?v=b9fac73232';
+import { SITE, CATEGORIES } from './config.js?v=cbf721a74b';
+import { icon, renderIcons } from './icons.js?v=cbf721a74b';
+import { initPWAPrompt, showInstallGuide, isAppInstalled } from './pwa-prompt.js?v=cbf721a74b';
+import { initScrollHints } from './scroll-hint.js?v=cbf721a74b';
+import { initPullToRefresh } from './pull-to-refresh.js?v=cbf721a74b';
+import { mountModeBadge } from './env.js?v=cbf721a74b';
 
 // 主辦/協作工會 — 共用資料（footer / hero strip / about 都引用）
 export const ORGS = {
@@ -431,51 +431,61 @@ function wireNavPrefetch(root) {
 // 點推播通知時，Service Worker 請已開著的頁面換到通知對應的頁（見 sw.js notificationclick）
 function listenForNotificationNavigate() {
   if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.addEventListener('message', (e) => {
+  const PENDING = new URL('__tn_go/pending', location.href).href;
+  const navCache = async () => ('caches' in window ? caches.open('tnnav') : null);
+  // 已經在通知指定的那一頁（?fresh=1 載入時就會被 fresh-data.js 拿掉，不列入比較）
+  const isHere = (u) => u.origin === location.origin && u.pathname === location.pathname
+    && u.searchParams.get('tab') === new URLSearchParams(location.search).get('tab');
+  // 訊息與「待跳轉」可能同時送到同一個網址，只跳一次
+  let last = { href: '', at: 0 };
+  const go = (raw) => {
+    const u = new URL(raw, location.href);
+    // 網址只可能來自本站的 Service Worker（推播通知點擊），外站網址也照跳；只接受 http(s)
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return;
+    if (last.href === u.href && Date.now() - last.at < 5000) return;
+    last = { href: u.href, at: Date.now() };
+    location.href = u.href;
+  };
+
+  navigator.serviceWorker.addEventListener('message', async (e) => {
     if (!e.data || e.data.type !== 'tn:navigate' || !e.data.url) return;
-    try {
-      // 訊息只可能來自本站的 Service Worker（推播通知點擊），外站網址也照跳；只接受 http(s)
-      const u = new URL(e.data.url, location.href);
-      if (u.protocol === 'https:' || u.protocol === 'http:') {
-        if (u.origin !== location.origin && 'caches' in window) {
-          caches.open('tnnav').then((c) => c.delete(new URL('__tn_go/pending', location.href).href)).catch(() => {});
-        }
-        location.href = u.href;
-      }
-    } catch {}
+    try { await (await navCache())?.delete(PENDING); } catch {}
+    try { go(e.data.url); } catch {}
   });
+
+  // 讀 sw.js 存的「待跳轉」（60 秒內有效，用完即刪）
+  const takePending = async () => {
+    try {
+      const c = await navCache();
+      const res = await c?.match(PENDING);
+      if (!res) return;
+      const { url, at } = JSON.parse(await res.text());
+      await c.delete(PENDING);
+      if (Date.now() - at < 60000 && !isHere(new URL(url))) go(url);
+    } catch {}
+  };
+
   // App 沒開時點了外站網址的通知：sw.js 先開 index.html?tn_go=<一次性代號>，網址存在 Cache Storage
-  const go = new URLSearchParams(location.search).get('tn_go');
-  if (go && /^[a-z0-9]{8,40}$/.test(go) && 'caches' in window) {
+  const code = new URLSearchParams(location.search).get('tn_go');
+  if (code && /^[a-z0-9]{8,40}$/.test(code)) {
     (async () => {
       try {
-        const c = await caches.open('tnnav');
-        const key = new URL(`__tn_go/${go}`, location.href).href;
-        const res = await c.match(key);
-        await c.delete(key);
-        await c.delete(new URL('__tn_go/pending', location.href).href);
+        const c = await navCache();
+        const key = new URL(`__tn_go/${code}`, location.href).href;
+        const res = await c?.match(key);
+        await c?.delete(key);
+        await c?.delete(PENDING);
         history.replaceState(null, '', location.pathname);
-        if (!res) return;
-        const u = new URL(await res.text());
-        if (u.protocol === 'https:' || u.protocol === 'http:') location.href = u.href;
+        if (res) go(await res.text());
       } catch {}
     })();
+  } else {
+    takePending();
   }
-  // iOS 冷啟動 openWindow 可能開成起始頁、丟掉 ?tn_go= → 讀 sw.js 另存的「待跳轉」（60 秒內有效，用完即刪）
-  else if ('caches' in window && matchMedia('(display-mode: standalone)').matches) {
-    (async () => {
-      try {
-        const c = await caches.open('tnnav');
-        const key = new URL('__tn_go/pending', location.href).href;
-        const res = await c.match(key);
-        if (!res) return;
-        await c.delete(key);
-        const { url, at } = JSON.parse(await res.text());
-        const u = new URL(url);
-        if (Date.now() - at < 60000 && (u.protocol === 'https:' || u.protocol === 'http:')) location.href = u.href;
-      } catch {}
-    })();
-  }
+  // App 從背景回到前景時頁面不會重新載入；通知點擊的紀錄也可能稍晚才寫入，所以隔一下再看幾次
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') [0, 500, 1500, 3000].forEach((ms) => setTimeout(takePending, ms));
+  });
   // 用 addEventListener 掛的 message 監聽，要呼叫 startMessages() 才會開始收（排隊中的訊息也會送進來）
   try { navigator.serviceWorker.startMessages(); } catch {}
 }
@@ -497,14 +507,14 @@ export function mountLayout() {
   // 沒追蹤的人不多載任何東西
   try {
     if ((localStorage.getItem('tn:follows') || '{}').length > 2 || localStorage.getItem('tn:push_cleanup')) {
-      import('./follow.js?v=b9fac73232').then((m) => m.healthCheck()).catch(() => {});
+      import('./follow.js?v=cbf721a74b').then((m) => m.healthCheck()).catch(() => {});
     }
   } catch {}
   // 解鎖連結（#unlock=碼）：才動態載入 unlock.js／toast.js，平常開頁不多載。
   // 開頁時檢查一次；已在頁面上時貼上連結只會改 hash、不會重新載入，所以也聽 hashchange。
   const tryUnlockHash = () => {
     if (!location.hash.startsWith('#unlock=')) return;
-    Promise.all([import('./unlock.js?v=b9fac73232'), import('./toast.js?v=b9fac73232')])
+    Promise.all([import('./unlock.js?v=cbf721a74b'), import('./toast.js?v=cbf721a74b')])
       .then(([u, t]) => u.handleUnlockHash({ toast: t.showToast }))
       .catch((e) => console.warn('[unlock] 載入失敗：', e.message));
   };
@@ -550,7 +560,7 @@ export function mountLayout() {
 
   // 背景預載 platform 資料 + 樞紐大檔：切到分享平台/機構總覽/護病比/人力監控時即時顯示
   // 動態 import 避免循環依賴與初始 parse 成本
-  import('./data-loader.js?v=b9fac73232')
+  import('./data-loader.js?v=cbf721a74b')
     .then(({ preloadAll, preloadStaticData }) => {
       preloadAll && preloadAll();
       preloadStaticData && preloadStaticData();
@@ -562,13 +572,13 @@ export function mountLayout() {
   wireNavPrefetch(document.getElementById('app-footer'));
 
   // 背景預載勞檢/性平/職安紀錄資料：同樣讓使用者切過去時即時顯示
-  import('./violations.js?v=b9fac73232')
+  import('./violations.js?v=cbf721a74b')
     .then(({ preloadViolations }) => preloadViolations && preloadViolations())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
-  import('./gender.js?v=b9fac73232')
+  import('./gender.js?v=cbf721a74b')
     .then(({ preloadGender }) => preloadGender && preloadGender())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
-  import('./osha.js?v=b9fac73232')
+  import('./osha.js?v=cbf721a74b')
     .then(({ preloadOsha }) => preloadOsha && preloadOsha())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
 }
