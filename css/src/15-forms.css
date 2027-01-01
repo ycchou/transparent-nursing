@@ -990,3 +990,6 @@ body.dform-thanks-open { overflow: hidden; }
 }
 .dform-progress.is-complete .dform-progress-fill { background: var(--success); }
 .dform-progress.is-complete .dform-progress-count { color: var(--success-text); font-weight: 600; }
+
+/* 填寫提醒（例：「不含衛福部津貼」）：加粗紅字 */
+.dform-warn { color: var(--danger); font-weight: 700; }

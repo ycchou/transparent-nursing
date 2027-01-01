@@ -58,17 +58,17 @@ export const LATE_FINISH_FREQ = ['幾乎每天', '每週 3-4 次', '每週 1-2 �
 // 輪班別與津貼（三班制單位共用：ICU、精神科…）
 export const SHIFT_ALLOWANCE_SECTION = [
   { section: '輪班別與津貼',
-    intro: `「包班」指固定承包該班別、不輪回白班者；「非包班」為一般三班輪值。<br>下方津貼<strong>只填醫院自己發的，不含衛福部津貼</strong>；若無此制度或不適用，請填「無」。` },
+    intro: `「包班」指固定承包該班別、不輪回白班者；「非包班」為一般三班輪值。<br>下方津貼<strong>只填醫院自己發的</strong>，<strong class="dform-warn">不含衛福部津貼</strong>；若無此制度或不適用，請填「無」。` },
   { name: 'shiftSystem', label: '班別', type: 'radio', required: true,
     options: ['三班制', '兩班制', '混合制', '其他'] },
   { name: 'eveningAllowanceNonPack', label: '小夜班津貼/班（非包班）', type: 'text', required: true,
-    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
+    help: '每班津貼金額（元），<strong class="dform-warn">不含衛福部津貼</strong>；無則填「無」' },
   { name: 'eveningAllowancePack', label: '小夜班津貼/班（包班）', type: 'text', required: true,
-    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
+    help: '每班津貼金額（元），<strong class="dform-warn">不含衛福部津貼</strong>；無則填「無」' },
   { name: 'nightAllowanceNonPack', label: '大夜班津貼/班（非包班）', type: 'text', required: true,
-    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
+    help: '每班津貼金額（元），<strong class="dform-warn">不含衛福部津貼</strong>；無則填「無」' },
   { name: 'nightAllowancePack', label: '大夜班津貼/班（包班）', type: 'text', required: true,
-    help: '每班津貼金額（元），不含衛福部津貼；無則填「無」' },
+    help: '每班津貼金額（元），<strong class="dform-warn">不含衛福部津貼</strong>；無則填「無」' },
   { name: 'hasOnCall', label: '是否有 on call 班', type: 'radio', required: true,
     options: ['是', '否'] },
 ];
@@ -215,7 +215,7 @@ export const SALARY_SECTION = [
     } },
   { name: 'monthlyBase',    label: '月底薪+津貼（千）', type: 'number', min: 30, max: 150, step: 1, unit: '千',
     yuanFactor: 1000,
-    help: '以<strong>純白班</strong>計，<strong>不含衛福部津貼、不含績效獎金</strong>。單位為「千」(例：38 表示 38,000 元)'
+    help: '以<strong>純白班</strong>計，<strong class="dform-warn">不含衛福部津貼</strong>、<strong>不含績效獎金</strong>。單位為「千」(例：38 表示 38,000 元)'
       + '（<a href="#" data-salary-guide>臺護產說明</a>）',
     unitGuesses: [
       { from: '元', test: (v) => v >= 1000, fix: (v) => Math.round(v / 1000) },
