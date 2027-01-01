@@ -5940,7 +5940,8 @@ a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowr
 
 /* 手機：頁簽列往下捲時固定在頂端 */
 @media (max-width: 768px) {
-  .hp .hosp-tabs { position: sticky; top: var(--header-h); z-index: 5; background: var(--bg); padding: 6px 0; margin-top: 14px !important; }
+  /* 底色要實心（頁面底色 --warm），否則往下捲時內容會從頁簽後面透出來 */
+  .hp .hosp-tabs { position: sticky; top: var(--header-h); z-index: 5; background: var(--warm); padding: 6px 0; margin-top: 14px !important; box-shadow: 0 1px 0 var(--border); }
 }
 
 .hp-h2 { margin: 0 0 6px; font-size: var(--fs-lg); }
