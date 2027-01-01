@@ -1,5 +1,5 @@
-import { C, alpha } from './theme.js?v=27d8bcbcdd';
-import { unreliableReason } from './nurse-ratio-notes.js?v=27d8bcbcdd';
+import { C, alpha } from './theme.js?v=a2332f6a97';
+import { unreliableReason } from './nurse-ratio-notes.js?v=a2332f6a97';
 // 三班護病比・共用視圖工具
 //
 // 從 nurse-ratio.js 抽出，供護病比頁與單一機構整合頁（hospital.js）共用：

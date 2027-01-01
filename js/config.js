@@ -2,8 +2,8 @@
 //
 // 資料來源由 js/env.js 的 MODE 決定：mock 讀下面的 csvUrlMock（data/mock/*.csv），
 // live 讀 env.js 的 LIVE.csvUrls（Google Sheet 發布 CSV）。這裡不必再改。
-import { C } from './theme.js?v=27d8bcbcdd';
-import { csvUrlFor } from './env.js?v=27d8bcbcdd';
+import { C } from './theme.js?v=a2332f6a97';
+import { csvUrlFor } from './env.js?v=a2332f6a97';
 
 export const SITE = {
   name: '護理職場透明化運動',
@@ -495,7 +495,7 @@ export const CATEGORIES = [
     short: '其他',
     color: C.cat.other,
     accent: C.catSoft.other,
-    description: '涵蓋前述場域以外的護理職務：專科護理師、居家／社區、長照、學校、月子中心、公衛，以及廠護／職護、臨床研究（CRA／CRC）、藥廠醫材等較少被看見的職涯。',
+    description: '涵蓋前述場域以外的護理職務：專科護理師、居家／社區、長照、學校、月子中心、公衛，以及廠護／職護、臨床研究（CRA／CRC）、藥廠醫材等較少被看見的職涯，以及院內其他未列入前述類別的特殊病房或科室。',
     icon: 'briefcase-medical',
     csvUrlMock: 'data/mock/other.csv',
     formUrl: 'participate-other.html',
@@ -503,7 +503,7 @@ export const CATEGORIES = [
     formStatus: 'live',
     specificFields: [
       { key: 'workplaceType', label: '職場類型', type: 'enum',
-        options: ['專科護理師', '特護', '職護／廠護', '居家護理', '長照機構／護理之家', '學校護理師', '月子中心', '藥廠／醫材（MSL/CRA/CRC）', '公共衛生／衛生所', '其他'] },
+        options: ['專科護理師', '特護', '職護／廠護', '居家護理', '長照機構／護理之家', '學校護理師', '月子中心', '藥廠／醫材（MSL/CRA/CRC）', '公共衛生／衛生所', '其他特殊病房／科室', '其他'] },
       { key: 'practiceRegistration', label: '需執業登記', type: 'enum',
         options: ['需要', '不需要', '不清楚'] },
       { key: 'otherCerts', label: '其他證書資格', type: 'multi' },

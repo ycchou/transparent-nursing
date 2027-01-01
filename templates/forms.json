@@ -76,10 +76,10 @@
     {
       "slug": "other",
       "title": "多元護理職場資料分享",
-      "metaDescription": "專科護理師（NP）、職護／廠護、居家護理、長照、學校護理師、月子中心、藥廠醫材（CRA/CRC）、公共衛生等前面 9 類以外的護理職場專屬表單。匿名分享執業登記、證照要求、值班制度、外出值勤、暴力風險、工時與薪資等真實資訊。",
+      "metaDescription": "專科護理師（NP）、職護／廠護、居家護理、長照、學校護理師、月子中心、藥廠醫材（CRA/CRC）、公共衛生，以及院內其他特殊病房或科室等前面 9 類以外的護理職場專屬表單。匿名分享執業登記、證照要求、值班制度、外出值勤、暴力風險、工時與薪資等真實資訊。",
       "ogDescription": "匿名分享職護、居家、長照、學校、月子、藥廠醫材等非傳統護理職場的真實資訊，約 4 分鐘完成。",
       "eyebrow": "多元護理職場",
-      "ledeHtml": "<p class=\"page-lede\">\n        這裡收錄<strong class=\"text-ink\">前面 9 類專門場域以外、較少被看見的護理職涯</strong>——包含\n        <strong class=\"text-ink\">專科護理師</strong>、居家／社區護理、長照機構、學校護理師、月子中心、\n        職護／廠護、臨床研究（CRA／CRC）、藥廠醫材，以及公共衛生／衛生所等。\n        無論你的職務有沒有出現在下方選項，只要不屬於前面 9 類，都歡迎在此匿名分享。\n      </p>\n      <p class=\"page-lede\">\n        <strong class=\"text-ink\">專科護理師（NP）</strong>等院內進階護理職務同樣適用本表單：\n        請在「機構名稱」填寫服務醫院、「職場類型」選「專科護理師」。\n        以下資料將 <strong class=\"text-ink\">匿名彙整</strong>，作為其他護理師求職與轉職的真實參考；\n        填寫時請以客觀事實為主，避免情緒性敘述。完成需約 4 分鐘。\n      </p>\n      <div class=\"dform-callout\">\n        <span data-icon=\"shield-check\" data-size=\"18\"></span>\n        <span>本表單不會記錄你的 IP 或任何可識別資訊。</span>\n      </div>"
+      "ledeHtml": "<p class=\"page-lede\">\n        這裡收錄<strong class=\"text-ink\">前面 9 類專門場域以外、較少被看見的護理職涯</strong>——包含\n        <strong class=\"text-ink\">專科護理師</strong>、居家／社區護理、長照機構、學校護理師、月子中心、\n        職護／廠護、臨床研究（CRA／CRC）、藥廠醫材，以及公共衛生／衛生所等。\n        院內其他未列入前面 9 類的<strong class=\"text-ink\">特殊病房或科室</strong>（例如產房、嬰兒室、呼吸照護病房、感染管制、個案管理等）也適用本表單。\n        無論你的職務有沒有出現在下方選項，只要不屬於前面 9 類，都歡迎在此匿名分享。\n      </p>\n      <p class=\"page-lede\">\n        <strong class=\"text-ink\">專科護理師（NP）</strong>等院內進階護理職務同樣適用本表單：\n        請在「機構名稱」填寫服務醫院、「職場類型」選「專科護理師」。\n        以下資料將 <strong class=\"text-ink\">匿名彙整</strong>，作為其他護理師求職與轉職的真實參考；\n        填寫時請以客觀事實為主，避免情緒性敘述。完成需約 4 分鐘。\n      </p>\n      <div class=\"dform-callout\">\n        <span data-icon=\"shield-check\" data-size=\"18\"></span>\n        <span>本表單不會記錄你的 IP 或任何可識別資訊。</span>\n      </div>"
     }
   ]
 }

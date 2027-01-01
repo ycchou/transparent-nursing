@@ -2121,6 +2121,7 @@ export const STATS_SCHEMA = {
       "月子中心",
       "藥廠／醫材（MSL/CRA/CRC）",
       "公共衛生／衛生所",
+      "其他特殊病房／科室",
       "其他"
      ]
     },
