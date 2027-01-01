@@ -1,13 +1,13 @@
 // follows-page.js — 「我的追蹤」頁（follows.html）：推播狀態、追蹤清單（逐家切換通知類型）、刪除訂閱資料。
 
-import { hospitalHref } from './hospital-url.js?v=a74aa9fc7d';
-import { icon } from './icons.js?v=a74aa9fc7d';
-import { showToast } from './toast.js?v=a74aa9fc7d';
-import { escapeHtml } from './moderation.js?v=a74aa9fc7d';
+import { hospitalHref } from './hospital-url.js?v=27d8bcbcdd';
+import { icon } from './icons.js?v=27d8bcbcdd';
+import { showToast } from './toast.js?v=27d8bcbcdd';
+import { escapeHtml } from './moderation.js?v=27d8bcbcdd';
 import {
   getFollows, pushStatus, guideToInstall, setKinds, unfollowHospital, deleteAll, healthCheck,
   KIND_LABELS, ALL_KINDS,
-} from './follow.js?v=a74aa9fc7d';
+} from './follow.js?v=27d8bcbcdd';
 
 function renderStatus() {
   const box = document.getElementById('follow-status');
