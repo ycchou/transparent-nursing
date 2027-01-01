@@ -3556,6 +3556,15 @@ body.calc-modal-open { overflow: hidden; }
 
 /* ---------- 填寫表單頁：手機／PWA 的類別小方塊（participate.html #form-picker） ----------
    電腦版維持說明卡片（#form-cards）；≤640px 改成兩欄小方塊，一進頁面就看得到全部類別，不必往下滑找。 */
+.participate-intro-note {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin: 12px 0 0; padding: 10px 12px;
+  background: var(--accent-soft); border-radius: var(--radius-md);
+  color: var(--ink-soft); font-size: var(--fs-sm); line-height: 1.6; text-align: left;
+}
+.participate-intro-note > span:first-child, .participate-intro-note svg { flex-shrink: 0; margin-top: 3px; color: var(--primary); }
+.participate-intro-note strong { color: var(--ink); }
+
 .participate-intro-short,
 .form-picker-title,
 .form-picker { display: none; }
