@@ -2,22 +2,23 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=1322d14bb8';
-import { renderIcons, icon } from './icons.js?v=1322d14bb8';
-import { markContributed } from './contribution-gate.js?v=1322d14bb8';
+import { mountLayout } from './components.js?v=2e0960a64c';
+import { renderIcons, icon } from './icons.js?v=2e0960a64c';
+import { buildFormHtml, formHash, safeAttr, TEXTAREA_MAX_LENGTH } from './form-render.js?v=2e0960a64c';
+import { markContributed } from './contribution-gate.js?v=2e0960a64c';
 
-import { showToast } from './toast.js?v=1322d14bb8';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=1322d14bb8';
-import { notePwaIntent } from './pwa-prompt.js?v=1322d14bb8';
-import { markSubmitted } from './fresh-data.js?v=1322d14bb8';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=1322d14bb8';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=1322d14bb8';
+import { showToast } from './toast.js?v=2e0960a64c';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=2e0960a64c';
+import { notePwaIntent } from './pwa-prompt.js?v=2e0960a64c';
+import { markSubmitted } from './fresh-data.js?v=2e0960a64c';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=2e0960a64c';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=2e0960a64c';
 import {
   initTurnstile,
   turnstileActive,
   turnstileToken,
   resetTurnstile,
-} from './form-captcha.js?v=1322d14bb8';
+} from './form-captcha.js?v=2e0960a64c';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -29,22 +30,12 @@ let CATEGORY_SLUG = '';    // 類別 slug，決定寫入 Sheet 的哪個分頁
 let DRAFT_DISABLED = false;  // 送出成功後設為 true，之後不再存草稿
 let FORM_LOAD_TS = 0;      // 表單初始化時間戳（反垃圾：填寫過快判為機器）
 const MIN_FILL_MS = 60000; // 少於 1 分鐘送出 → 視為可疑
-const TEXTAREA_MAX_LENGTH = 1000;  // 自由文字欄位字數上限（可用 field.maxLength 覆寫）
 // 反垃圾：單一裝置（localStorage）限制。可被清 storage／無痕繞過，屬軟限制。
 const MAX_SUBMITS_PER_DAY = 5;                 // 每日提交上限
 const MIN_SUBMIT_INTERVAL_MS = 5 * 60 * 1000;  // 兩次提交最小間隔（5 分鐘）
 const SUBMITS_KEY = 'tn:submits';
 
 // ===== 工具函式 =====
-
-function safeAttr(str) {
-  return String(str).replaceAll('"', '&quot;');
-}
-
-// optionId：把選項文字轉成可用於 DOM id 的字串
-function optionId(name, value, idx) {
-  return `opt-${name}-${idx}`;
-}
 
 function debounce(fn, ms) {
   let t;
@@ -53,127 +44,14 @@ function debounce(fn, ms) {
 
 // ===== 渲染 =====
 
-// 將 schema 的 options（string 或 {value,label,desc}）正規化為 {value,label,desc} 陣列
-// desc：選項下方的小字說明（搭配 field.layout = 'list' 以直式卡片呈現）
-function normalizeOptions(options) {
-  return (options || []).map((o) => (typeof o === 'object' && o !== null)
-    ? { value: String(o.value), label: o.label != null ? String(o.label) : String(o.value), desc: o.desc || '' }
-    : { value: String(o), label: String(o), desc: '' });
-}
-
-function renderField(field) {
-  const required = field.required ? '<span class="dform-required" aria-hidden="true">*</span>' : '';
-  const help = field.help
-    ? `<div class="dform-help">${field.help}</div>` : '';
-  const errMsg = `<div class="dform-error-msg" id="err-${field.name}">此為必填欄位</div>`;
-
-  let inputHtml = '';
-  if (field.type === 'text' || field.type === 'email') {
-    inputHtml = `<input class="dform-input" type="${field.type}" id="f-${field.name}" name="${field.name}"
-                    ${field.required ? 'required' : ''} aria-describedby="err-${field.name}" />`;
-  } else if (field.type === 'number') {
-    // 單位直接顯示在框內（萬／千／年），下方即時提示：換算成元、單位疑似填錯時一鍵修正、範圍與合理性提醒
-    inputHtml = `<div class="dform-num-wrap${field.unit ? ' has-unit' : ''}">
-                   <input class="dform-input" type="number" id="f-${field.name}" name="${field.name}"
-                    inputmode="numeric" min="${field.min ?? 0}"${field.max != null ? ` max="${field.max}"` : ''} step="${field.step ?? 1}"
-                    ${field.required ? 'required' : ''} aria-describedby="err-${field.name} hint-${field.name}" />
-                   ${field.unit ? `<span class="dform-num-unit" aria-hidden="true">${field.unit}</span>` : ''}
-                 </div>
-                 <div class="dform-num-hint" id="hint-${field.name}" aria-live="polite"></div>`;
-  } else if (field.type === 'textarea') {
-    // 字數上限：太長的短評會撐爆卡片版面，也會拉長 AI 審稿時間（逾時＝沒審到）
-    const maxLen = field.maxLength ?? TEXTAREA_MAX_LENGTH;
-    inputHtml = `<textarea class="dform-textarea" id="f-${field.name}" name="${field.name}"
-                    rows="${field.rows ?? 3}" maxlength="${maxLen}" ${field.required ? 'required' : ''}
-                    aria-describedby="err-${field.name}"></textarea>
-                 <div class="dform-charcount" data-for="${field.name}" data-max="${maxLen}">0 / ${maxLen}</div>`;
-  } else if (field.type === 'select') {
-    const opts = normalizeOptions(field.options);
-    inputHtml = `
-      <select class="dform-input dform-select" id="f-${field.name}" name="${field.name}"
-              ${field.required ? 'required' : ''} aria-describedby="err-${field.name}">
-        <option value="">${field.placeholder || '請選擇'}</option>
-        ${opts.map((o) => `<option value="${safeAttr(o.value)}">${o.label}</option>`).join('')}
-      </select>`;
-  } else if (field.type === 'radio' || field.type === 'checkbox') {
-    const inputType = field.type;
-    const opts = normalizeOptions(field.options);
-    const hasOther = opts.some((o) => o.value === '其他');
-    inputHtml = `
-      <div class="dform-options${field.layout === 'list' ? ' dform-options--list' : ''}" role="${inputType === 'radio' ? 'radiogroup' : 'group'}" aria-labelledby="lab-${field.name}">
-        ${opts.map((o, i) => {
-          const id = optionId(field.name, o.value, i);
-          return `
-            <label class="dform-option" for="${id}">
-              <input type="${inputType}" id="${id}" name="${field.name}" value="${safeAttr(o.value)}" />
-              ${o.desc
-                ? `<span class="dform-option-title">${o.label}</span><span class="dform-option-desc">${o.desc}</span>`
-                : `<span>${o.label}</span>`}
-            </label>`;
-        }).join('')}
-      </div>
-      ${hasOther ? `
-        <input type="text" class="dform-other-input" id="other-${field.name}"
-               data-other-for="${field.name}" placeholder="請說明（選「其他」後在此自由填寫）" hidden />
-      ` : ''}`;
-  }
-
-  const labelFor = (field.type === 'radio' || field.type === 'checkbox') ? '' : `for="f-${field.name}"`;
-
-  return `
-    <div class="dform-field" data-name="${field.name}" data-required="${field.required ? '1' : '0'}" data-type="${field.type}"${field.showIf ? ' hidden' : ''}>
-      <label class="dform-label" id="lab-${field.name}" ${labelFor}>
-        ${field.subLabel ?? field.label}${required}
-      </label>
-      ${help}
-      ${inputHtml}
-      ${errMsg}
-    </div>`;
-}
-
 function renderForm() {
   const root = document.getElementById('dform-fields');
   if (!root) return;
 
-  let html = '';
-  let currentSection = null;
-  let sectionBuf = [];
-
-  const flushSection = () => {
-    if (!currentSection && sectionBuf.length === 0) return;
-    const intro = currentSection?.intro
-      ? `<div class="dform-section-intro">${currentSection.intro}</div>` : '';
-    const title = currentSection
-      ? `<h3 class="dform-section-title">${currentSection.section}</h3>${intro}`
-      : '';
-    html += `<section class="dform-section">${title}${sectionBuf.join('')}</section>`;
-    sectionBuf = [];
-  };
-
-  // 相鄰且 group.key 相同的欄位合併成「同一題」並排顯示（例：績效獎金的最低／最高）。
-  // 每個子欄位仍是獨立欄位（各自送出、驗證、草稿），子欄位標題用 subLabel；label 保留全名給錯誤提示用。
-  for (let i = 0; i < SCHEMA.length; i++) {
-    const item = SCHEMA[i];
-    if (item.section) {
-      flushSection();
-      currentSection = item;
-    } else if (item.group) {
-      const parts = [item];
-      while (SCHEMA[i + 1]?.group?.key === item.group.key) parts.push(SCHEMA[++i]);
-      const g = item.group;
-      sectionBuf.push(`
-        <div class="dform-field dform-group" data-group="${g.key}">
-          <span class="dform-label">${g.label}</span>
-          ${g.help ? `<div class="dform-help">${g.help}</div>` : ''}
-          <div class="dform-group-row">${parts.map(renderField).join('')}</div>
-        </div>`);
-    } else {
-      sectionBuf.push(renderField(item));
-    }
-  }
-  flushSection();
-
-  root.innerHTML = html;
+  // 表單頁建置時已預先寫好同一份 HTML（data-form-hash＝其雜湊，見 tools/lib/form-prerender.mjs），
+  // 一致就沿用、不重畫：欄位跟頁首一起出現，程式載完才接上互動；不一致（舊快取頁面＋新程式）才重畫
+  const html = buildFormHtml(SCHEMA);
+  if (root.dataset.formHash !== formHash(html)) root.innerHTML = html;
 
   // radio/checkbox 點 label 時讓對應 input 被選中（瀏覽器原生），
   // 同時：(a) 更新 .checked class 讓「卡片化」樣式生效；(b) 切換「其他」自填文字框

@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
   <!-- 軟鎖總開關（js/gate.js）：鎖定期非公開頁導向 coming-soon -->
-  <script src="./js/gate.js?v=1322d14bb8"></script>
-  <script src="./js/shell.js?v=1322d14bb8"></script>
+  <script src="./js/gate.js?v=2e0960a64c"></script>
+  <script src="./js/shell.js?v=2e0960a64c"></script>
 
   <!-- SEO -->
   <title>精神科職場資料分享 — 護理職場透明化運動</title>
@@ -42,28 +42,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=cb72904416" />
+  <link rel="stylesheet" href="css/styles.css?v=c717016009" />
 
-  <link rel="modulepreload" href="./js/components.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/config.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/contribution-gate.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/env.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/form-captcha.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/form-engine.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/form-institution-picker.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/form-psych.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/form-sections.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/fresh-data.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/hospital-shortname.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/icons.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/institution-name.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/moderation.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/pwa-prompt.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/scroll-hint.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/theme.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/toast.js?v=1322d14bb8" />
-  <link rel="modulepreload" href="./js/unlock.js?v=1322d14bb8" />
+  <link rel="modulepreload" href="./js/components.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/config.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/contribution-gate.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/env.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/form-captcha.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/form-engine.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/form-institution-picker.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/form-psych.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/form-render.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/form-sections.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/fresh-data.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/hospital-shortname.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/icons.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/institution-name.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/moderation.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/pwa-prompt.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/scroll-hint.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/theme.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/toast.js?v=2e0960a64c" />
+  <link rel="modulepreload" href="./js/unlock.js?v=2e0960a64c" />
 
   <!-- 強制清除舊版 cache -->
   <script>
@@ -110,7 +111,1443 @@
 
       <form id="dform" class="dform" novalidate>
         <p class="dform-required-note-top">標 <span class="dform-required">*</span> 為必填</p>
-        <div id="dform-fields"></div>
+        <div id="dform-fields" data-form-hash="asb6wo"><section class="dform-section"><h3 class="dform-section-title">機構基本資料</h3>
+    <div class="dform-field" data-name="location" data-required="1" data-type="select">
+      <label class="dform-label" id="lab-location" for="f-location">
+        工作地點（縣市）<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <select class="dform-input dform-select" id="f-location" name="location"
+              required aria-describedby="err-location">
+        <option value="">請選擇縣市</option>
+        <option value="台北市">台北市</option><option value="新北市">新北市</option><option value="基隆市">基隆市</option><option value="桃園市">桃園市</option><option value="新竹市">新竹市</option><option value="新竹縣">新竹縣</option><option value="苗栗縣">苗栗縣</option><option value="台中市">台中市</option><option value="彰化縣">彰化縣</option><option value="南投縣">南投縣</option><option value="雲林縣">雲林縣</option><option value="嘉義市">嘉義市</option><option value="嘉義縣">嘉義縣</option><option value="台南市">台南市</option><option value="高雄市">高雄市</option><option value="屏東縣">屏東縣</option><option value="宜蘭縣">宜蘭縣</option><option value="花蓮縣">花蓮縣</option><option value="台東縣">台東縣</option><option value="澎湖縣">澎湖縣</option><option value="金門縣">金門縣</option><option value="連江縣">連江縣</option>
+      </select>
+      <div class="dform-error-msg" id="err-location">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="institutionType" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-institutionType" >
+        機構類別<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-institutionType">
+        
+            <label class="dform-option" for="opt-institutionType-0">
+              <input type="radio" id="opt-institutionType-0" name="institutionType" value="醫學中心" />
+              <span>醫學中心</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-1">
+              <input type="radio" id="opt-institutionType-1" name="institutionType" value="區域醫院" />
+              <span>區域醫院</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-2">
+              <input type="radio" id="opt-institutionType-2" name="institutionType" value="地區醫院" />
+              <span>地區醫院</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-3">
+              <input type="radio" id="opt-institutionType-3" name="institutionType" value="診所" />
+              <span>診所</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-4">
+              <input type="radio" id="opt-institutionType-4" name="institutionType" value="護理之家" />
+              <span>護理之家</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-5">
+              <input type="radio" id="opt-institutionType-5" name="institutionType" value="長照機構" />
+              <span>長照機構</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-6">
+              <input type="radio" id="opt-institutionType-6" name="institutionType" value="居護所" />
+              <span>居護所</span>
+            </label>
+            <label class="dform-option" for="opt-institutionType-7">
+              <input type="radio" id="opt-institutionType-7" name="institutionType" value="其他" />
+              <span>其他</span>
+            </label>
+      </div>
+      
+        <input type="text" class="dform-other-input" id="other-institutionType"
+               data-other-for="institutionType" placeholder="請說明（選「其他」後在此自由填寫）" hidden />
+      
+      <div class="dform-error-msg" id="err-institutionType">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="institutionName" data-required="0" data-type="text">
+      <label class="dform-label" id="lab-institutionName" for="f-institutionName">
+        機構名稱
+      </label>
+      
+      <input class="dform-input" type="text" id="f-institutionName" name="institutionName"
+                     aria-describedby="err-institutionName" />
+      <div class="dform-error-msg" id="err-institutionName">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="unitName" data-required="0" data-type="text">
+      <label class="dform-label" id="lab-unitName" for="f-unitName">
+        單位名稱
+      </label>
+      <div class="dform-help">例：精神科急性病房、慢性病房、兒童青少年精神科病房、成癮治療病房、日間病房</div>
+      <input class="dform-input" type="text" id="f-unitName" name="unitName"
+                     aria-describedby="err-unitName" />
+      <div class="dform-error-msg" id="err-unitName">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="jobTitle" data-required="0" data-type="text">
+      <label class="dform-label" id="lab-jobTitle" for="f-jobTitle">
+        職稱
+      </label>
+      <div class="dform-help">例：N0、N1、N2、N3、專科護理師</div>
+      <input class="dform-input" type="text" id="f-jobTitle" name="jobTitle"
+                     aria-describedby="err-jobTitle" />
+      <div class="dform-error-msg" id="err-jobTitle">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">精神科單位資訊</h3>
+    <div class="dform-field" data-name="psychHospitalKind" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-psychHospitalKind" >
+        醫院屬性<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-psychHospitalKind">
+        
+            <label class="dform-option" for="opt-psychHospitalKind-0">
+              <input type="radio" id="opt-psychHospitalKind-0" name="psychHospitalKind" value="綜合醫院精神科" />
+              <span>綜合醫院精神科</span>
+            </label>
+            <label class="dform-option" for="opt-psychHospitalKind-1">
+              <input type="radio" id="opt-psychHospitalKind-1" name="psychHospitalKind" value="精神專科醫院" />
+              <span>精神專科醫院</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-psychHospitalKind">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="psychTeachingHospital" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-psychTeachingHospital" >
+        是否為教學醫院<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">教學醫院的護理人力配置標準較高</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-psychTeachingHospital">
+        
+            <label class="dform-option" for="opt-psychTeachingHospital-0">
+              <input type="radio" id="opt-psychTeachingHospital-0" name="psychTeachingHospital" value="是" />
+              <span>是</span>
+            </label>
+            <label class="dform-option" for="opt-psychTeachingHospital-1">
+              <input type="radio" id="opt-psychTeachingHospital-1" name="psychTeachingHospital" value="否" />
+              <span>否</span>
+            </label>
+            <label class="dform-option" for="opt-psychTeachingHospital-2">
+              <input type="radio" id="opt-psychTeachingHospital-2" name="psychTeachingHospital" value="不清楚" />
+              <span>不清楚</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-psychTeachingHospital">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="psychType" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-psychType" >
+        病房類型<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-psychType">
+        
+            <label class="dform-option" for="opt-psychType-0">
+              <input type="radio" id="opt-psychType-0" name="psychType" value="急性一般" />
+              <span>急性一般</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-1">
+              <input type="radio" id="opt-psychType-1" name="psychType" value="急性兒童青少年" />
+              <span>急性兒童青少年</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-2">
+              <input type="radio" id="opt-psychType-2" name="psychType" value="急性老年" />
+              <span>急性老年</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-3">
+              <input type="radio" id="opt-psychType-3" name="psychType" value="急性成癮" />
+              <span>急性成癮</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-4">
+              <input type="radio" id="opt-psychType-4" name="psychType" value="慢性" />
+              <span>慢性</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-5">
+              <input type="radio" id="opt-psychType-5" name="psychType" value="精神科加護" />
+              <span>精神科加護</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-6">
+              <input type="radio" id="opt-psychType-6" name="psychType" value="精神科急診" />
+              <span>精神科急診</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-7">
+              <input type="radio" id="opt-psychType-7" name="psychType" value="日間照護" />
+              <span>日間照護</span>
+            </label>
+            <label class="dform-option" for="opt-psychType-8">
+              <input type="radio" id="opt-psychType-8" name="psychType" value="其他" />
+              <span>其他</span>
+            </label>
+      </div>
+      
+        <input type="text" class="dform-other-input" id="other-psychType"
+               data-other-for="psychType" placeholder="請說明（選「其他」後在此自由填寫）" hidden />
+      
+      <div class="dform-error-msg" id="err-psychType">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">護病比配置</h3><div class="dform-section-intro"><strong>精神科護理人力設置標準</strong><br><br>
+重點：法規訂的是<strong>「病床數 : 總護理人力」</strong>的配置底線（例：精神急性一般病床每 3.5 床 1 人，教學醫院每 2.8 床），並非每班護病比。小夜、大夜實際一人照顧的病人數通常遠高於此。
+<details style="margin-top:12px;">
+  <summary style="cursor:pointer;color:var(--primary);font-weight:600;"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="ico-inline"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>點此查看完整法規條文</summary>
+  <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(0,0,0,0.1);">
+    <strong>《醫療機構設置標準》附表（三）精神科醫院設置標準表（護理人員）</strong><br>
+    ・精神急性一般病床：每 3.5 床 1 人以上（教學醫院每 2.8 床）<br>
+    ・精神慢性一般病床：每 15 床 1 人以上（教學醫院每 12 床）<br>
+    ・精神科日間照護單位：每 20 名服務量 1 人以上（教學醫院每 16 名）<br>
+    ・精神科加護病床：每 2 床 1 人以上（教學醫院每 1.6 床）<br>
+    （護理人員包括護理師及護士。）
+  </div>
+</details></div>
+    <div class="dform-field" data-name="dayShiftRatio" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-dayShiftRatio" >
+        白班・常態護病比<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">平常 1 名護理師照顧幾位病人（例：1:8 ＝ 1 名顧 8 位）</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-dayShiftRatio">
+        
+            <label class="dform-option" for="opt-dayShiftRatio-0">
+              <input type="radio" id="opt-dayShiftRatio-0" name="dayShiftRatio" value="1:6 以下" />
+              <span>1:6 以下</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-1">
+              <input type="radio" id="opt-dayShiftRatio-1" name="dayShiftRatio" value="1:7-8" />
+              <span>1:7-8</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-2">
+              <input type="radio" id="opt-dayShiftRatio-2" name="dayShiftRatio" value="1:9-10" />
+              <span>1:9-10</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-3">
+              <input type="radio" id="opt-dayShiftRatio-3" name="dayShiftRatio" value="1:11-12" />
+              <span>1:11-12</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-4">
+              <input type="radio" id="opt-dayShiftRatio-4" name="dayShiftRatio" value="1:13-15" />
+              <span>1:13-15</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-5">
+              <input type="radio" id="opt-dayShiftRatio-5" name="dayShiftRatio" value="1:16-17" />
+              <span>1:16-17</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-6">
+              <input type="radio" id="opt-dayShiftRatio-6" name="dayShiftRatio" value="1:18-19" />
+              <span>1:18-19</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-7">
+              <input type="radio" id="opt-dayShiftRatio-7" name="dayShiftRatio" value="1:20 以上" />
+              <span>1:20 以上</span>
+            </label>
+            <label class="dform-option" for="opt-dayShiftRatio-8">
+              <input type="radio" id="opt-dayShiftRatio-8" name="dayShiftRatio" value="無此班別" />
+              <span>無此班別</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-dayShiftRatio">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="dayPeakRatio" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-dayPeakRatio" >
+        白班・最忙時<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">尖峰／忙的時候最多會到幾位</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-dayPeakRatio">
+        
+            <label class="dform-option" for="opt-dayPeakRatio-0">
+              <input type="radio" id="opt-dayPeakRatio-0" name="dayPeakRatio" value="1:6 以下" />
+              <span>1:6 以下</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-1">
+              <input type="radio" id="opt-dayPeakRatio-1" name="dayPeakRatio" value="1:7-8" />
+              <span>1:7-8</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-2">
+              <input type="radio" id="opt-dayPeakRatio-2" name="dayPeakRatio" value="1:9-10" />
+              <span>1:9-10</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-3">
+              <input type="radio" id="opt-dayPeakRatio-3" name="dayPeakRatio" value="1:11-12" />
+              <span>1:11-12</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-4">
+              <input type="radio" id="opt-dayPeakRatio-4" name="dayPeakRatio" value="1:13-15" />
+              <span>1:13-15</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-5">
+              <input type="radio" id="opt-dayPeakRatio-5" name="dayPeakRatio" value="1:16-17" />
+              <span>1:16-17</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-6">
+              <input type="radio" id="opt-dayPeakRatio-6" name="dayPeakRatio" value="1:18-19" />
+              <span>1:18-19</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-7">
+              <input type="radio" id="opt-dayPeakRatio-7" name="dayPeakRatio" value="1:20 以上" />
+              <span>1:20 以上</span>
+            </label>
+            <label class="dform-option" for="opt-dayPeakRatio-8">
+              <input type="radio" id="opt-dayPeakRatio-8" name="dayPeakRatio" value="無此班別" />
+              <span>無此班別</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-dayPeakRatio">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="eveningShiftRatio" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-eveningShiftRatio" >
+        小夜・常態護病比<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-eveningShiftRatio">
+        
+            <label class="dform-option" for="opt-eveningShiftRatio-0">
+              <input type="radio" id="opt-eveningShiftRatio-0" name="eveningShiftRatio" value="1:6 以下" />
+              <span>1:6 以下</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-1">
+              <input type="radio" id="opt-eveningShiftRatio-1" name="eveningShiftRatio" value="1:7-8" />
+              <span>1:7-8</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-2">
+              <input type="radio" id="opt-eveningShiftRatio-2" name="eveningShiftRatio" value="1:9-10" />
+              <span>1:9-10</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-3">
+              <input type="radio" id="opt-eveningShiftRatio-3" name="eveningShiftRatio" value="1:11-12" />
+              <span>1:11-12</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-4">
+              <input type="radio" id="opt-eveningShiftRatio-4" name="eveningShiftRatio" value="1:13-15" />
+              <span>1:13-15</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-5">
+              <input type="radio" id="opt-eveningShiftRatio-5" name="eveningShiftRatio" value="1:16-17" />
+              <span>1:16-17</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-6">
+              <input type="radio" id="opt-eveningShiftRatio-6" name="eveningShiftRatio" value="1:18-19" />
+              <span>1:18-19</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-7">
+              <input type="radio" id="opt-eveningShiftRatio-7" name="eveningShiftRatio" value="1:20 以上" />
+              <span>1:20 以上</span>
+            </label>
+            <label class="dform-option" for="opt-eveningShiftRatio-8">
+              <input type="radio" id="opt-eveningShiftRatio-8" name="eveningShiftRatio" value="無此班別" />
+              <span>無此班別</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-eveningShiftRatio">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="eveningPeakRatio" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-eveningPeakRatio" >
+        小夜・最忙時<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-eveningPeakRatio">
+        
+            <label class="dform-option" for="opt-eveningPeakRatio-0">
+              <input type="radio" id="opt-eveningPeakRatio-0" name="eveningPeakRatio" value="1:6 以下" />
+              <span>1:6 以下</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-1">
+              <input type="radio" id="opt-eveningPeakRatio-1" name="eveningPeakRatio" value="1:7-8" />
+              <span>1:7-8</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-2">
+              <input type="radio" id="opt-eveningPeakRatio-2" name="eveningPeakRatio" value="1:9-10" />
+              <span>1:9-10</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-3">
+              <input type="radio" id="opt-eveningPeakRatio-3" name="eveningPeakRatio" value="1:11-12" />
+              <span>1:11-12</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-4">
+              <input type="radio" id="opt-eveningPeakRatio-4" name="eveningPeakRatio" value="1:13-15" />
+              <span>1:13-15</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-5">
+              <input type="radio" id="opt-eveningPeakRatio-5" name="eveningPeakRatio" value="1:16-17" />
+              <span>1:16-17</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-6">
+              <input type="radio" id="opt-eveningPeakRatio-6" name="eveningPeakRatio" value="1:18-19" />
+              <span>1:18-19</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-7">
+              <input type="radio" id="opt-eveningPeakRatio-7" name="eveningPeakRatio" value="1:20 以上" />
+              <span>1:20 以上</span>
+            </label>
+            <label class="dform-option" for="opt-eveningPeakRatio-8">
+              <input type="radio" id="opt-eveningPeakRatio-8" name="eveningPeakRatio" value="無此班別" />
+              <span>無此班別</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-eveningPeakRatio">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="nightShiftRatio" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-nightShiftRatio" >
+        大夜・常態護病比<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-nightShiftRatio">
+        
+            <label class="dform-option" for="opt-nightShiftRatio-0">
+              <input type="radio" id="opt-nightShiftRatio-0" name="nightShiftRatio" value="1:6 以下" />
+              <span>1:6 以下</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-1">
+              <input type="radio" id="opt-nightShiftRatio-1" name="nightShiftRatio" value="1:7-8" />
+              <span>1:7-8</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-2">
+              <input type="radio" id="opt-nightShiftRatio-2" name="nightShiftRatio" value="1:9-10" />
+              <span>1:9-10</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-3">
+              <input type="radio" id="opt-nightShiftRatio-3" name="nightShiftRatio" value="1:11-12" />
+              <span>1:11-12</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-4">
+              <input type="radio" id="opt-nightShiftRatio-4" name="nightShiftRatio" value="1:13-15" />
+              <span>1:13-15</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-5">
+              <input type="radio" id="opt-nightShiftRatio-5" name="nightShiftRatio" value="1:16-17" />
+              <span>1:16-17</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-6">
+              <input type="radio" id="opt-nightShiftRatio-6" name="nightShiftRatio" value="1:18-19" />
+              <span>1:18-19</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-7">
+              <input type="radio" id="opt-nightShiftRatio-7" name="nightShiftRatio" value="1:20 以上" />
+              <span>1:20 以上</span>
+            </label>
+            <label class="dform-option" for="opt-nightShiftRatio-8">
+              <input type="radio" id="opt-nightShiftRatio-8" name="nightShiftRatio" value="無此班別" />
+              <span>無此班別</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-nightShiftRatio">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="nightPeakRatio" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-nightPeakRatio" >
+        大夜・最忙時<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-nightPeakRatio">
+        
+            <label class="dform-option" for="opt-nightPeakRatio-0">
+              <input type="radio" id="opt-nightPeakRatio-0" name="nightPeakRatio" value="1:6 以下" />
+              <span>1:6 以下</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-1">
+              <input type="radio" id="opt-nightPeakRatio-1" name="nightPeakRatio" value="1:7-8" />
+              <span>1:7-8</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-2">
+              <input type="radio" id="opt-nightPeakRatio-2" name="nightPeakRatio" value="1:9-10" />
+              <span>1:9-10</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-3">
+              <input type="radio" id="opt-nightPeakRatio-3" name="nightPeakRatio" value="1:11-12" />
+              <span>1:11-12</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-4">
+              <input type="radio" id="opt-nightPeakRatio-4" name="nightPeakRatio" value="1:13-15" />
+              <span>1:13-15</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-5">
+              <input type="radio" id="opt-nightPeakRatio-5" name="nightPeakRatio" value="1:16-17" />
+              <span>1:16-17</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-6">
+              <input type="radio" id="opt-nightPeakRatio-6" name="nightPeakRatio" value="1:18-19" />
+              <span>1:18-19</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-7">
+              <input type="radio" id="opt-nightPeakRatio-7" name="nightPeakRatio" value="1:20 以上" />
+              <span>1:20 以上</span>
+            </label>
+            <label class="dform-option" for="opt-nightPeakRatio-8">
+              <input type="radio" id="opt-nightPeakRatio-8" name="nightPeakRatio" value="無此班別" />
+              <span>無此班別</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-nightPeakRatio">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">輪班別與津貼</h3><div class="dform-section-intro">「包班」指固定承包該班別、不輪回白班者；「非包班」為一般三班輪值。<br>下方津貼<strong>只填醫院自己發的，不含衛福部津貼</strong>；若無此制度或不適用，請填「無」。</div>
+    <div class="dform-field" data-name="shiftSystem" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-shiftSystem" >
+        班別<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-shiftSystem">
+        
+            <label class="dform-option" for="opt-shiftSystem-0">
+              <input type="radio" id="opt-shiftSystem-0" name="shiftSystem" value="三班制" />
+              <span>三班制</span>
+            </label>
+            <label class="dform-option" for="opt-shiftSystem-1">
+              <input type="radio" id="opt-shiftSystem-1" name="shiftSystem" value="兩班制" />
+              <span>兩班制</span>
+            </label>
+            <label class="dform-option" for="opt-shiftSystem-2">
+              <input type="radio" id="opt-shiftSystem-2" name="shiftSystem" value="混合制" />
+              <span>混合制</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-shiftSystem">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="eveningAllowanceNonPack" data-required="1" data-type="text">
+      <label class="dform-label" id="lab-eveningAllowanceNonPack" for="f-eveningAllowanceNonPack">
+        小夜班津貼/班（非包班）<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">每班津貼金額（元），不含衛福部津貼；無則填「無」</div>
+      <input class="dform-input" type="text" id="f-eveningAllowanceNonPack" name="eveningAllowanceNonPack"
+                    required aria-describedby="err-eveningAllowanceNonPack" />
+      <div class="dform-error-msg" id="err-eveningAllowanceNonPack">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="eveningAllowancePack" data-required="1" data-type="text">
+      <label class="dform-label" id="lab-eveningAllowancePack" for="f-eveningAllowancePack">
+        小夜班津貼/班（包班）<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">每班津貼金額（元），不含衛福部津貼；無則填「無」</div>
+      <input class="dform-input" type="text" id="f-eveningAllowancePack" name="eveningAllowancePack"
+                    required aria-describedby="err-eveningAllowancePack" />
+      <div class="dform-error-msg" id="err-eveningAllowancePack">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="nightAllowanceNonPack" data-required="1" data-type="text">
+      <label class="dform-label" id="lab-nightAllowanceNonPack" for="f-nightAllowanceNonPack">
+        大夜班津貼/班（非包班）<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">每班津貼金額（元），不含衛福部津貼；無則填「無」</div>
+      <input class="dform-input" type="text" id="f-nightAllowanceNonPack" name="nightAllowanceNonPack"
+                    required aria-describedby="err-nightAllowanceNonPack" />
+      <div class="dform-error-msg" id="err-nightAllowanceNonPack">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="nightAllowancePack" data-required="1" data-type="text">
+      <label class="dform-label" id="lab-nightAllowancePack" for="f-nightAllowancePack">
+        大夜班津貼/班（包班）<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">每班津貼金額（元），不含衛福部津貼；無則填「無」</div>
+      <input class="dform-input" type="text" id="f-nightAllowancePack" name="nightAllowancePack"
+                    required aria-describedby="err-nightAllowancePack" />
+      <div class="dform-error-msg" id="err-nightAllowancePack">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="hasOnCall" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-hasOnCall" >
+        是否有 on call 班<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-hasOnCall">
+        
+            <label class="dform-option" for="opt-hasOnCall-0">
+              <input type="radio" id="opt-hasOnCall-0" name="hasOnCall" value="是" />
+              <span>是</span>
+            </label>
+            <label class="dform-option" for="opt-hasOnCall-1">
+              <input type="radio" id="opt-hasOnCall-1" name="hasOnCall" value="否" />
+              <span>否</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-hasOnCall">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="onCallPattern" data-required="0" data-type="textarea" hidden>
+      <label class="dform-label" id="lab-onCallPattern" for="f-onCallPattern">
+        on call 樣態
+      </label>
+      <div class="dform-help">例：多久輪一次、需待命的時段、被叫回的頻率、有無 on call 費或補休</div>
+      <textarea class="dform-textarea" id="f-onCallPattern" name="onCallPattern"
+                    rows="3" maxlength="150" 
+                    aria-describedby="err-onCallPattern"></textarea>
+                 <div class="dform-charcount" data-for="onCallPattern" data-max="150">0 / 150</div>
+      <div class="dform-error-msg" id="err-onCallPattern">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="psychHazardPay" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-psychHazardPay" >
+        是否有精神科危險／特殊加給
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-psychHazardPay">
+        
+            <label class="dform-option" for="opt-psychHazardPay-0">
+              <input type="radio" id="opt-psychHazardPay-0" name="psychHazardPay" value="有" />
+              <span>有</span>
+            </label>
+            <label class="dform-option" for="opt-psychHazardPay-1">
+              <input type="radio" id="opt-psychHazardPay-1" name="psychHazardPay" value="無" />
+              <span>無</span>
+            </label>
+            <label class="dform-option" for="opt-psychHazardPay-2">
+              <input type="radio" id="opt-psychHazardPay-2" name="psychHazardPay" value="不清楚" />
+              <span>不清楚</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-psychHazardPay">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">人力與支援</h3>
+    <div class="dform-field" data-name="nonNursingHelp" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-nonNursingHelp" >
+        單位有無非護理人力（護佐、照服員、病房助理）可以協助照護工作？
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-nonNursingHelp">
+        
+            <label class="dform-option" for="opt-nonNursingHelp-0">
+              <input type="radio" id="opt-nonNursingHelp-0" name="nonNursingHelp" value="有" />
+              <span>有</span>
+            </label>
+            <label class="dform-option" for="opt-nonNursingHelp-1">
+              <input type="radio" id="opt-nonNursingHelp-1" name="nonNursingHelp" value="無" />
+              <span>無</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-nonNursingHelp">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="nonNursingHelpShifts" data-required="1" data-type="checkbox" hidden>
+      <label class="dform-label" id="lab-nonNursingHelpShifts" >
+        哪些班別有非護理人力協助<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">可複選</div>
+      
+      <div class="dform-options" role="group" aria-labelledby="lab-nonNursingHelpShifts">
+        
+            <label class="dform-option" for="opt-nonNursingHelpShifts-0">
+              <input type="checkbox" id="opt-nonNursingHelpShifts-0" name="nonNursingHelpShifts" value="白班（D）" />
+              <span>白班（D）</span>
+            </label>
+            <label class="dform-option" for="opt-nonNursingHelpShifts-1">
+              <input type="checkbox" id="opt-nonNursingHelpShifts-1" name="nonNursingHelpShifts" value="小夜（E）" />
+              <span>小夜（E）</span>
+            </label>
+            <label class="dform-option" for="opt-nonNursingHelpShifts-2">
+              <input type="checkbox" id="opt-nonNursingHelpShifts-2" name="nonNursingHelpShifts" value="大夜（N）" />
+              <span>大夜（N）</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-nonNursingHelpShifts">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="newbieIndependence" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-newbieIndependence" >
+        新人多久開始獨立照護
+      </label>
+      <div class="dform-help">從到職到不需學姊帶、自己分床的時間</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-newbieIndependence">
+        
+            <label class="dform-option" for="opt-newbieIndependence-0">
+              <input type="radio" id="opt-newbieIndependence-0" name="newbieIndependence" value="1 個月內" />
+              <span>1 個月內</span>
+            </label>
+            <label class="dform-option" for="opt-newbieIndependence-1">
+              <input type="radio" id="opt-newbieIndependence-1" name="newbieIndependence" value="1-2 個月" />
+              <span>1-2 個月</span>
+            </label>
+            <label class="dform-option" for="opt-newbieIndependence-2">
+              <input type="radio" id="opt-newbieIndependence-2" name="newbieIndependence" value="2-3 個月" />
+              <span>2-3 個月</span>
+            </label>
+            <label class="dform-option" for="opt-newbieIndependence-3">
+              <input type="radio" id="opt-newbieIndependence-3" name="newbieIndependence" value="3 個月以上" />
+              <span>3 個月以上</span>
+            </label>
+            <label class="dform-option" for="opt-newbieIndependence-4">
+              <input type="radio" id="opt-newbieIndependence-4" name="newbieIndependence" value="不一定" />
+              <span>不一定</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-newbieIndependence">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="newbieNightShift" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-newbieNightShift" >
+        新人多久開始上夜班
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-newbieNightShift">
+        
+            <label class="dform-option" for="opt-newbieNightShift-0">
+              <input type="radio" id="opt-newbieNightShift-0" name="newbieNightShift" value="到職 3 個月內" />
+              <span>到職 3 個月內</span>
+            </label>
+            <label class="dform-option" for="opt-newbieNightShift-1">
+              <input type="radio" id="opt-newbieNightShift-1" name="newbieNightShift" value="3-6 個月" />
+              <span>3-6 個月</span>
+            </label>
+            <label class="dform-option" for="opt-newbieNightShift-2">
+              <input type="radio" id="opt-newbieNightShift-2" name="newbieNightShift" value="6-12 個月" />
+              <span>6-12 個月</span>
+            </label>
+            <label class="dform-option" for="opt-newbieNightShift-3">
+              <input type="radio" id="opt-newbieNightShift-3" name="newbieNightShift" value="1 年以上" />
+              <span>1 年以上</span>
+            </label>
+            <label class="dform-option" for="opt-newbieNightShift-4">
+              <input type="radio" id="opt-newbieNightShift-4" name="newbieNightShift" value="不排夜班" />
+              <span>不排夜班</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-newbieNightShift">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">勞動強度</h3><div class="dform-section-intro">寫紀錄、交班、行政工作都算加班。</div>
+    <div class="dform-field" data-name="weeklyHours" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-weeklyHours" >
+        平均每週工時<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">包含提早到與延後下班的時間</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-weeklyHours">
+        
+            <label class="dform-option" for="opt-weeklyHours-0">
+              <input type="radio" id="opt-weeklyHours-0" name="weeklyHours" value="35-40" />
+              <span>35-40</span>
+            </label>
+            <label class="dform-option" for="opt-weeklyHours-1">
+              <input type="radio" id="opt-weeklyHours-1" name="weeklyHours" value="40-45" />
+              <span>40-45</span>
+            </label>
+            <label class="dform-option" for="opt-weeklyHours-2">
+              <input type="radio" id="opt-weeklyHours-2" name="weeklyHours" value="45-50" />
+              <span>45-50</span>
+            </label>
+            <label class="dform-option" for="opt-weeklyHours-3">
+              <input type="radio" id="opt-weeklyHours-3" name="weeklyHours" value="50-55" />
+              <span>50-55</span>
+            </label>
+            <label class="dform-option" for="opt-weeklyHours-4">
+              <input type="radio" id="opt-weeklyHours-4" name="weeklyHours" value="55-60" />
+              <span>55-60</span>
+            </label>
+            <label class="dform-option" for="opt-weeklyHours-5">
+              <input type="radio" id="opt-weeklyHours-5" name="weeklyHours" value="60+" />
+              <span>60+</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-weeklyHours">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="overtimePolicy" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-overtimePolicy" >
+        加班費合規<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-overtimePolicy">
+        
+            <label class="dform-option" for="opt-overtimePolicy-0">
+              <input type="radio" id="opt-overtimePolicy-0" name="overtimePolicy" value="一律給" />
+              <span>一律給</span>
+            </label>
+            <label class="dform-option" for="opt-overtimePolicy-1">
+              <input type="radio" id="opt-overtimePolicy-1" name="overtimePolicy" value="合理範圍給" />
+              <span>合理範圍給</span>
+            </label>
+            <label class="dform-option" for="opt-overtimePolicy-2">
+              <input type="radio" id="opt-overtimePolicy-2" name="overtimePolicy" value="主管判斷" />
+              <span>主管判斷</span>
+            </label>
+            <label class="dform-option" for="opt-overtimePolicy-3">
+              <input type="radio" id="opt-overtimePolicy-3" name="overtimePolicy" value="一律不給" />
+              <span>一律不給</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-overtimePolicy">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="earlyArrival" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-earlyArrival" >
+        每天要提早多久到單位<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-earlyArrival">
+        
+            <label class="dform-option" for="opt-earlyArrival-0">
+              <input type="radio" id="opt-earlyArrival-0" name="earlyArrival" value="基本不用" />
+              <span>基本不用</span>
+            </label>
+            <label class="dform-option" for="opt-earlyArrival-1">
+              <input type="radio" id="opt-earlyArrival-1" name="earlyArrival" value="15 分鐘" />
+              <span>15 分鐘</span>
+            </label>
+            <label class="dform-option" for="opt-earlyArrival-2">
+              <input type="radio" id="opt-earlyArrival-2" name="earlyArrival" value="30 分鐘" />
+              <span>30 分鐘</span>
+            </label>
+            <label class="dform-option" for="opt-earlyArrival-3">
+              <input type="radio" id="opt-earlyArrival-3" name="earlyArrival" value="60 分鐘" />
+              <span>60 分鐘</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-earlyArrival">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="lateLeave" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-lateLeave" >
+        每天平均延遲多久下班<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-lateLeave">
+        
+            <label class="dform-option" for="opt-lateLeave-0">
+              <input type="radio" id="opt-lateLeave-0" name="lateLeave" value="基本不用" />
+              <span>基本不用</span>
+            </label>
+            <label class="dform-option" for="opt-lateLeave-1">
+              <input type="radio" id="opt-lateLeave-1" name="lateLeave" value="30 分鐘" />
+              <span>30 分鐘</span>
+            </label>
+            <label class="dform-option" for="opt-lateLeave-2">
+              <input type="radio" id="opt-lateLeave-2" name="lateLeave" value="60 分鐘" />
+              <span>60 分鐘</span>
+            </label>
+            <label class="dform-option" for="opt-lateLeave-3">
+              <input type="radio" id="opt-lateLeave-3" name="lateLeave" value="90 分鐘" />
+              <span>90 分鐘</span>
+            </label>
+            <label class="dform-option" for="opt-lateLeave-4">
+              <input type="radio" id="opt-lateLeave-4" name="lateLeave" value="120 分鐘以上" />
+              <span>120 分鐘以上</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-lateLeave">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="mealBreak" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-mealBreak" >
+        通常可以吃飯嗎<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-mealBreak">
+        
+            <label class="dform-option" for="opt-mealBreak-0">
+              <input type="radio" id="opt-mealBreak-0" name="mealBreak" value="通常可以" />
+              <span>通常可以</span>
+            </label>
+            <label class="dform-option" for="opt-mealBreak-1">
+              <input type="radio" id="opt-mealBreak-1" name="mealBreak" value="不一定" />
+              <span>不一定</span>
+            </label>
+            <label class="dform-option" for="opt-mealBreak-2">
+              <input type="radio" id="opt-mealBreak-2" name="mealBreak" value="通常不行" />
+              <span>通常不行</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-mealBreak">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="leaveRequestDays" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-leaveRequestDays" >
+        一個月預假可以幾天
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-leaveRequestDays">
+        
+            <label class="dform-option" for="opt-leaveRequestDays-0">
+              <input type="radio" id="opt-leaveRequestDays-0" name="leaveRequestDays" value="3 天內" />
+              <span>3 天內</span>
+            </label>
+            <label class="dform-option" for="opt-leaveRequestDays-1">
+              <input type="radio" id="opt-leaveRequestDays-1" name="leaveRequestDays" value="4-5 天" />
+              <span>4-5 天</span>
+            </label>
+            <label class="dform-option" for="opt-leaveRequestDays-2">
+              <input type="radio" id="opt-leaveRequestDays-2" name="leaveRequestDays" value="6 天以上" />
+              <span>6 天以上</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-leaveRequestDays">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="rosterNotice" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-rosterNotice" >
+        多久前出班表
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-rosterNotice">
+        
+            <label class="dform-option" for="opt-rosterNotice-0">
+              <input type="radio" id="opt-rosterNotice-0" name="rosterNotice" value="兩週前" />
+              <span>兩週前</span>
+            </label>
+            <label class="dform-option" for="opt-rosterNotice-1">
+              <input type="radio" id="opt-rosterNotice-1" name="rosterNotice" value="一週前" />
+              <span>一週前</span>
+            </label>
+            <label class="dform-option" for="opt-rosterNotice-2">
+              <input type="radio" id="opt-rosterNotice-2" name="rosterNotice" value="快到才出" />
+              <span>快到才出</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-rosterNotice">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="rosterChange" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-rosterChange" >
+        會不會批班、刪人、換休
+      </label>
+      <div class="dform-help">批班＝人力或病人少時臨時叫你提早下班或放假</div>
+      
+      <div class="dform-options dform-options--list" role="radiogroup" aria-labelledby="lab-rosterChange">
+        
+            <label class="dform-option" for="opt-rosterChange-0">
+              <input type="radio" id="opt-rosterChange-0" name="rosterChange" value="不會" />
+              <span>不會</span>
+            </label>
+            <label class="dform-option" for="opt-rosterChange-1">
+              <input type="radio" id="opt-rosterChange-1" name="rosterChange" value="會，但詢問意願" />
+              <span>會，但詢問意願</span>
+            </label>
+            <label class="dform-option" for="opt-rosterChange-2">
+              <input type="radio" id="opt-rosterChange-2" name="rosterChange" value="會，但不詢問意見" />
+              <span>會，但不詢問意見</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-rosterChange">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="adminBurden" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-adminBurden" >
+        臨床行政業務負擔
+      </label>
+      <div class="dform-help">評鑑資料、表單、會議等非直接照護業務</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-adminBurden">
+        
+            <label class="dform-option" for="opt-adminBurden-0">
+              <input type="radio" id="opt-adminBurden-0" name="adminBurden" value="1" />
+              <span>1（很輕）</span>
+            </label>
+            <label class="dform-option" for="opt-adminBurden-1">
+              <input type="radio" id="opt-adminBurden-1" name="adminBurden" value="2" />
+              <span>2</span>
+            </label>
+            <label class="dform-option" for="opt-adminBurden-2">
+              <input type="radio" id="opt-adminBurden-2" name="adminBurden" value="3" />
+              <span>3</span>
+            </label>
+            <label class="dform-option" for="opt-adminBurden-3">
+              <input type="radio" id="opt-adminBurden-3" name="adminBurden" value="4" />
+              <span>4</span>
+            </label>
+            <label class="dform-option" for="opt-adminBurden-4">
+              <input type="radio" id="opt-adminBurden-4" name="adminBurden" value="5" />
+              <span>5（非常重）</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-adminBurden">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">共病照護</h3><div class="dform-section-intro">病人合併內外科問題時的照護負擔與後送資源。</div>
+    <div class="dform-field" data-name="medicalComorbidity" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-medicalComorbidity" >
+        收治合併內外科疾病病人的頻率
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-medicalComorbidity">
+        
+            <label class="dform-option" for="opt-medicalComorbidity-0">
+              <input type="radio" id="opt-medicalComorbidity-0" name="medicalComorbidity" value="總是" />
+              <span>總是</span>
+            </label>
+            <label class="dform-option" for="opt-medicalComorbidity-1">
+              <input type="radio" id="opt-medicalComorbidity-1" name="medicalComorbidity" value="經常" />
+              <span>經常</span>
+            </label>
+            <label class="dform-option" for="opt-medicalComorbidity-2">
+              <input type="radio" id="opt-medicalComorbidity-2" name="medicalComorbidity" value="偶爾" />
+              <span>偶爾</span>
+            </label>
+            <label class="dform-option" for="opt-medicalComorbidity-3">
+              <input type="radio" id="opt-medicalComorbidity-3" name="medicalComorbidity" value="很少" />
+              <span>很少</span>
+            </label>
+            <label class="dform-option" for="opt-medicalComorbidity-4">
+              <input type="radio" id="opt-medicalComorbidity-4" name="medicalComorbidity" value="幾乎沒有" />
+              <span>幾乎沒有</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-medicalComorbidity">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="tubeCare" data-required="0" data-type="checkbox">
+      <label class="dform-label" id="lab-tubeCare" >
+        有照護下列管路的病人
+      </label>
+      <div class="dform-help">可複選；皆無則不勾</div>
+      
+      <div class="dform-options" role="group" aria-labelledby="lab-tubeCare">
+        
+            <label class="dform-option" for="opt-tubeCare-0">
+              <input type="checkbox" id="opt-tubeCare-0" name="tubeCare" value="鼻胃管" />
+              <span>鼻胃管</span>
+            </label>
+            <label class="dform-option" for="opt-tubeCare-1">
+              <input type="checkbox" id="opt-tubeCare-1" name="tubeCare" value="導尿管" />
+              <span>導尿管</span>
+            </label>
+            <label class="dform-option" for="opt-tubeCare-2">
+              <input type="checkbox" id="opt-tubeCare-2" name="tubeCare" value="氣切管" />
+              <span>氣切管</span>
+            </label>
+            <label class="dform-option" for="opt-tubeCare-3">
+              <input type="checkbox" id="opt-tubeCare-3" name="tubeCare" value="其他" />
+              <span>其他</span>
+            </label>
+      </div>
+      
+        <input type="text" class="dform-other-input" id="other-tubeCare"
+               data-other-for="tubeCare" placeholder="請說明（選「其他」後在此自由填寫）" hidden />
+      
+      <div class="dform-error-msg" id="err-tubeCare">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="medicalPhysician" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-medicalPhysician" >
+        內外科醫師支援
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-medicalPhysician">
+        
+            <label class="dform-option" for="opt-medicalPhysician-0">
+              <input type="radio" id="opt-medicalPhysician-0" name="medicalPhysician" value="院內有內外科醫師" />
+              <span>院內有內外科醫師</span>
+            </label>
+            <label class="dform-option" for="opt-medicalPhysician-1">
+              <input type="radio" id="opt-medicalPhysician-1" name="medicalPhysician" value="定期駐診" />
+              <span>定期駐診</span>
+            </label>
+            <label class="dform-option" for="opt-medicalPhysician-2">
+              <input type="radio" id="opt-medicalPhysician-2" name="medicalPhysician" value="僅能會診／轉外院" />
+              <span>僅能會診／轉外院</span>
+            </label>
+            <label class="dform-option" for="opt-medicalPhysician-3">
+              <input type="radio" id="opt-medicalPhysician-3" name="medicalPhysician" value="無" />
+              <span>無</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-medicalPhysician">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="transferDifficulty" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-transferDifficulty" >
+        病人後送困難度
+      </label>
+      <div class="dform-help">病人生理狀況惡化、病房無法照顧時，轉送內外科或他院的難易程度</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-transferDifficulty">
+        
+            <label class="dform-option" for="opt-transferDifficulty-0">
+              <input type="radio" id="opt-transferDifficulty-0" name="transferDifficulty" value="1" />
+              <span>1（很容易）</span>
+            </label>
+            <label class="dform-option" for="opt-transferDifficulty-1">
+              <input type="radio" id="opt-transferDifficulty-1" name="transferDifficulty" value="2" />
+              <span>2</span>
+            </label>
+            <label class="dform-option" for="opt-transferDifficulty-2">
+              <input type="radio" id="opt-transferDifficulty-2" name="transferDifficulty" value="3" />
+              <span>3</span>
+            </label>
+            <label class="dform-option" for="opt-transferDifficulty-3">
+              <input type="radio" id="opt-transferDifficulty-3" name="transferDifficulty" value="4" />
+              <span>4</span>
+            </label>
+            <label class="dform-option" for="opt-transferDifficulty-4">
+              <input type="radio" id="opt-transferDifficulty-4" name="transferDifficulty" value="5" />
+              <span>5（非常困難）</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-transferDifficulty">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">職場安全</h3><div class="dform-section-intro">處理自傷、暴力、逃跑等事件時，自身安全是否受保障，以及事後團隊與醫院的支持。</div>
+    <div class="dform-field" data-name="violenceFreq" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-violenceFreq" >
+        過去一個月遇到病人暴力（含言語）的頻率<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-violenceFreq">
+        
+            <label class="dform-option" for="opt-violenceFreq-0">
+              <input type="radio" id="opt-violenceFreq-0" name="violenceFreq" value="完全沒有" />
+              <span>完全沒有</span>
+            </label>
+            <label class="dform-option" for="opt-violenceFreq-1">
+              <input type="radio" id="opt-violenceFreq-1" name="violenceFreq" value="1-5 次" />
+              <span>1-5 次</span>
+            </label>
+            <label class="dform-option" for="opt-violenceFreq-2">
+              <input type="radio" id="opt-violenceFreq-2" name="violenceFreq" value="6-10 次" />
+              <span>6-10 次</span>
+            </label>
+            <label class="dform-option" for="opt-violenceFreq-3">
+              <input type="radio" id="opt-violenceFreq-3" name="violenceFreq" value="11-20 次" />
+              <span>11-20 次</span>
+            </label>
+            <label class="dform-option" for="opt-violenceFreq-4">
+              <input type="radio" id="opt-violenceFreq-4" name="violenceFreq" value="幾乎每天" />
+              <span>幾乎每天</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-violenceFreq">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="incidentFreq" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-incidentFreq" >
+        過去一個月病房發生自傷／自殺／逃跑事件
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-incidentFreq">
+        
+            <label class="dform-option" for="opt-incidentFreq-0">
+              <input type="radio" id="opt-incidentFreq-0" name="incidentFreq" value="無" />
+              <span>無</span>
+            </label>
+            <label class="dform-option" for="opt-incidentFreq-1">
+              <input type="radio" id="opt-incidentFreq-1" name="incidentFreq" value="1-2 次" />
+              <span>1-2 次</span>
+            </label>
+            <label class="dform-option" for="opt-incidentFreq-2">
+              <input type="radio" id="opt-incidentFreq-2" name="incidentFreq" value="3-5 次" />
+              <span>3-5 次</span>
+            </label>
+            <label class="dform-option" for="opt-incidentFreq-3">
+              <input type="radio" id="opt-incidentFreq-3" name="incidentFreq" value="6 次以上" />
+              <span>6 次以上</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-incidentFreq">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="securitySupport" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-securitySupport" >
+        約束隔離時是否有防護班／警衛協助
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-securitySupport">
+        
+            <label class="dform-option" for="opt-securitySupport-0">
+              <input type="radio" id="opt-securitySupport-0" name="securitySupport" value="有，隨叫隨到" />
+              <span>有，隨叫隨到</span>
+            </label>
+            <label class="dform-option" for="opt-securitySupport-1">
+              <input type="radio" id="opt-securitySupport-1" name="securitySupport" value="有，但常需等待" />
+              <span>有，但常需等待</span>
+            </label>
+            <label class="dform-option" for="opt-securitySupport-2">
+              <input type="radio" id="opt-securitySupport-2" name="securitySupport" value="無，靠護理人員自己" />
+              <span>無，靠護理人員自己</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-securitySupport">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="postIncidentSupport" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-postIncidentSupport" >
+        暴力事件後，醫院給的支持
+      </label>
+      <div class="dform-help">選最接近你單位實際狀況的一項</div>
+      
+      <div class="dform-options dform-options--list" role="radiogroup" aria-labelledby="lab-postIncidentSupport">
+        
+            <label class="dform-option" for="opt-postIncidentSupport-0">
+              <input type="radio" id="opt-postIncidentSupport-0" name="postIncidentSupport" value="非常完善" />
+              <span class="dform-option-title">非常完善</span><span class="dform-option-desc">立即關懷，並有實質補償、主動檢討流程</span>
+            </label>
+            <label class="dform-option" for="opt-postIncidentSupport-1">
+              <input type="radio" id="opt-postIncidentSupport-1" name="postIncidentSupport" value="良好" />
+              <span class="dform-option-title">良好</span><span class="dform-option-desc">主管及院方及時關心、提供協助</span>
+            </label>
+            <label class="dform-option" for="opt-postIncidentSupport-2">
+              <input type="radio" id="opt-postIncidentSupport-2" name="postIncidentSupport" value="普通" />
+              <span class="dform-option-title">普通</span><span class="dform-option-desc">照流程通報，主管口頭關心，沒有實質資源</span>
+            </label>
+            <label class="dform-option" for="opt-postIncidentSupport-3">
+              <input type="radio" id="opt-postIncidentSupport-3" name="postIncidentSupport" value="不太足夠" />
+              <span class="dform-option-title">不太足夠</span><span class="dform-option-desc">只有例行通報，沒有心理關懷或改善行動</span>
+            </label>
+            <label class="dform-option" for="opt-postIncidentSupport-4">
+              <input type="radio" id="opt-postIncidentSupport-4" name="postIncidentSupport" value="非常不足" />
+              <span class="dform-option-title">非常不足</span><span class="dform-option-desc">缺乏關懷，甚至檢討護理人員、要自己承擔</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-postIncidentSupport">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">硬體環境</h3>
+    <div class="dform-field" data-name="protectionRoomCount" data-required="0" data-type="radio">
+      <label class="dform-label" id="lab-protectionRoomCount" >
+        保護室（可約束隔離空間）數量
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-protectionRoomCount">
+        
+            <label class="dform-option" for="opt-protectionRoomCount-0">
+              <input type="radio" id="opt-protectionRoomCount-0" name="protectionRoomCount" value="0" />
+              <span>0</span>
+            </label>
+            <label class="dform-option" for="opt-protectionRoomCount-1">
+              <input type="radio" id="opt-protectionRoomCount-1" name="protectionRoomCount" value="1" />
+              <span>1</span>
+            </label>
+            <label class="dform-option" for="opt-protectionRoomCount-2">
+              <input type="radio" id="opt-protectionRoomCount-2" name="protectionRoomCount" value="2" />
+              <span>2</span>
+            </label>
+            <label class="dform-option" for="opt-protectionRoomCount-3">
+              <input type="radio" id="opt-protectionRoomCount-3" name="protectionRoomCount" value="3 間以上" />
+              <span>3 間以上</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-protectionRoomCount">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">薪資與年資</h3>
+    <div class="dform-field" data-name="yearsCurrent" data-required="0" data-type="number">
+      <label class="dform-label" id="lab-yearsCurrent" for="f-yearsCurrent">
+        現職年資（年）
+      </label>
+      
+      <div class="dform-num-wrap has-unit">
+                   <input class="dform-input" type="number" id="f-yearsCurrent" name="yearsCurrent"
+                    inputmode="numeric" min="0" max="50" step="1"
+                     aria-describedby="err-yearsCurrent hint-yearsCurrent" />
+                   <span class="dform-num-unit" aria-hidden="true">年</span>
+                 </div>
+                 <div class="dform-num-hint" id="hint-yearsCurrent" aria-live="polite"></div>
+      <div class="dform-error-msg" id="err-yearsCurrent">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="yearsTotal" data-required="0" data-type="number">
+      <label class="dform-label" id="lab-yearsTotal" for="f-yearsTotal">
+        累計工作年資（年）
+      </label>
+      
+      <div class="dform-num-wrap has-unit">
+                   <input class="dform-input" type="number" id="f-yearsTotal" name="yearsTotal"
+                    inputmode="numeric" min="0" max="50" step="1"
+                     aria-describedby="err-yearsTotal hint-yearsTotal" />
+                   <span class="dform-num-unit" aria-hidden="true">年</span>
+                 </div>
+                 <div class="dform-num-hint" id="hint-yearsTotal" aria-live="polite"></div>
+      <div class="dform-error-msg" id="err-yearsTotal">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="annualSalary" data-required="0" data-type="number">
+      <label class="dform-label" id="lab-annualSalary" for="f-annualSalary">
+        近一年年薪（萬）
+      </label>
+      <div class="dform-help">單位為「萬」(例：65 表示 650,000 元)，含底薪、津貼、加班費與獎金</div>
+      <div class="dform-num-wrap has-unit">
+                   <input class="dform-input" type="number" id="f-annualSalary" name="annualSalary"
+                    inputmode="numeric" min="36" max="200" step="1"
+                     aria-describedby="err-annualSalary hint-annualSalary" />
+                   <span class="dform-num-unit" aria-hidden="true">萬</span>
+                 </div>
+                 <div class="dform-num-hint" id="hint-annualSalary" aria-live="polite"></div>
+      <div class="dform-error-msg" id="err-annualSalary">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="monthlyBase" data-required="0" data-type="number">
+      <label class="dform-label" id="lab-monthlyBase" for="f-monthlyBase">
+        月底薪+津貼（千）
+      </label>
+      <div class="dform-help">以<strong>純白班</strong>計，<strong>不含衛福部津貼、不含績效獎金</strong>。單位為「千」(例：38 表示 38,000 元)（<a href="#" data-salary-guide>臺護產說明</a>）</div>
+      <div class="dform-num-wrap has-unit">
+                   <input class="dform-input" type="number" id="f-monthlyBase" name="monthlyBase"
+                    inputmode="numeric" min="30" max="150" step="1"
+                     aria-describedby="err-monthlyBase hint-monthlyBase" />
+                   <span class="dform-num-unit" aria-hidden="true">千</span>
+                 </div>
+                 <div class="dform-num-hint" id="hint-monthlyBase" aria-live="polite"></div>
+      <div class="dform-error-msg" id="err-monthlyBase">此為必填欄位</div>
+    </div>
+        <div class="dform-field dform-group" data-group="perfBonus">
+          <span class="dform-label">每月績效獎金（元）</span>
+          <div class="dform-help">填每個月大約領到的範圍（最低～最高）；不是每個月都有的話，這一題跳過</div>
+          <div class="dform-group-row">
+    <div class="dform-field" data-name="perfBonusMin" data-required="0" data-type="number">
+      <label class="dform-label" id="lab-perfBonusMin" for="f-perfBonusMin">
+        最低
+      </label>
+      
+      <div class="dform-num-wrap has-unit">
+                   <input class="dform-input" type="number" id="f-perfBonusMin" name="perfBonusMin"
+                    inputmode="numeric" min="0" max="100000" step="1"
+                     aria-describedby="err-perfBonusMin hint-perfBonusMin" />
+                   <span class="dform-num-unit" aria-hidden="true">元</span>
+                 </div>
+                 <div class="dform-num-hint" id="hint-perfBonusMin" aria-live="polite"></div>
+      <div class="dform-error-msg" id="err-perfBonusMin">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="perfBonusMax" data-required="0" data-type="number">
+      <label class="dform-label" id="lab-perfBonusMax" for="f-perfBonusMax">
+        最高
+      </label>
+      
+      <div class="dform-num-wrap has-unit">
+                   <input class="dform-input" type="number" id="f-perfBonusMax" name="perfBonusMax"
+                    inputmode="numeric" min="0" max="100000" step="1"
+                     aria-describedby="err-perfBonusMax hint-perfBonusMax" />
+                   <span class="dform-num-unit" aria-hidden="true">元</span>
+                 </div>
+                 <div class="dform-num-hint" id="hint-perfBonusMax" aria-live="polite"></div>
+      <div class="dform-error-msg" id="err-perfBonusMax">此為必填欄位</div>
+    </div></div>
+        </div>
+    <div class="dform-field" data-name="annualBonus" data-required="0" data-type="textarea">
+      <label class="dform-label" id="lab-annualBonus" for="f-annualBonus">
+        全年獎金（可詳述發放形式）
+      </label>
+      <div class="dform-help">例：每季約 5,000＋年終約 2 萬，總共約 4 萬（每月績效獎金不計入）</div>
+      <textarea class="dform-textarea" id="f-annualBonus" name="annualBonus"
+                    rows="2" maxlength="1000" 
+                    aria-describedby="err-annualBonus"></textarea>
+                 <div class="dform-charcount" data-for="annualBonus" data-max="1000">0 / 1000</div>
+      <div class="dform-error-msg" id="err-annualBonus">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="specialBenefits" data-required="0" data-type="textarea">
+      <label class="dform-label" id="lab-specialBenefits" for="f-specialBenefits">
+        特殊福利
+      </label>
+      <div class="dform-help">例：自費健檢、員工旅遊補助、進修補助等</div>
+      <textarea class="dform-textarea" id="f-specialBenefits" name="specialBenefits"
+                    rows="2" maxlength="1000" 
+                    aria-describedby="err-specialBenefits"></textarea>
+                 <div class="dform-charcount" data-for="specialBenefits" data-max="1000">0 / 1000</div>
+      <div class="dform-error-msg" id="err-specialBenefits">此為必填欄位</div>
+    </div></section><section class="dform-section"><h3 class="dform-section-title">整體評價</h3>
+    <div class="dform-field" data-name="workAtmosphere" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-workAtmosphere" >
+        工作環境氣氛 (1-5)<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">1＝極差、5＝極佳</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-workAtmosphere">
+        
+            <label class="dform-option" for="opt-workAtmosphere-0">
+              <input type="radio" id="opt-workAtmosphere-0" name="workAtmosphere" value="1" />
+              <span>1（極差）</span>
+            </label>
+            <label class="dform-option" for="opt-workAtmosphere-1">
+              <input type="radio" id="opt-workAtmosphere-1" name="workAtmosphere" value="2" />
+              <span>2（稍差）</span>
+            </label>
+            <label class="dform-option" for="opt-workAtmosphere-2">
+              <input type="radio" id="opt-workAtmosphere-2" name="workAtmosphere" value="3" />
+              <span>3（普通）</span>
+            </label>
+            <label class="dform-option" for="opt-workAtmosphere-3">
+              <input type="radio" id="opt-workAtmosphere-3" name="workAtmosphere" value="4" />
+              <span>4（良好）</span>
+            </label>
+            <label class="dform-option" for="opt-workAtmosphere-4">
+              <input type="radio" id="opt-workAtmosphere-4" name="workAtmosphere" value="5" />
+              <span>5（極佳）</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-workAtmosphere">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="promotion" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-promotion" >
+        升遷與發展前景<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-promotion">
+        
+            <label class="dform-option" for="opt-promotion-0">
+              <input type="radio" id="opt-promotion-0" name="promotion" value="機會多" />
+              <span>機會多</span>
+            </label>
+            <label class="dform-option" for="opt-promotion-1">
+              <input type="radio" id="opt-promotion-1" name="promotion" value="普通" />
+              <span>普通</span>
+            </label>
+            <label class="dform-option" for="opt-promotion-2">
+              <input type="radio" id="opt-promotion-2" name="promotion" value="難以升遷" />
+              <span>難以升遷</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-promotion">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="recommendIndex" data-required="1" data-type="radio">
+      <label class="dform-label" id="lab-recommendIndex" >
+        整體推薦指數 (1-5)<span class="dform-required" aria-hidden="true">*</span>
+      </label>
+      <div class="dform-help">1＝非常不推薦、5＝非常推薦</div>
+      
+      <div class="dform-options" role="radiogroup" aria-labelledby="lab-recommendIndex">
+        
+            <label class="dform-option" for="opt-recommendIndex-0">
+              <input type="radio" id="opt-recommendIndex-0" name="recommendIndex" value="1" />
+              <span>1（非常不推薦）</span>
+            </label>
+            <label class="dform-option" for="opt-recommendIndex-1">
+              <input type="radio" id="opt-recommendIndex-1" name="recommendIndex" value="2" />
+              <span>2（不推薦）</span>
+            </label>
+            <label class="dform-option" for="opt-recommendIndex-2">
+              <input type="radio" id="opt-recommendIndex-2" name="recommendIndex" value="3" />
+              <span>3（保留）</span>
+            </label>
+            <label class="dform-option" for="opt-recommendIndex-3">
+              <input type="radio" id="opt-recommendIndex-3" name="recommendIndex" value="4" />
+              <span>4（推薦）</span>
+            </label>
+            <label class="dform-option" for="opt-recommendIndex-4">
+              <input type="radio" id="opt-recommendIndex-4" name="recommendIndex" value="5" />
+              <span>5（非常推薦）</span>
+            </label>
+      </div>
+      
+      <div class="dform-error-msg" id="err-recommendIndex">此為必填欄位</div>
+    </div>
+    <div class="dform-field" data-name="comment" data-required="0" data-type="textarea">
+      <label class="dform-label" id="lab-comment" for="f-comment">
+        個人短評
+      </label>
+      <div class="dform-help">可描述環境氣氛、需額外協助的非醫療事務等</div>
+      <textarea class="dform-textarea" id="f-comment" name="comment"
+                    rows="3" maxlength="1000" 
+                    aria-describedby="err-comment"></textarea>
+                 <div class="dform-charcount" data-for="comment" data-max="1000">0 / 1000</div>
+      <div class="dform-error-msg" id="err-comment">此為必填欄位</div>
+    </div></section></div>
 
         <!-- 法律同意條款 — 3 個 checkbox 必須全勾才能送出 -->
         <div class="dform-consent-card" id="dform-consent-card">
@@ -159,6 +1596,6 @@
 
   <div id="app-footer"></div>
 
-  <script type="module" src="./js/form-psych.js?v=1322d14bb8"></script>
+  <script type="module" src="./js/form-psych.js?v=2e0960a64c"></script>
 </body>
 </html>

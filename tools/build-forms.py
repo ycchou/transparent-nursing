@@ -3,7 +3,8 @@
 由樣板產生 5 個表單頁：templates/participate-form.html ＋ templates/forms.json → participate-<slug>.html
 
 5 頁的骨架（head、表單容器、法律同意卡、送出列…）完全相同，只有標題、meta 描述、eyebrow、導言與
-表單腳本不同。改共用部分只改樣板一處；新增表單類別：在 forms.json 加一筆＋寫 js/form-<slug>.js。
+表單腳本不同。表單欄位也預先寫進頁面（js/form-<slug>.js 的 schema 經 js/form-render.js 產生），
+所以改了表單題目也要重跑本工具。改共用部分只改樣板一處；新增表單類別：在 forms.json 加一筆＋寫 js/form-<slug>.js。
 
   · 不要直接改 participate-<slug>.html——下次建置會被覆蓋；validate-data.py 會檢查是否一致
   · 產生時沿用現有頁面的 modulepreload 清單與 ?v= 雜湊，之後由 stamp-assets.py 依內容更新（build-all.py 會依序執行）
@@ -13,6 +14,7 @@
 import json
 import os
 import re
+import subprocess
 import sys
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -23,6 +25,28 @@ TEMPLATE = os.path.join(ROOT, 'templates', 'participate-form.html')
 CONFIG = os.path.join(ROOT, 'templates', 'forms.json')
 V_RE = re.compile(r'((?:\.{0,2}/)?[\w./@-]+\.(?:js|json|css))\?v=\w+')
 NOTICE = '<!-- 此檔由 tools/build-forms.py 從 templates/participate-form.html 產生，請勿直接修改 -->\n'
+
+
+FIELDS_SLOT = '<div id="dform-fields"></div>'
+
+
+def prerendered_fields():
+    """各表單的欄位 HTML（與瀏覽器 renderForm 同一支 js/form-render.js 產生），預先寫進頁面：
+    手機上不必等約 20 個程式檔跑完才看到欄位。data-form-hash 相同時 renderForm 沿用、不重畫。"""
+    res = subprocess.run(['node', os.path.join(ROOT, 'tools', 'lib', 'form-prerender.mjs')],
+                         cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+    if res.returncode != 0:
+        sys.exit('✘ 產生預先寫入的表單欄位失敗：\n' + res.stderr)
+    return json.loads(res.stdout)
+
+
+def fill_fields(html, slug, pre):
+    if FIELDS_SLOT not in html:
+        sys.exit(f'✘ 樣板找不到 {FIELDS_SLOT}')
+    f = pre.get(slug)
+    if not f:
+        return html
+    return html.replace(FIELDS_SLOT, f'<div id="dform-fields" data-form-hash="{f["hash"]}">{f["html"]}</div>', 1)
 
 
 def render(tpl, form):
@@ -76,11 +100,12 @@ def main():
         tpl = fp.read()
     with open(CONFIG, encoding='utf-8') as fp:
         forms = json.load(fp)['forms']
+    pre = prerendered_fields()
     stale, written = [], 0
     for form in forms:
         path = os.path.join(ROOT, f'participate-{form["slug"]}.html')
         old = open(path, encoding='utf-8').read() if os.path.exists(path) else None
-        new = keep_versions(keep_preloads(sort_preloads(render(tpl, form)), old), old)
+        new = keep_versions(keep_preloads(sort_preloads(fill_fields(render(tpl, form), form['slug'], pre)), old), old)
         if old is not None and strip_v(old) == strip_v(new):
             continue
         if check:

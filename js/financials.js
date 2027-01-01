@@ -2,17 +2,17 @@
 //
 // 資料/圖表共用 js/financials-view.js；名稱↔代碼/簡稱重用 js/hospital-shortname.js
 
-import { hospitalHref } from './hospital-url.js?v=1322d14bb8';
-import { renderIcons, icon } from './icons.js?v=1322d14bb8';
-import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=1322d14bb8';
+import { hospitalHref } from './hospital-url.js?v=2e0960a64c';
+import { renderIcons, icon } from './icons.js?v=2e0960a64c';
+import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=2e0960a64c';
 import {
   ensureFinancialsLoaded, getAllFinancials, getFinancials, getFinancialFields,
   parseNum, formatVal, signClass, formatRocYear, renderFinancialTrendChart,
-} from './financials-view.js?v=1322d14bb8';
-import { reportMergedInfo, registerFormerCodes, readCodeParam } from './hospital-merges.js?v=1322d14bb8';
-import { skeletonRows } from './skeleton.js?v=1322d14bb8';
-import { escapeHtml } from './moderation.js?v=1322d14bb8';
-import { levelSlug } from './picker-filters.js?v=1322d14bb8';
+} from './financials-view.js?v=2e0960a64c';
+import { reportMergedInfo, registerFormerCodes, readCodeParam } from './hospital-merges.js?v=2e0960a64c';
+import { skeletonRows } from './skeleton.js?v=2e0960a64c';
+import { escapeHtml } from './moderation.js?v=2e0960a64c';
+import { levelSlug } from './picker-filters.js?v=2e0960a64c';
 
 const LEVEL_ORDER = ['醫學中心', '區域醫院', '地區醫院', '精神科醫院', '精神科教學醫院', '診所', '其他'];
 const REGION_ORDER = ['臺北', '北區', '中區', '南區', '高屏', '東區'];
