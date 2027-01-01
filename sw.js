@@ -84,6 +84,9 @@ async function rememberExternal(url) {
   const id = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   const c = await caches.open(NAV_CACHE);
   await c.put(new Request(new URL(`__tn_go/${id}`, SCOPE).href), new Response(url));
+  // iOS 冷啟動時 openWindow 可能不理會指定網址、直接開起始頁（?tn_go= 就丟了）→ 另存一份「待跳轉」，
+  // 任何頁面載入時 60 秒內讀到就跳（js/components.js）
+  await c.put(new Request(new URL('__tn_go/pending', SCOPE).href), new Response(JSON.stringify({ url, at: Date.now() })));
   return new URL(`index.html?tn_go=${id}`, SCOPE).href;
 }
 
@@ -97,6 +100,7 @@ self.addEventListener('notificationclick', (event) => {
     const wins = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
     const win = wins.find((w) => w.url.startsWith(SCOPE.href));
     if (win) {
+      if (external) await rememberExternal(url);   // 萬一頁面收不到訊息（被 iOS 重新載入），載入時也會跳
       try { await win.focus(); } catch {}
       win.postMessage({ type: 'tn:navigate', url });   // 頁面端：來自 Service Worker 的訊息，外站也照跳
       return;
