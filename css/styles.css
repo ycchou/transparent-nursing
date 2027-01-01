@@ -1101,6 +1101,8 @@ h1[id], h2[id], h3[id] {
   position: relative;
   overflow: hidden;
   text-align: left;
+  display: block;
+  text-decoration: none;
 }
 /* 統一所有 .cat-icon-wrap：置中、白色 icon、尺寸可被 inline 覆寫 */
 .cat-icon-wrap {
@@ -1137,6 +1139,25 @@ h1[id], h2[id], h3[id] {
 .cat-card .cat-cta {
   color: var(--primary);
   font-weight: 500;
+}
+
+/* 手機：兩兩一排的精簡卡片——圖示＋筆數一列、類別名稱一列；說明文字與「進入查看」收起（整張卡可點） */
+@media (max-width: 600px) {
+  .grid.cat-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .cat-grid .cat-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "icon count" "name name";
+    align-items: center;
+    row-gap: 10px;
+    padding: 14px;
+  }
+  .cat-grid .cat-icon-wrap { grid-area: icon; width: 40px; height: 40px; margin: 0; border-radius: var(--radius-sm); }
+  .cat-grid .cat-icon-wrap svg { width: 22px; height: 22px; }
+  .cat-grid .cat-card h3 { grid-area: name; margin: 0; font-size: var(--fs-body); line-height: 1.35; }
+  .cat-grid .cat-card p, .cat-grid .cat-card .cat-cta { display: none; }
+  .cat-grid .cat-card .cat-meta { display: contents; }
+  .cat-grid .cat-card .cat-meta .tag { grid-area: count; justify-self: end; font-size: var(--fs-2xs); }
 }
 
 /* ---------- Hero ---------- */
