@@ -146,7 +146,7 @@ const HTML = `
         <p>本頁內容與圖卡整理自
           <strong class="text-ink">臺灣護理產業工會（臺護產）</strong>〈護理師薪資解構懶人包〉，
           <a href="https://www.facebook.com/share/p/1EXhqxE7CB/" target="_blank" rel="noopener">看原始貼文</a>。
-          遇到薪資或勞資爭議，可<a href="https://www.facebook.com/tnu.org?locale=zh_TW" target="_blank" rel="noopener">聯絡臺護產</a>諮詢。</p>
+          遇到薪資或勞資爭議，可<a href="https://m.me/tnu.org" target="_blank" rel="noopener">用 Messenger 私訊臺護產</a>諮詢。</p>
       </div>
   </div>
 </div>`;
