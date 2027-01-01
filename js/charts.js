@@ -1,6 +1,6 @@
 // Chart.js 視覺化封裝
-import { C } from './theme.js?v=ffa66bcf76';
-import { CATEGORIES, isPlausible } from './config.js?v=ffa66bcf76';
+import { C } from './theme.js?v=a74aa9fc7d';
+import { CATEGORIES, isPlausible } from './config.js?v=a74aa9fc7d';
 
 const FONT_FAMILY = "'Noto Sans TC', 'Inter', sans-serif";
 const PALETTE = [C.primaryFill, C.success, C.dangerFill, C.warning, C.purple, C.accent, C.ink, C.inkSoft];

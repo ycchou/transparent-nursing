@@ -1,8 +1,8 @@
 // hospital-sections.js — 機構總覽頁五個分頁的內容：三班護病比、財務概況、人力監控、分享平台、違規紀錄（含違規詳情彈窗）。
-import { hospitalHref } from './hospital-url.js?v=ffa66bcf76';
-import { icon, renderIcons } from './icons.js?v=ffa66bcf76';
-import { getShort } from './hospital-shortname.js?v=ffa66bcf76';
-import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=ffa66bcf76';
+import { hospitalHref } from './hospital-url.js?v=a74aa9fc7d';
+import { icon, renderIcons } from './icons.js?v=a74aa9fc7d';
+import { getShort } from './hospital-shortname.js?v=a74aa9fc7d';
+import { normalizeInstitutionName, institutionNameMatches } from './institution-name.js?v=a74aa9fc7d';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -10,11 +10,11 @@ import {
   shiftStatus,
   classifyHospital,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=ffa66bcf76';
+} from './nurse-ratio-view.js?v=a74aa9fc7d';
 
-import { renderKpiStrip } from './stats-kpi.js?v=ffa66bcf76';
-import { renderTable, showDetailModal } from './table.js?v=ffa66bcf76';
-import { hasContributed } from './contribution-gate.js?v=ffa66bcf76';
+import { renderKpiStrip } from './stats-kpi.js?v=a74aa9fc7d';
+import { renderTable, showDetailModal } from './table.js?v=a74aa9fc7d';
+import { hasContributed } from './contribution-gate.js?v=a74aa9fc7d';
 
 import {
   loadFinancialsHospital,
@@ -23,24 +23,24 @@ import {
   formatRocYear as finRocYear,
   renderFinancialTrendChart,
   signClass as finSignClass,
-} from './financials-view.js?v=ffa66bcf76';
-import { levelSlug } from './picker-filters.js?v=ffa66bcf76';
-import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=ffa66bcf76';
-import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=ffa66bcf76';
+} from './financials-view.js?v=a74aa9fc7d';
+import { levelSlug } from './picker-filters.js?v=a74aa9fc7d';
+import { feeMergedParent, reportMergedInfo } from './hospital-merges.js?v=a74aa9fc7d';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=a74aa9fc7d';
 import {
   loadPersonnelHospital,
   ensurePersonnelIndex,
   renderStaffChart as renderPmStaffChart,
   renderBedChart as renderPmBedChart,
   latestMonthTable,
-} from './personnel-view.js?v=ffa66bcf76';
-import { renderBedFacilities } from './beds-view.js?v=ffa66bcf76';
+} from './personnel-view.js?v=a74aa9fc7d';
+import { renderBedFacilities, orderByZones } from './beds-view.js?v=a74aa9fc7d';
 
-import { fineToWan, formatROCDate } from './records-format.js?v=ffa66bcf76';
-import { skeletonRows } from './skeleton.js?v=ffa66bcf76';
-import { escapeHtml } from './moderation.js?v=ffa66bcf76';
+import { fineToWan, formatROCDate } from './records-format.js?v=a74aa9fc7d';
+import { skeletonRows } from './skeleton.js?v=a74aa9fc7d';
+import { escapeHtml } from './moderation.js?v=a74aa9fc7d';
 
-import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=ffa66bcf76';
+import { state, loadNurseByCode, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=a74aa9fc7d';
 
 // 共用院區頁簽：多院區時以 .tabs 頁簽切換，內容區惰性重繪（重用 css .tabs/.tab）。
 // tabs: [{ label, data }]；renderPanel(data, panelEl) 每次切換都重畫（圖表用新 canvas）。
@@ -75,9 +75,11 @@ export function renderNurseSection(code, hosp) {
   wrap.innerHTML = skeletonRows(3, { pad: 8 });
   empty.hidden = true;
 
-  loadNurseByCode(code).then((data) => {
+  loadNurseByCode(code).then(async (data) => {
     if (state.currentCode !== code) return;
-    const branches = (data && data.hospitals) || [];
+    // 多院區：主院區排第一（預設顯示），見 beds-view.js orderByZones
+    const branches = await orderByZones(code, (data && data.hospitals) || [], (b) => b.branch);
+    if (state.currentCode !== code) return;
     if (branches.length === 0) {
       wrap.innerHTML = '';
       empty.hidden = false;
@@ -266,9 +268,10 @@ export function renderPersonnelSection(code) {
   body.hidden = true;
   empty.hidden = true;
 
-  ensurePersonnelIndex().then((idx) => {
+  ensurePersonnelIndex().then(async (idx) => {
     if (state.currentCode !== code) return;
-    const campuses = idx.byCode.get(code) || [];
+    const campuses = await orderByZones(code, idx.byCode.get(code) || [], (c) => c.branch);
+    if (state.currentCode !== code) return;
     if (campuses.length === 0) {
       empty.hidden = false;
       body.innerHTML = '<h4 style="margin:4px 4px 10px;font-size:0.95rem;">病床設施（衛福部登記）</h4><div class="pm-facilities"></div>';

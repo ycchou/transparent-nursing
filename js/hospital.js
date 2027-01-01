@@ -5,21 +5,21 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { HOSP_PAGES } from './hospital-url.js?v=ffa66bcf76';
-import { renderIcons } from './icons.js?v=ffa66bcf76';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=ffa66bcf76';
+import { HOSP_PAGES } from './hospital-url.js?v=a74aa9fc7d';
+import { renderIcons } from './icons.js?v=a74aa9fc7d';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=a74aa9fc7d';
 
-import { notePwaIntent } from './pwa-prompt.js?v=ffa66bcf76';
+import { notePwaIntent } from './pwa-prompt.js?v=a74aa9fc7d';
 
-import { skeletonRows } from './skeleton.js?v=ffa66bcf76';
-import { escapeHtml } from './moderation.js?v=ffa66bcf76';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=ffa66bcf76';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=ffa66bcf76';
+import { skeletonRows } from './skeleton.js?v=a74aa9fc7d';
+import { escapeHtml } from './moderation.js?v=a74aa9fc7d';
+import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=a74aa9fc7d';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=a74aa9fc7d';
 
-import { readCodeParam } from './hospital-merges.js?v=ffa66bcf76';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=ffa66bcf76';
-import { showToast } from './toast.js?v=ffa66bcf76';
-import { icon } from './icons.js?v=ffa66bcf76';
+import { readCodeParam } from './hospital-merges.js?v=a74aa9fc7d';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=a74aa9fc7d';
+import { showToast } from './toast.js?v=a74aa9fc7d';
+import { icon } from './icons.js?v=a74aa9fc7d';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -29,7 +29,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=ffa66bcf76';
+} from './hospital-sections.js?v=a74aa9fc7d';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址

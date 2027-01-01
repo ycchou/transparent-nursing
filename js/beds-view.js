@@ -1,4 +1,4 @@
-import { escapeHtml } from './moderation.js?v=ffa66bcf76';
+import { escapeHtml } from './moderation.js?v=a74aa9fc7d';
 // 病床設施（衛福部醫院評鑑資訊專區登記數）：依「一般／特殊病床」分組的長條清單，多院區可切換。
 // 供「人力監控」頁(personnel.js)與「機構總覽」頁(hospital-sections.js)共用；接在逐月病床圖下方，
 // 逐月圖只有人力監測申報的 4 種床別，這裡補上目前登記的完整床別（加護、隔離、透析、安寧…）。
@@ -40,6 +40,24 @@ function matchZone(zones, branch) {
   if (!b || b === 'main') return 0;
   const i = zones.findIndex((z) => normZone(z.name) === b || normZone(z.name).startsWith(b));
   return i >= 0 ? i : 0;
+}
+
+/**
+ * 多院區依衛福部登記順序排列（第一個是本院／主院區，例：北市聯醫的仁愛院區），
+ * 護病比、人力監控的院區頁簽用它決定預設顯示哪一個；沒有病床登記或對不到的維持原順序、排在後面。
+ */
+export async function orderByZones(code, items, branchOf) {
+  if (!items || items.length < 2) return items;
+  const doc = await loadBeds(code).catch(() => null);
+  const zones = (doc && doc.zones) || [];
+  if (zones.length < 2) return items;
+  const rank = (it) => {
+    const b = normZone(branchOf(it));
+    if (!b || b === 'main') return -1;
+    const i = zones.findIndex((z) => { const n = normZone(z.name); return n === b || n.startsWith(b) || b.startsWith(n); });
+    return i >= 0 ? i : zones.length;
+  };
+  return items.map((it, i) => [rank(it), i, it]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((x) => x[2]);
 }
 
 const fmt = (n) => n.toLocaleString();

@@ -2,23 +2,23 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=ffa66bcf76';
-import { renderIcons, icon } from './icons.js?v=ffa66bcf76';
-import { buildFormHtml, formHash, safeAttr, TEXTAREA_MAX_LENGTH } from './form-render.js?v=ffa66bcf76';
-import { markContributed } from './contribution-gate.js?v=ffa66bcf76';
+import { mountLayout } from './components.js?v=a74aa9fc7d';
+import { renderIcons, icon } from './icons.js?v=a74aa9fc7d';
+import { buildFormHtml, formHash, safeAttr, TEXTAREA_MAX_LENGTH } from './form-render.js?v=a74aa9fc7d';
+import { markContributed } from './contribution-gate.js?v=a74aa9fc7d';
 
-import { showToast } from './toast.js?v=ffa66bcf76';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=ffa66bcf76';
-import { notePwaIntent } from './pwa-prompt.js?v=ffa66bcf76';
-import { markSubmitted } from './fresh-data.js?v=ffa66bcf76';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=ffa66bcf76';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=ffa66bcf76';
+import { showToast } from './toast.js?v=a74aa9fc7d';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=a74aa9fc7d';
+import { notePwaIntent } from './pwa-prompt.js?v=a74aa9fc7d';
+import { markSubmitted } from './fresh-data.js?v=a74aa9fc7d';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=a74aa9fc7d';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=a74aa9fc7d';
 import {
   initTurnstile,
   turnstileActive,
   turnstileToken,
   resetTurnstile,
-} from './form-captcha.js?v=ffa66bcf76';
+} from './form-captcha.js?v=a74aa9fc7d';
 
 const DRAFT_DEBOUNCE_MS = 500;
 

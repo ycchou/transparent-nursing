@@ -47,16 +47,34 @@ def roc_month(m):
 def hospital_entries():
     """回傳 [(code, 資料 dict)]；資料含 sitemap 指紋需要的原始片段。"""
     # 同一代碼多院區（例：臺北市立聯合醫院）只做一頁，取名稱最短者——與 js/hospital-data.js 的 byCode 一致
-    by_code = {}
+    by_code, all_by_code = {}, {}
     for h in load('data/hospitals-merged.json')['hospitals']:
+        all_by_code.setdefault(h['code'], []).append(h)
         prev = by_code.get(h['code'])
         if not prev or len(h['name']) < len(prev['name']):
             by_code[h['code']] = h
-    merged = list(by_code.values())
     nr = {}
     for h in load('data/nurse-ratio.json')['hospitals']:
         nr.setdefault(h['code'], []).append(h)
     beds = {h['code']: h for h in load('data/hospital-beds.json')['hospitals']}
+    # 共用代號的多院區（北市聯醫、耕莘…）：標頭用各院區名稱的共同前綴＝母院名（與 js/hospital-data.js 一致），
+    # 不用任一分院的名稱、地址；各院區地址・電話另列，順序依衛福部登記（第一個是主院區）
+    for code, lst in all_by_code.items():
+        if len(lst) < 2:
+            continue
+        base = re.sub(r'[·・\-\s]+$', '', os.path.commonprefix([x['name'] for x in lst])).strip()
+        if len(base) < 4:
+            continue
+        zones = [re.sub(r'院區$', '', z.get('name') or '') for z in (beds.get(code) or {}).get('zones', [])]
+        def rank(x, base=base, zones=zones):
+            b = re.sub(r'院區.*$', '', x['name'][len(base):])
+            i = next((k for k, z in enumerate(zones) if z and (z.startswith(b) or b.startswith(z))), len(zones))
+            return i
+        lst = sorted(lst, key=rank)
+        by_code[code] = {**by_code[code], 'name': base, 'address': '', 'phone': '',
+                         'branches': [{'name': x['name'][len(base):] or x['name'], 'address': x.get('address') or '',
+                                       'phone': x.get('phone') or ''} for x in lst]}
+    merged = list(by_code.values())
     out = []
     for h in merged:
         code = h['code']
@@ -212,6 +230,8 @@ def build_page(tpl, code, data, index):
         info.append(e(h['address']))
     if h.get('phone'):
         info.append(f'電話 {e(h["phone"])}')
+    for b in h.get('branches') or []:
+        info.append(f'<strong>{e(b["name"])}</strong>：' + '・'.join(e(x) for x in (b['address'], b['phone'] and f'電話 {b["phone"]}') if x))
     badges = ''
     if level:
         badges += f'<span class="nurse-level-badge nurse-level-{LEVEL_SLUG.get(level, "dt")}">{e(level)}</span>'
@@ -224,7 +244,7 @@ def build_page(tpl, code, data, index):
             <div class="hp-badges">{badges}</div>
             <h1 class="hp-name">{e(short)}</h1>
             {fullname}
-            <details class="hp-info"><summary>地址・電話・機構代號</summary><div>{'<br>'.join(info)}</div></details>
+            <details class="hp-info"><summary>{'各院區地址・電話' if h.get('branches') else '地址・電話・機構代號'}</summary><div>{'<br>'.join(info)}</div></details>
           </div>
           <div class="hosp-head-actions hp-actions">
             <button id="hosp-follow-btn" class="btn btn-secondary hosp-follow-btn" type="button" aria-pressed="false">

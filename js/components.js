@@ -1,10 +1,10 @@
 // 共用 header / footer 注入 + 工具函式
-import { SITE, CATEGORIES } from './config.js?v=ffa66bcf76';
-import { icon, renderIcons } from './icons.js?v=ffa66bcf76';
-import { initPWAPrompt, showInstallGuide, isAppInstalled } from './pwa-prompt.js?v=ffa66bcf76';
-import { initScrollHints } from './scroll-hint.js?v=ffa66bcf76';
-import { initPullToRefresh } from './pull-to-refresh.js?v=ffa66bcf76';
-import { mountModeBadge } from './env.js?v=ffa66bcf76';
+import { SITE, CATEGORIES } from './config.js?v=a74aa9fc7d';
+import { icon, renderIcons } from './icons.js?v=a74aa9fc7d';
+import { initPWAPrompt, showInstallGuide, isAppInstalled } from './pwa-prompt.js?v=a74aa9fc7d';
+import { initScrollHints } from './scroll-hint.js?v=a74aa9fc7d';
+import { initPullToRefresh } from './pull-to-refresh.js?v=a74aa9fc7d';
+import { mountModeBadge } from './env.js?v=a74aa9fc7d';
 
 // 主辦/協作工會 — 共用資料（footer / hero strip / about 都引用）
 export const ORGS = {
@@ -476,14 +476,14 @@ export function mountLayout() {
   // 沒追蹤的人不多載任何東西
   try {
     if ((localStorage.getItem('tn:follows') || '{}').length > 2 || localStorage.getItem('tn:push_cleanup')) {
-      import('./follow.js?v=ffa66bcf76').then((m) => m.healthCheck()).catch(() => {});
+      import('./follow.js?v=a74aa9fc7d').then((m) => m.healthCheck()).catch(() => {});
     }
   } catch {}
   // 解鎖連結（#unlock=碼）：才動態載入 unlock.js／toast.js，平常開頁不多載。
   // 開頁時檢查一次；已在頁面上時貼上連結只會改 hash、不會重新載入，所以也聽 hashchange。
   const tryUnlockHash = () => {
     if (!location.hash.startsWith('#unlock=')) return;
-    Promise.all([import('./unlock.js?v=ffa66bcf76'), import('./toast.js?v=ffa66bcf76')])
+    Promise.all([import('./unlock.js?v=a74aa9fc7d'), import('./toast.js?v=a74aa9fc7d')])
       .then(([u, t]) => u.handleUnlockHash({ toast: t.showToast }))
       .catch((e) => console.warn('[unlock] 載入失敗：', e.message));
   };
@@ -529,7 +529,7 @@ export function mountLayout() {
 
   // 背景預載 platform 資料 + 樞紐大檔：切到分享平台/機構總覽/護病比/人力監控時即時顯示
   // 動態 import 避免循環依賴與初始 parse 成本
-  import('./data-loader.js?v=ffa66bcf76')
+  import('./data-loader.js?v=a74aa9fc7d')
     .then(({ preloadAll, preloadStaticData }) => {
       preloadAll && preloadAll();
       preloadStaticData && preloadStaticData();
@@ -541,13 +541,13 @@ export function mountLayout() {
   wireNavPrefetch(document.getElementById('app-footer'));
 
   // 背景預載勞檢/性平/職安紀錄資料：同樣讓使用者切過去時即時顯示
-  import('./violations.js?v=ffa66bcf76')
+  import('./violations.js?v=a74aa9fc7d')
     .then(({ preloadViolations }) => preloadViolations && preloadViolations())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
-  import('./gender.js?v=ffa66bcf76')
+  import('./gender.js?v=a74aa9fc7d')
     .then(({ preloadGender }) => preloadGender && preloadGender())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
-  import('./osha.js?v=ffa66bcf76')
+  import('./osha.js?v=a74aa9fc7d')
     .then(({ preloadOsha }) => preloadOsha && preloadOsha())
     .catch(() => { /* 預載失敗不影響任何 UI */ });
 }
