@@ -2,23 +2,23 @@
 // 驗證碼、送出、致謝。各科別頁面呼叫 initDepartmentForm({ schema, draftKey }) 即可。
 // 未來 Apps Script 串接時，把 submitEndpoint 傳入即可。
 
-import { mountLayout } from './components.js?v=9ca37c1dd9';
-import { renderIcons, icon } from './icons.js?v=9ca37c1dd9';
-import { buildFormHtml, formHash, safeAttr, TEXTAREA_MAX_LENGTH } from './form-render.js?v=9ca37c1dd9';
-import { markContributed } from './contribution-gate.js?v=9ca37c1dd9';
+import { mountLayout } from './components.js?v=b9fac73232';
+import { renderIcons, icon } from './icons.js?v=b9fac73232';
+import { buildFormHtml, formHash, safeAttr, TEXTAREA_MAX_LENGTH } from './form-render.js?v=b9fac73232';
+import { markContributed } from './contribution-gate.js?v=b9fac73232';
 
-import { showToast } from './toast.js?v=9ca37c1dd9';
-import { submitEndpoint as envSubmitEndpoint } from './env.js?v=9ca37c1dd9';
-import { notePwaIntent } from './pwa-prompt.js?v=9ca37c1dd9';
-import { markSubmitted } from './fresh-data.js?v=9ca37c1dd9';
-import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=9ca37c1dd9';
-import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=9ca37c1dd9';
+import { showToast } from './toast.js?v=b9fac73232';
+import { submitEndpoint as envSubmitEndpoint } from './env.js?v=b9fac73232';
+import { notePwaIntent } from './pwa-prompt.js?v=b9fac73232';
+import { markSubmitted } from './fresh-data.js?v=b9fac73232';
+import { deviceId, saveUnlockCode, unlockLink, unlockNoticeHtml, wireInstallGuide } from './unlock.js?v=b9fac73232';
+import { attachInstitutionAutocomplete, syncInstitutionLevel } from './form-institution-picker.js?v=b9fac73232';
 import {
   initTurnstile,
   turnstileActive,
   turnstileToken,
   resetTurnstile,
-} from './form-captcha.js?v=9ca37c1dd9';
+} from './form-captcha.js?v=b9fac73232';
 
 const DRAFT_DEBOUNCE_MS = 500;
 
@@ -28,6 +28,7 @@ let DRAFT_KEY = '';
 let SUBMIT_ENDPOINT = '';  // 空字串 = 測試模式（只模擬送出）
 let CATEGORY_SLUG = '';    // 類別 slug，決定寫入 Sheet 的哪個分頁
 let DRAFT_DISABLED = false;  // 送出成功後設為 true，之後不再存草稿
+let DRAFT_PENDING = false;   // 「要繼續草稿嗎？」還沒選：這段期間空白表單不可以把舊草稿刪掉
 let FORM_LOAD_TS = 0;      // 表單初始化時間戳（反垃圾：填寫過快判為機器）
 const MIN_FILL_MS = 60000; // 少於 1 分鐘送出 → 視為可疑
 // 反垃圾：單一裝置（localStorage）限制。可被清 storage／無痕繞過，屬軟限制。
@@ -418,7 +419,7 @@ function saveDraft() {
     const hasAny = Object.values(data).some((v) =>
       (Array.isArray(v) ? v.length > 0 : String(v || '').trim() !== ''));
     if (!hasAny) {
-      localStorage.removeItem(DRAFT_KEY);
+      if (!DRAFT_PENDING) localStorage.removeItem(DRAFT_KEY);
       return;
     }
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ ts: Date.now(), data }));
@@ -446,6 +447,7 @@ function restoreDraftIfAny() {
   const bannerHost = document.getElementById('dform-draft-banner-host');
   if (!bannerHost) return;
 
+  DRAFT_PENDING = true;
   const ageMin = Math.round((Date.now() - draft.ts) / 60000);
   const ageText = ageMin < 1 ? '剛才' : ageMin < 60 ? `${ageMin} 分鐘前` :
     ageMin < 1440 ? `${Math.round(ageMin / 60)} 小時前` : `${Math.round(ageMin / 1440)} 天前`;
@@ -461,11 +463,13 @@ function restoreDraftIfAny() {
   `;
   document.getElementById('draft-restore').addEventListener('click', () => {
     applyDataToForm(draft.data);
+    DRAFT_PENDING = false;
     bannerHost.innerHTML = '';
     showToast('草稿已恢復', 'info');
   });
   document.getElementById('draft-discard').addEventListener('click', () => {
     clearDraft();
+    DRAFT_PENDING = false;
     bannerHost.innerHTML = '';
   });
 }
@@ -609,7 +613,8 @@ async function onSubmit(e) {
   } catch (err) {
     console.error(err);
     const msg = err instanceof TypeError ? '連線失敗，請檢查網路後再試一次' : err.message;
-    showToast('送出失敗：' + msg, 'error');
+    saveDraft();   // 立刻存一份：就算關掉頁面，下次打開也能按「繼續」接著送，不必重填
+    showToast(`送出失敗：${msg}（填寫的內容已保留，不用重填）`, 'error');
     resetTurnstile();   // token 一次性，重送要換新的
     btn.disabled = false;
     btn.innerHTML = origHtml;

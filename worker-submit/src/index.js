@@ -559,7 +559,13 @@ export default {
       out.append('modReason', mod.reason);     // 各欄判定＋AI 理由（內部複查用，勿發布到 CSV）
       out.append('secret', env.APPS_SCRIPT_SECRET || '');
       const r = await fetch(env.APPS_SCRIPT_URL, { method: 'POST', body: out });
-      if (!r.ok) return json({ error: 'upstream', status: r.status }, cors, 502);
+      // Apps Script 出錯時照樣回 HTTP 200（錯誤寫在 JSON 的 error，或是一頁 HTML），
+      // 所以必須看到 ok: true 才算真的寫進試算表；否則不發解鎖碼、不推播，請投稿者重送。
+      const saved = await r.json().catch(() => null);
+      if (!r.ok || saved?.ok !== true) {
+        console.error('寫入試算表失敗', r.status, String(saved?.error || '回應不是預期的 JSON').slice(0, 200));
+        return json({ error: 'upstream', status: r.status }, cors, 502);
+      }
       // ⑤ 投稿成功才發解鎖碼（發放失敗不影響投稿，前端沒拿到碼就不顯示）
       const unlockCode = await issueUnlockCode(env, day);
       // ⑥ 通知追蹤這家醫院的人（背景執行，不拖慢回應；內容不帶投稿文字）
