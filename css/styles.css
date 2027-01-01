@@ -3564,6 +3564,11 @@ body.calc-modal-open { overflow: hidden; }
 }
 .participate-intro-note > span:first-child, .participate-intro-note svg { flex-shrink: 0; margin-top: 3px; color: var(--primary); }
 .participate-intro-note strong { color: var(--ink); }
+.participate-intro-note .pin-short { display: none; }
+@media (max-width: 640px) {
+  .participate-intro-note .pin-long { display: none; }
+  .participate-intro-note .pin-short { display: inline; }
+}
 
 .participate-intro-short,
 .form-picker-title,
