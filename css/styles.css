@@ -3582,6 +3582,7 @@ body.calc-modal-open { overflow: hidden; }
     line-height: 1.6;
   }
   .participate-intro-short strong { color: var(--danger); }
+  @media (max-width: 360px) { .participate-intro-short { font-size: 0.82rem; } }
 
   .form-pick-section { padding-top: 12px !important; }
   .form-picker-title {
