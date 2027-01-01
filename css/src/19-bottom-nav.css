@@ -19,8 +19,13 @@
   /* 底部導覽列取代漢堡選單；表單頁沒有底部導覽列，保留漢堡 */
   body.has-bottom-nav .nav-toggle,
   body.has-bottom-nav .site-nav { display: none !important; }
-  /* 捐款入口收進「更多 → 支持我們」，不再與導覽列搶右下角 */
-  body.has-bottom-nav .donate-fab { display: none; }
+  /* 捐款愛心：浮在導覽列右上方；導覽列往下捲收起時跟著降下來 */
+  body.has-bottom-nav .donate-fab {
+    right: 16px;
+    bottom: calc(var(--bn-space) + 12px);
+    transition: bottom .5s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  body.bn-hidden .donate-fab { bottom: calc(16px + var(--safe-b)); }
   /* 其他固定在底部的元件往上讓出導覽列高度 */
   body.has-bottom-nav .toast-host { bottom: calc(var(--bn-space) + 16px); }
   body.has-bottom-nav .pwa-prompt { bottom: calc(var(--bn-space) + 12px); }
