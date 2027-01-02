@@ -1,13 +1,13 @@
 // records-page.js — 違規紀錄頁（勞檢／性平／職安共用）的畫面：KPI、篩選、表格（手機為卡片）、分頁、詳情彈窗。
-import { hospitalHref } from './hospital-url.js?v=564061d590';
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=564061d590';
-import { normalizeInstitutionName } from './institution-name.js?v=564061d590';
-import { icon, renderIcons } from './icons.js?v=564061d590';
-import { ensureTooltip } from './tooltip.js?v=564061d590';
-import { pageSlice, renderPagination } from './pagination.js?v=564061d590';
-import { escapeHtml } from './moderation.js?v=564061d590';
-import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
-import { formatROCDate, fmtFine, fineToWan } from './records-format.js?v=564061d590';
+import { hospitalHref } from './hospital-url.js?v=df2addc845';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=df2addc845';
+import { normalizeInstitutionName } from './institution-name.js?v=df2addc845';
+import { icon, renderIcons } from './icons.js?v=df2addc845';
+import { ensureTooltip } from './tooltip.js?v=df2addc845';
+import { pageSlice, renderPagination } from './pagination.js?v=df2addc845';
+import { escapeHtml } from './moderation.js?v=df2addc845';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=df2addc845';
+import { formatROCDate, fmtFine, fineToWan } from './records-format.js?v=df2addc845';
 
 // ============================================================
 // UI Factory：把 violations.html 那套 UI 提煉成可組態的 initRecordsPage
@@ -117,7 +117,7 @@ export function initRecordsPage(cfg) {
           options: Object.entries(laws).sort((a, b) => b[1] - a[1])
             .map(([value, count]) => ({ value, count, label: articleLabel(value), tip: `${lawShort}第 ${value} 條` })) },
       ],
-      onChange: () => { state.page = 1; renderAll(); },
+      onChange: () => { state.page = 1; renderAll(); return applyFilters().length; },
     });
   }
 

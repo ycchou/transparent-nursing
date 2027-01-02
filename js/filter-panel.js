@@ -10,10 +10,12 @@
 // groups：[{ key, title, options: [{ value, label?, count?, tip?, title?, dot? }], unit? }]
 //   unit（例：'個縣市'）：選項很多的區塊，手機上先顯示前 8 個，其餘按「更多 N 個縣市」展開。
 // 關鍵字二選一：keyword（面板內的搜尋框 placeholder）或 searchInput（頁面上既有的搜尋框元素）。
-import { escapeHtml } from './moderation.js?v=564061d590';
-import { icon } from './icons.js?v=564061d590';
+// onChange 回傳符合筆數時，手機底部的按鈕會顯示「查看結果（N 筆）」；countUnit 預設「筆」。
+import { escapeHtml } from './moderation.js?v=df2addc845';
+import { icon } from './icons.js?v=df2addc845';
 
 const PREVIEW = 8;
+const MOBILE_OPEN_MAX = 3;       // 手機上：區塊不多的頁面直接展開，少點一次
 const sectionOpen = new Map();   // key → boolean：使用者手動開合的狀態，重繪後不變
 const boundInputs = new WeakMap();   // 頁面既有搜尋框 → 目前的處理函式（重繪時不重複綁定）
 const isMobile = () => typeof matchMedia === 'function' && matchMedia('(max-width: 640px)').matches;
@@ -36,7 +38,7 @@ function clearFilters(state) {
   Object.keys(state).forEach((k) => { if (state[k] instanceof Set) state[k].clear(); else state[k] = ''; });
 }
 
-function groupHtml(g, state) {
+function groupHtml(g, state, openOnMobile) {
   const selected = state[g.key];
   const isExtra = (o, i) => !!g.unit && i >= PREVIEW && !selected.has(o.value);
   // 選項可能來自投稿或政府資料的任意字串 → 一律跳脫
@@ -49,7 +51,7 @@ function groupHtml(g, state) {
   }).join('');
   const hidden = g.options.filter(isExtra).length;
   const more = `更多 ${hidden} ${g.unit}`;
-  const open = sectionOpen.has(g.key) ? sectionOpen.get(g.key) : (!isMobile() || selected.size > 0);
+  const open = sectionOpen.has(g.key) ? sectionOpen.get(g.key) : (!isMobile() || openOnMobile || selected.size > 0);
   return `
     <details class="filter-section fs-collapsible" data-fs="${g.key}"${open ? ' open' : ''}>
       <summary>
@@ -61,7 +63,7 @@ function groupHtml(g, state) {
     </details>`;
 }
 
-export function mountFilterPanel(container, { state, groups, onChange, keyword, searchInput }) {
+export function mountFilterPanel(container, { state, groups, onChange, keyword, searchInput, countUnit = '筆' }) {
   if (!container) return;
   container.innerHTML = `
     <div class="filter-panel">
@@ -69,18 +71,33 @@ export function mountFilterPanel(container, { state, groups, onChange, keyword, 
         <h4>關鍵字</h4>
         <input id="filter-q" type="search" class="filter-search" aria-label="關鍵字" placeholder="${escapeHtml(keyword)}" value="${escapeHtml(state.q || '')}" />
       </div>` : ''}
-      ${groups.map((g) => groupHtml(g, state)).join('')}
-      <button id="filter-reset" type="button" class="btn btn-ghost filter-reset">清除全部條件</button>
+      ${groups.map((g) => groupHtml(g, state, groups.length <= MOBILE_OPEN_MAX)).join('')}
+      <div class="filter-actions">
+        <button id="filter-reset" type="button" class="btn btn-ghost filter-reset">清除全部條件</button>
+        <button id="filter-done" type="button" class="btn btn-primary filter-done">查看結果</button>
+      </div>
     </div>`;
 
-  const badge = container.closest('.stat-filter-panel')?.querySelector('.stat-filter-badge');
+  const panel = container.closest('.stat-filter-panel');
+  const badge = panel?.querySelector('.stat-filter-badge');
   const updateBadge = () => {
     if (!badge) return;
     const n = activeCount(state);
     badge.hidden = n === 0;
     badge.textContent = `已套用 ${n} 項`;
   };
-  const changed = () => { updateBadge(); onChange(); };
+  const done = container.querySelector('#filter-done');
+  const changed = () => {
+    updateBadge();
+    const n = onChange();
+    done.textContent = typeof n === 'number' ? `查看結果（${n.toLocaleString()} ${countUnit}）` : '查看結果';
+  };
+  // 手機：收起面板並回到面板位置，結果就在正下方
+  done.addEventListener('click', () => {
+    if (!panel) return;
+    panel.open = false;
+    panel.scrollIntoView({ block: 'start' });
+  });
   updateBadge();
 
   container.querySelectorAll('.filter-chip').forEach((chip) => {
@@ -125,7 +142,7 @@ export function mountFilterPanel(container, { state, groups, onChange, keyword, 
     clearFilters(state);
     sectionOpen.clear();
     if (searchInput) searchInput.value = '';
-    mountFilterPanel(container, { state, groups, onChange, keyword, searchInput });
+    mountFilterPanel(container, { state, groups, onChange, keyword, searchInput, countUnit });
     onChange();
   });
 }

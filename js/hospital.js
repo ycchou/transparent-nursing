@@ -5,22 +5,22 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { HOSP_PAGES } from './hospital-url.js?v=564061d590';
-import { renderIcons } from './icons.js?v=564061d590';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=564061d590';
+import { HOSP_PAGES } from './hospital-url.js?v=df2addc845';
+import { renderIcons } from './icons.js?v=df2addc845';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=df2addc845';
 
-import { notePwaIntent } from './pwa-prompt.js?v=564061d590';
+import { notePwaIntent } from './pwa-prompt.js?v=df2addc845';
 
-import { skeletonRows } from './skeleton.js?v=564061d590';
-import { escapeHtml } from './moderation.js?v=564061d590';
-import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
-import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=564061d590';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=564061d590';
+import { skeletonRows } from './skeleton.js?v=df2addc845';
+import { escapeHtml } from './moderation.js?v=df2addc845';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=df2addc845';
+import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=df2addc845';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=df2addc845';
 
-import { readCodeParam } from './hospital-merges.js?v=564061d590';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=564061d590';
-import { showToast } from './toast.js?v=564061d590';
-import { icon } from './icons.js?v=564061d590';
+import { readCodeParam } from './hospital-merges.js?v=df2addc845';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=df2addc845';
+import { showToast } from './toast.js?v=df2addc845';
+import { icon } from './icons.js?v=df2addc845';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -30,7 +30,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=564061d590';
+} from './hospital-sections.js?v=df2addc845';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -102,7 +102,7 @@ function renderHospitalList() {
 
   if (filtered.length === 0) {
     container.innerHTML = `<div class="nurse-picker-hint" style="padding:20px;color:var(--muted);">找不到符合條件的醫院。</div>`;
-    return;
+    return 0;
   }
 
   const grouped = { '醫學中心': [], '區域醫院': [], '地區醫院': [] };
@@ -138,6 +138,7 @@ function renderHospitalList() {
   container.querySelectorAll('button.nurse-hospital-chip').forEach((btn) => {
     btn.addEventListener('click', () => selectHospital(btn.dataset.code, true));
   });
+  return filtered.length;
 }
 
 // ---------- detail ----------
@@ -321,6 +322,7 @@ function setupFilters() {
     groups: [levelGroup(), cityGroup(state.merged)],
     searchInput: document.getElementById('hospital-search'),
     onChange: renderHospitalList,
+    countUnit: '家',
   });
 }
 

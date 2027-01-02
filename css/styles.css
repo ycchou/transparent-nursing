@@ -1397,7 +1397,10 @@ h1[id], h2[id], h3[id] {
 
 
 /* 可折疊的篩選區塊（js/filter-panel.js）：手機預設收起、標題旁顯示「已選 N」 */
-.filter-reset { width: 100%; margin-top: 8px; }
+.filter-actions { margin-top: 8px; }
+.filter-reset { width: 100%; }
+.filter-done { display: none; }   /* 手機才有 */
+.stat-filter-panel { scroll-margin-top: calc(var(--header-h) + 12px); }
 .nurse-picker-controls > .stat-filter-panel { flex: 1 1 100%; min-width: 0; box-shadow: none; }
 .fs-collapsible > summary {
   display: flex; align-items: center; gap: 8px;
@@ -1423,6 +1426,29 @@ h1[id], h2[id], h3[id] {
   .stat-filter-panel .stat-filter-body .filter-section { margin-bottom: 0; border-bottom: 1px solid var(--border-soft); padding-bottom: 6px; }
   .stat-filter-panel .stat-filter-body .filter-section:last-of-type { margin-bottom: 0; }
   .fs-collapsible[open] { padding-bottom: 12px; }
+  .fs-collapsible > summary { min-height: 48px; }
+  .stat-filter-panel .stat-filter-body .filter-section { padding-bottom: 0; }
+  .stat-filter-panel .stat-filter-body .filter-section:not(.fs-collapsible),
+  .stat-filter-panel .stat-filter-body .fs-collapsible[open] { padding-bottom: 12px; }
+  .filter-options { gap: 8px; }
+  .fs-more { min-height: 44px; margin-top: 4px; padding-right: 16px; }
+  /* iOS 輸入框字級小於 16px 會自動放大畫面 */
+  .filter-search.filter-search, .nurse-picker .nurse-picker-search { font-size: 16px; }
+  /* 「清除／查看結果」固定在畫面底部，選完不用捲到面板最下面；外層改 clip，hidden 會讓 sticky 失效 */
+  .stat-filter-panel { overflow: clip; }
+  .stat-filter-body { padding-bottom: 0; }
+  .filter-actions {
+    position: sticky; bottom: 0; z-index: 2;
+    display: flex; gap: 8px; margin: 0 -20px; padding: 10px 20px;
+    background: var(--surface); border-top: 1px solid var(--border-soft);
+  }
+  body.has-bottom-nav .filter-actions { bottom: calc(var(--bn-space) + 8px); transition: bottom .5s cubic-bezier(0.32, 0.72, 0, 1); }
+  body.bn-hidden .filter-actions { bottom: var(--safe-b); }
+  .filter-actions .btn { min-height: 44px; padding: 8px 12px; font-size: var(--fs-sm); white-space: nowrap; justify-content: center; }
+  .filter-reset { width: auto; flex: 0 0 auto; }
+  .filter-done { display: inline-flex; flex: 1; }
+  /* 面板展開時先收起捐款愛心，避免蓋住按鈕 */
+  body:has(.stat-filter-panel[open]) .donate-fab { display: none; }
 }
 /* ---------- Data Table ---------- */
 .data-table-wrap {
@@ -5975,7 +6001,7 @@ a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowr
   #filter-q,
   .donate-tier,
   .site-logo { min-height: 44px; }
-  .filter-chip { display: inline-flex; align-items: center; }
+  .filter-chip { display: inline-flex; align-items: center; gap: 4px; }
   /* 捐款浮標的 × 外觀 20px，點擊範圍擴到 44px */
   .donate-fab-close::before { content: ''; position: absolute; inset: -12px; }
   .comment-unlock-toggle { position: relative; }

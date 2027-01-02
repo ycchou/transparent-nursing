@@ -15,7 +15,7 @@
   #filter-q,
   .donate-tier,
   .site-logo { min-height: 44px; }
-  .filter-chip { display: inline-flex; align-items: center; }
+  .filter-chip { display: inline-flex; align-items: center; gap: 4px; }
   /* 捐款浮標的 × 外觀 20px，點擊範圍擴到 44px */
   .donate-fab-close::before { content: ''; position: absolute; inset: -12px; }
   .comment-unlock-toggle { position: relative; }

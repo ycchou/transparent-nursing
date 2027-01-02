@@ -6,10 +6,10 @@
 //     hospitals: [{ id, name, level, history: { "11207": {day, eve, night} } }]
 //   }
 
-import { hospitalHref } from './hospital-url.js?v=564061d590';
-import { renderIcons } from './icons.js?v=564061d590';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=564061d590';
-import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=564061d590';
+import { hospitalHref } from './hospital-url.js?v=df2addc845';
+import { renderIcons } from './icons.js?v=df2addc845';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=df2addc845';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=df2addc845';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -17,11 +17,11 @@ import {
   shiftStatus,
   classifyHospital as classifyHospitalView,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=564061d590';
-import { skeletonRows } from './skeleton.js?v=564061d590';
-import { escapeHtml } from './moderation.js?v=564061d590';
-import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
-import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=564061d590';
+} from './nurse-ratio-view.js?v=df2addc845';
+import { skeletonRows } from './skeleton.js?v=df2addc845';
+import { escapeHtml } from './moderation.js?v=df2addc845';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=df2addc845';
+import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=df2addc845';
 
 const DATA_URL = 'data/nurse-ratio.json?v=01e06bc301';
 
@@ -159,6 +159,7 @@ function renderHospitalList() {
   container.querySelectorAll('.nurse-hospital-chip').forEach((btn) => {
     btn.addEventListener('click', () => selectHospital(btn.dataset.id, true));
   });
+  return filtered.length;
 }
 
 // ===== 醫院詳情渲染 =====
@@ -280,6 +281,7 @@ function setupFilters() {
     groups: [levelGroup(), complianceGroup(), cityGroup(state.data.hospitals)],
     searchInput: document.getElementById('hospital-search'),
     onChange: renderHospitalList,
+    countUnit: '家',
   });
 }
 

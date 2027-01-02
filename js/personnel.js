@@ -2,20 +2,20 @@
 // 資料：data/personnel-index.json（picker 清單）＋ data/personnel/{code}.json（單院時間序列）
 // 來源：衛福部「醫院醫事人力持續性監測結果」。
 
-import { hospitalHref } from './hospital-url.js?v=564061d590';
-import { renderIcons, icon } from './icons.js?v=564061d590';
-import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=564061d590';
+import { hospitalHref } from './hospital-url.js?v=df2addc845';
+import { renderIcons, icon } from './icons.js?v=df2addc845';
+import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=df2addc845';
 import {
   CAT_COLORS, BED_COLORS, DEFAULT_ON, mLabel, baseLineCfg,
   renderStaffChart, renderBedChart, loadPersonnelHospital, latestMonthTable,
-} from './personnel-view.js?v=564061d590';
-import { renderBedFacilities } from './beds-view.js?v=564061d590';
-import { showToast } from './toast.js?v=564061d590';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=564061d590';
-import { skeletonRows } from './skeleton.js?v=564061d590';
-import { escapeHtml } from './moderation.js?v=564061d590';
-import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
-import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=564061d590';
+} from './personnel-view.js?v=df2addc845';
+import { renderBedFacilities } from './beds-view.js?v=df2addc845';
+import { showToast } from './toast.js?v=df2addc845';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=df2addc845';
+import { skeletonRows } from './skeleton.js?v=df2addc845';
+import { escapeHtml } from './moderation.js?v=df2addc845';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=df2addc845';
+import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=df2addc845';
 
 const INDEX_URL = 'data/personnel-index.json?v=f255d5bf10';   // 帶版本號：改版後不會讀到舊快取（stamp-assets 維護）
 const AGG_URL = 'data/personnel-aggregate.json';
@@ -63,7 +63,7 @@ function renderHospitalList() {
   if (countEl) countEl.textContent = `${filtered.length.toLocaleString()} 家`;
   if (filtered.length === 0) {
     container.innerHTML = `<div class="nurse-picker-hint" style="padding:20px;color:var(--muted);">找不到符合條件的醫院。</div>`;
-    return;
+    return 0;
   }
 
   const grouped = { '醫學中心': [], '區域醫院': [], '地區醫院': [] };
@@ -92,6 +92,7 @@ function renderHospitalList() {
   container.querySelectorAll('.nurse-hospital-chip').forEach((btn) => {
     btn.addEventListener('click', () => selectHospital(btn.dataset.id, true));
   });
+  return filtered.length;
 }
 
 function setupFilters() {
@@ -100,6 +101,7 @@ function setupFilters() {
     groups: [levelGroup(), cityGroup(state.index)],
     searchInput: document.getElementById('personnel-search'),
     onChange: renderHospitalList,
+    countUnit: '家',
   });
 }
 
