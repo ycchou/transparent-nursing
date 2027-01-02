@@ -14,12 +14,9 @@
 /* 標題旁的主色圖示 */
 .ico-primary { color: var(--primary); vertical-align: middle; }
 
-/* 篩選列：「標籤：」＋選項（違規紀錄等頁的篩選面板） */
-.filter-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.filter-row-label { color: var(--ink) !important; min-width: 84px; }
+/* 篩選面板的關鍵字輸入框 */
 .filter-search {
-  flex: 1;
-  min-width: 200px;
+  width: 100%;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 8px;

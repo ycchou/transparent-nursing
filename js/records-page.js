@@ -1,20 +1,19 @@
 // records-page.js — 違規紀錄頁（勞檢／性平／職安共用）的畫面：KPI、篩選、表格（手機為卡片）、分頁、詳情彈窗。
-import { hospitalHref } from './hospital-url.js?v=4242565208';
-import { getShort as getHospitalShort } from './hospital-shortname.js?v=4242565208';
-import { normalizeInstitutionName } from './institution-name.js?v=4242565208';
-import { icon, renderIcons } from './icons.js?v=4242565208';
-import { ensureTooltip } from './tooltip.js?v=4242565208';
-import { pageSlice, renderPagination } from './pagination.js?v=4242565208';
-import { escapeHtml } from './moderation.js?v=4242565208';
-import { formatROCDate, fmtFine, fineToWan, debounce } from './records-format.js?v=4242565208';
+import { hospitalHref } from './hospital-url.js?v=564061d590';
+import { getShort as getHospitalShort } from './hospital-shortname.js?v=564061d590';
+import { normalizeInstitutionName } from './institution-name.js?v=564061d590';
+import { icon, renderIcons } from './icons.js?v=564061d590';
+import { ensureTooltip } from './tooltip.js?v=564061d590';
+import { pageSlice, renderPagination } from './pagination.js?v=564061d590';
+import { escapeHtml } from './moderation.js?v=564061d590';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
+import { formatROCDate, fmtFine, fineToWan } from './records-format.js?v=564061d590';
 
 // ============================================================
 // UI Factory：把 violations.html 那套 UI 提煉成可組態的 initRecordsPage
 // 需要 HTML 有以下 DOM ID（各頁面共用）：
 //   records-kpi-total / -orgs / -fine / -latest
-//   records-filter-badge
-//   records-search
-//   records-loc-filter / -law-filter
+//   filter-panel（篩選面板，見 js/filter-panel.js）
 //   records-count
 //   records-table-container
 // ============================================================
@@ -54,13 +53,14 @@ export function initRecordsPage(cfg) {
     storageDomId = 'records-detail-modal',
   } = cfg;
 
-  const state = { rows: [], q: '', location: 'all', article: 'all', page: 1 };
+  const state = { rows: [], page: 1 };
+  const filters = createFilters(['location', 'article']);
 
   function applyFilters() {
-    const q = state.q.toLowerCase();
+    const q = filters.q.toLowerCase();
     return state.rows.filter((r) => {
-      if (state.location !== 'all' && r.location !== state.location) return false;
-      if (state.article !== 'all' && !(r.articles || []).includes(state.article)) return false;
+      if (!matches(filters.location, r.location)) return false;
+      if (filters.article.size && !(r.articles || []).some((a) => filters.article.has(a))) return false;
       if (q) {
         const short = getHospitalShort(r.institutionName) || '';
         const hay = `${r.institutionName} ${short} ${r.lawArticle} ${r.lawDesc} ${r.location} ${r.locationRaw || ''} ${r.docId}`.toLowerCase();
@@ -96,62 +96,28 @@ export function initRecordsPage(cfg) {
     setKpi('records-kpi-latest', latest ? formatROCDate(latest) : '—', { isText: true });
   }
 
-  function renderLocationFilter() {
-    const groups = {};
+  function renderFilterPanel() {
+    const locs = {};
+    const laws = {};
     state.rows.forEach((r) => {
+      (r.articles || []).forEach((a) => { laws[a] = (laws[a] || 0) + 1; });
       if (!r.location) return;
-      if (!groups[r.location]) groups[r.location] = { n: 0, rawSet: new Set() };
-      groups[r.location].n++;
-      if (r.locationRaw && r.locationRaw !== r.location) {
-        groups[r.location].rawSet.add(r.locationRaw);
-      }
+      const g = locs[r.location] || (locs[r.location] = { n: 0, raw: new Set() });
+      g.n++;
+      if (r.locationRaw && r.locationRaw !== r.location) g.raw.add(r.locationRaw);
     });
-    const sorted = Object.entries(groups).sort((a, b) => b[1].n - a[1].n);
-    const items = [
-      { slug: 'all', name: '全部', tip: null, n: state.rows.length },
-      ...sorted.map(([loc, g]) => ({
-        slug: loc, name: loc,
-        tip: g.rawSet.size ? Array.from(g.rawSet).join(' / ') : null,
-        n: g.n,
-      })),
-    ];
-    const el = document.getElementById('records-loc-filter');
-    if (!el) return;
-    el.innerHTML = items.map((it) => {
-      const tipAttr = it.tip ? `data-tip="${it.tip.replaceAll('"', '&quot;')}"` : '';
-      return `<span class="filter-chip ${state.location === it.slug ? 'active' : ''}" data-slug="${it.slug}" ${tipAttr}>${it.name} <span class="chip-count">${it.n}</span></span>`;
-    }).join('');
-    el.querySelectorAll('.filter-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        state.location = chip.dataset.slug;
-        state.page = 1;
-        renderLocationFilter();
-        renderAll();
-      });
-    });
-  }
-
-  function renderLawFilter() {
-    const counts = {};
-    state.rows.forEach((r) => (r.articles || []).forEach((a) => { counts[a] = (counts[a] || 0) + 1; }));
-    const top = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-    const items = [
-      { slug: 'all', name: '全部', tip: null, n: state.rows.length },
-      ...top.map(([a, n]) => ({ slug: a, name: articleLabel(a), tip: `${lawShort}第 ${a} 條`, n })),
-    ];
-    const el = document.getElementById('records-law-filter');
-    if (!el) return;
-    el.innerHTML = items.map((it) => {
-      const tipAttr = it.tip ? `data-tip="${it.tip}"` : '';
-      return `<span class="filter-chip ${state.article === it.slug ? 'active' : ''}" data-slug="${it.slug}" ${tipAttr}>${it.name} <span class="chip-count">${it.n}</span></span>`;
-    }).join('');
-    el.querySelectorAll('.filter-chip').forEach((chip) => {
-      chip.addEventListener('click', () => {
-        state.article = chip.dataset.slug;
-        state.page = 1;
-        renderLawFilter();
-        renderAll();
-      });
+    mountFilterPanel(document.getElementById('filter-panel'), {
+      state: filters,
+      keyword: '搜尋機構名稱、條款、敘述...',
+      groups: [
+        { key: 'location', title: '地點', unit: '個縣市',
+          options: Object.entries(locs).sort((a, b) => b[1].n - a[1].n)
+            .map(([value, g]) => ({ value, count: g.n, tip: [...g.raw].join(' / ') })) },
+        { key: 'article', title: '違反法條', unit: '項法條',
+          options: Object.entries(laws).sort((a, b) => b[1] - a[1])
+            .map(([value, count]) => ({ value, count, label: articleLabel(value), tip: `${lawShort}第 ${value} 條` })) },
+      ],
+      onChange: () => { state.page = 1; renderAll(); },
     });
   }
 
@@ -187,10 +153,7 @@ export function initRecordsPage(cfg) {
 
     const countEl = document.getElementById('records-count');
     if (countEl) countEl.textContent =
-      `共 ${filtered.length.toLocaleString()} 筆${state.rows.length !== filtered.length ? `（已套用篩選 / 全部 ${state.rows.length.toLocaleString()} 筆）` : ''}`;
-
-    const badge = document.getElementById('records-filter-badge');
-    if (badge) badge.hidden = !(state.location !== 'all' || state.article !== 'all' || state.q);
+      `共 ${filtered.length.toLocaleString()} 筆${activeCount(filters) ? `（已套用篩選 / 全部 ${state.rows.length.toLocaleString()} 筆）` : ''}`;
 
     const c = document.getElementById('records-table-container');
     if (!c) return;
@@ -404,23 +367,13 @@ export function initRecordsPage(cfg) {
     try {
       state.rows = await loader.load();
       renderKPI();
-      renderLocationFilter();
-      renderLawFilter();
+      renderFilterPanel();
       renderAll();
       renderIcons();
       ensureTooltip();
 
       // 載入違規對照表後重繪表格，讓可對應的機構名稱變成整合檔案連結
       ensureViolHospitalMap().then(() => renderAll());
-
-      const input = document.getElementById('records-search');
-      if (input) {
-        input.addEventListener('input', debounce(() => {
-          state.q = (input.value || '').trim();
-          state.page = 1;
-          renderAll();
-        }, 200));
-      }
 
       if (pendingDeepLinkId) {
         const target = state.rows.find((r) => r.id === pendingDeepLinkId);

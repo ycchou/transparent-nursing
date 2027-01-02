@@ -2,17 +2,18 @@
 //
 // 資料/圖表共用 js/financials-view.js；名稱↔代碼/簡稱重用 js/hospital-shortname.js
 
-import { hospitalHref } from './hospital-url.js?v=4242565208';
-import { renderIcons, icon } from './icons.js?v=4242565208';
-import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=4242565208';
+import { hospitalHref } from './hospital-url.js?v=564061d590';
+import { renderIcons, icon } from './icons.js?v=564061d590';
+import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=564061d590';
 import {
   ensureFinancialsLoaded, getAllFinancials, getFinancials, getFinancialFields,
   parseNum, formatVal, signClass, formatRocYear, renderFinancialTrendChart,
-} from './financials-view.js?v=4242565208';
-import { reportMergedInfo, registerFormerCodes, readCodeParam } from './hospital-merges.js?v=4242565208';
-import { skeletonRows } from './skeleton.js?v=4242565208';
-import { escapeHtml } from './moderation.js?v=4242565208';
-import { levelSlug } from './picker-filters.js?v=4242565208';
+} from './financials-view.js?v=564061d590';
+import { reportMergedInfo, registerFormerCodes, readCodeParam } from './hospital-merges.js?v=564061d590';
+import { skeletonRows } from './skeleton.js?v=564061d590';
+import { escapeHtml } from './moderation.js?v=564061d590';
+import { createFilters, mountFilterPanel, matches } from './filter-panel.js?v=564061d590';
+import { levelGroup, levelSlug } from './picker-filters.js?v=564061d590';
 
 const LEVEL_ORDER = ['醫學中心', '區域醫院', '地區醫院', '精神科醫院', '精神科教學醫院', '診所', '其他'];
 const REGION_ORDER = ['臺北', '北區', '中區', '南區', '高屏', '東區'];
@@ -38,13 +39,12 @@ const state = {
   fields: {},
   year: null,
   view: 'finance',
-  levelFilter: 'all',
-  regionFilter: 'all',
-  searchQuery: '',
   sortKey: 'F3',
   sortDir: 'desc',
   currentCode: null,
 };
+
+const filters = createFilters(['level', 'region']);
 
 function currentColumns() {
   return COLUMN_SETS[state.view] || COLUMN_SETS.finance;
@@ -106,45 +106,22 @@ function renderYearSelect() {
   el.value = state.year;
   el.addEventListener('change', () => {
     state.year = el.value;
-    renderLevelFilter();
-    renderRegionFilter();
+    renderFilterPanel();
     renderTable();
   });
 }
 
-function renderLevelFilter() {
-  const el = document.getElementById('fin-level-filter');
-  if (!el) return;
+// 層級、分區的選項依年度而異；換年度後已不存在的選項一併取消
+function renderFilterPanel() {
   const levels = allLevels(state.year);
-  if (!levels.includes(state.levelFilter)) state.levelFilter = 'all';
-  el.innerHTML = `
-    <button type="button" class="nurse-level-filter ${state.levelFilter === 'all' ? 'active' : ''}" data-level="all">全部</button>
-    ${levels.map((lv) => `<button type="button" class="nurse-level-filter ${state.levelFilter === lv ? 'active' : ''}" data-level="${escapeHtml(lv)}">${escapeHtml(lv)}</button>`).join('')}
-  `;
-  el.querySelectorAll('.nurse-level-filter').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.levelFilter = btn.dataset.level;
-      el.querySelectorAll('.nurse-level-filter').forEach((b) => b.classList.toggle('active', b.dataset.level === state.levelFilter));
-      renderTable();
-    });
-  });
-}
-
-function renderRegionFilter() {
-  const el = document.getElementById('fin-region-filter');
-  if (!el) return;
   const regions = allRegions(state.year);
-  if (!regions.includes(state.regionFilter)) state.regionFilter = 'all';
-  el.innerHTML = `
-    <button type="button" class="nurse-level-filter ${state.regionFilter === 'all' ? 'active' : ''}" data-region="all">全部</button>
-    ${regions.map((rg) => `<button type="button" class="nurse-level-filter ${state.regionFilter === rg ? 'active' : ''}" data-region="${escapeHtml(rg)}">${escapeHtml(rg)}</button>`).join('')}
-  `;
-  el.querySelectorAll('.nurse-level-filter').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.regionFilter = btn.dataset.region;
-      el.querySelectorAll('.nurse-level-filter').forEach((b) => b.classList.toggle('active', b.dataset.region === state.regionFilter));
-      renderTable();
-    });
+  filters.level.forEach((v) => { if (!levels.includes(v)) filters.level.delete(v); });
+  filters.region.forEach((v) => { if (!regions.includes(v)) filters.region.delete(v); });
+  mountFilterPanel(document.getElementById('filter-panel'), {
+    state: filters,
+    groups: [levelGroup(levels), { key: 'region', title: '分區', options: regions.map((value) => ({ value })) }],
+    searchInput: document.getElementById('fin-search'),
+    onChange: renderTable,
   });
 }
 
@@ -171,25 +148,15 @@ function renderViewTabs() {
   });
 }
 
-function setupSearch() {
-  const s = document.getElementById('fin-search');
-  if (!s) return;
-  let t;
-  s.addEventListener('input', () => {
-    clearTimeout(t);
-    t = setTimeout(() => { state.searchQuery = (s.value || '').trim().toLowerCase(); renderTable(); }, 200);
-  });
-}
-
 // ---------- 比較表 ----------
 function filteredRows() {
-  const q = state.searchQuery;
+  const q = filters.q.toLowerCase();
   const out = [];
   getAllFinancials().forEach((h) => {
     const r = rowForYear(h, state.year);
     if (!r) return;
-    if (state.levelFilter !== 'all' && r.HOSP_CNT_TYPNAM !== state.levelFilter) return;
-    if (state.regionFilter !== 'all' && r.REGION !== state.regionFilter) return;
+    if (!matches(filters.level, r.HOSP_CNT_TYPNAM)) return;
+    if (!matches(filters.region, r.REGION)) return;
     if (q) {
       const short = getShortByCode(h.code) || getShort(h.name) || h.shortName || '';
       const hay = `${h.name} ${short} ${h.code}`.toLowerCase();
@@ -369,9 +336,7 @@ export async function initFinancials() {
 
     renderYearSelect();
     renderViewTabs();
-    renderLevelFilter();
-    renderRegionFilter();
-    setupSearch();
+    renderFilterPanel();
     renderTable();
     window.addEventListener('hospitalShortNamesReady', () => renderTable(), { once: true });
 

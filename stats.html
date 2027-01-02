@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
   <!-- 軟鎖總開關（js/gate.js）：鎖定期非公開頁導向 coming-soon -->
-  <script src="./js/gate.js?v=4242565208"></script>
-  <script src="./js/shell.js?v=4242565208"></script>
+  <script src="./js/gate.js?v=564061d590"></script>
+  <script src="./js/shell.js?v=564061d590"></script>
 
   <!-- SEO -->
   <title>統計摘要 — 護理職場透明化運動</title>
@@ -49,26 +49,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=6245a0b52e" />
+  <link rel="stylesheet" href="css/styles.css?v=442d2a0cf8" />
 
     <!-- modulepreload：平行載入 ES module 鏈（首次造訪快 30-50%） -->
-  <link rel="modulepreload" href="./js/charts.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/components.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/config.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/data-loader.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/env.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/fresh-data.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/icons.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/official-stats.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/pwa-prompt.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/scroll-hint.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/sheet-fetch.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/stats-detail.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/stats-kpi.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/stats-schema.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/theme.js?v=4242565208" />
-  <link rel="modulepreload" href="./js/toast.js?v=4242565208" />
+  <link rel="modulepreload" href="./js/charts.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/components.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/config.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/data-loader.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/env.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/filter-panel.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/filters.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/fresh-data.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/hospital-shortname.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/icons.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/institution-name.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/moderation.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/official-stats.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/pull-to-refresh.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/pwa-prompt.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/scroll-hint.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/sheet-fetch.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/stats-detail.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/stats-kpi.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/stats-schema.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/theme.js?v=564061d590" />
+  <link rel="modulepreload" href="./js/toast.js?v=564061d590" />
 
   <!-- JSON-LD Structured Data：官方參考數據四份資料集 -->
   <script type="application/ld+json">
@@ -231,7 +236,7 @@
     </div>
   </section>
 
-  <!-- 篩選條件：單位類型 + 機構類別 + 地點（預設收折） -->
+  <!-- 篩選條件：單位類型＋與分享平台相同的條件（預設收折） -->
   <section style="padding:0 0 32px;">
     <div class="container">
       <details class="filter-panel stat-filter-panel">
@@ -246,18 +251,7 @@
           </span>
         </summary>
         <div class="stat-filter-body">
-          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-            <strong class="filter-row-label">單位類型：</strong>
-            <div class="filter-options" id="stat-cat-filter"></div>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-            <strong class="filter-row-label">機構類別：</strong>
-            <div class="filter-options" id="stat-inst-filter"></div>
-          </div>
-          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-            <strong class="filter-row-label">地點：</strong>
-            <div class="filter-options" id="stat-loc-filter"></div>
-          </div>
+          <div id="filter-panel"></div>
         </div>
       </details>
     </div>
@@ -327,7 +321,7 @@
       <div class="chart-card" style="margin-top:24px;">
         <div class="chart-card-header"><div>
           <h3>各工作場域薪資</h3>
-          <div class="chart-sub">P25／中位數／P75，只套用機構類別與地點篩選</div>
+          <div class="chart-sub">P25／中位數／P75，不受「單位類型」篩選影響</div>
         </div></div>
         <div id="sd-salary-table"></div>
       </div>
@@ -356,7 +350,7 @@
       <div class="chart-card">
         <div class="chart-card-header"><div>
           <h3 id="labor-title">各類別比較</h3>
-          <div class="chart-sub">綠色較好、紅色較差；括號內為作答筆數，少於 5 筆不顯示。只套用機構類別與地點篩選。</div>
+          <div class="chart-sub">綠色較好、紅色較差；括號內為作答筆數，少於 5 筆不顯示。不受「單位類型」篩選影響。</div>
         </div></div>
         <div id="labor-field-chips" class="sd-chip-groups"></div>
         <div class="chart-canvas-wrap" style="height:460px;"><canvas id="chart-labor"></canvas></div>
@@ -768,21 +762,23 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js" defer></script>
   <script type="module">
-    import { CATEGORIES } from './js/config.js?v=4242565208';
-    import { mountLayout } from './js/components.js?v=4242565208';
-    import { renderIcons } from './js/icons.js?v=4242565208';
-    import { loadAll } from './js/data-loader.js?v=4242565208';
+    import { CATEGORIES } from './js/config.js?v=564061d590';
+    import { mountLayout } from './js/components.js?v=564061d590';
+    import { renderIcons } from './js/icons.js?v=564061d590';
+    import { createFilterState, renderFilters, applyFilters } from './js/filters.js?v=564061d590';
+    import { ensureLoaded as ensureShortLoaded } from './js/hospital-shortname.js?v=564061d590';
+    import { loadAll } from './js/data-loader.js?v=564061d590';
     import {
       chartCategoryDistribution, chartInstitutionStacked, chartHoursHistogram,
       chartOvertimePolicy, chartRecommend, chartAtmosphereByCategory,
       chartLocationDistribution, chartSalaryDistribution, chartFieldByCategory,
-    } from './js/charts.js?v=4242565208';
+    } from './js/charts.js?v=564061d590';
     import {
       renderOfficialSourceA, renderOfficialSourceB, renderOfficialSourceC, renderOfficialSourceD,
-    } from './js/official-stats.js?v=4242565208';
+    } from './js/official-stats.js?v=564061d590';
     import {
       computeExtraKpis, renderSpecificSection, renderSalaryTable, renderYearsDistribution,
-    } from './js/stats-detail.js?v=4242565208';
+    } from './js/stats-detail.js?v=564061d590';
 
     mountLayout();
     renderIcons();
@@ -833,19 +829,9 @@
     });
     if (location.hash === '#official') switchTab('official');
 
-    // 台灣全部縣市（與 filters.js 一致）
-    const LOCATIONS = [
-      '台北市', '新北市', '基隆市', '桃園市', '新竹市', '新竹縣',
-      '苗栗縣', '台中市', '彰化縣', '南投縣', '雲林縣',
-      '嘉義市', '嘉義縣', '台南市', '高雄市', '屏東縣',
-      '宜蘭縣', '花蓮縣', '台東縣',
-      '澎湖縣', '金門縣', '連江縣',
-    ];
+    const state = { rows: [], laborField: 'weeklyHours', specCat: 'ward' };
 
-    // 機構類別（與 filters.js / 表格一致）
-    const INSTITUTION_TYPES = ['醫學中心', '區域醫院', '地區醫院', '診所', '護理之家', '長照機構', '居護所', '其他'];
-
-    const state = { category: 'all', institutionType: 'all', location: 'all', rows: [], laborField: 'weeklyHours', specCat: 'ward' };
+    const filters = createFilterState(['category']);
 
     // 跨類別比較可切換的題目（10 類表單共通題）；選項依「好 → 差」排列（決定綠→紅的顏色順序）
     const RATING_DESC = ['5', '4', '3', '2', '1'];
@@ -891,46 +877,18 @@
         });
       });
     }
-    // 跨類別比較：只套用機構類別、地點篩選（工作場域篩選會讓其他類別消失，就沒得比了）
+    // 跨類別比較：不套用單位類型（其他類別會消失，就沒得比了）
     function renderLaborChart() {
-      let rs = state.rows;
-      if (state.institutionType !== 'all') rs = rs.filter((r) => r.institutionType === state.institutionType);
-      if (state.location !== 'all') rs = rs.filter((r) => r.location === state.location);
+      const rs = rowsAllCategories();
       const field = LABOR_FIELDS.find((f) => f.key === state.laborField) || LABOR_FIELDS[0];
       document.getElementById('labor-title').textContent = `${field.name}：各類別比較`;
       chartFieldByCategory(document.getElementById('chart-labor'), rs, field);
     }
 
-    const catFilterEl  = document.getElementById('stat-cat-filter');
-    const instFilterEl = document.getElementById('stat-inst-filter');
-    const locFilterEl  = document.getElementById('stat-loc-filter');
-
-    function makeChipRenderer(el, stateKey, items, rerender) {
-      el.innerHTML = items.map((it) =>
-        `<span class="filter-chip ${state[stateKey] === it.slug ? 'active' : ''}" data-slug="${it.slug}">${it.name}</span>`
-      ).join('');
-      el.querySelectorAll('.filter-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          state[stateKey] = chip.dataset.slug;
-          rerender();
-          renderAll();
-        });
-      });
-    }
-
-    function renderCatFilter() {
-      const items = [{ slug: 'all', name: '全部' }, ...CATEGORIES.map((c) => ({ slug: c.slug, name: c.name }))];
-      makeChipRenderer(catFilterEl, 'category', items, renderCatFilter);
-    }
-
-    function renderInstFilter() {
-      const items = [{ slug: 'all', name: '全部' }, ...INSTITUTION_TYPES.map((t) => ({ slug: t, name: t }))];
-      makeChipRenderer(instFilterEl, 'institutionType', items, renderInstFilter);
-    }
-
-    function renderLocFilter() {
-      const items = [{ slug: 'all', name: '全部' }, ...LOCATIONS.map((l) => ({ slug: l, name: l }))];
-      makeChipRenderer(locFilterEl, 'location', items, renderLocFilter);
+    function setupFilters() {
+      renderFilters(document.getElementById('filter-panel'), filters, renderAll, state.rows, [
+        { key: 'category', title: '單位類型', options: CATEGORIES.map((c) => ({ value: c.slug, label: c.name })) },
+      ]);
     }
 
     // 各場域專屬題目：自己的類別選擇；上方篩了單一類別時跟著切過去
@@ -942,23 +900,17 @@
         chip.addEventListener('click', () => { state.specCat = chip.dataset.slug; renderSpecChips(); renderSpec(); });
       });
     }
-    // 只套用機構類別、地點篩選（類別由上方 chips 決定）
-    function rowsInstLoc() {
-      let rs = state.rows;
-      if (state.institutionType !== 'all') rs = rs.filter((r) => r.institutionType === state.institutionType);
-      if (state.location !== 'all') rs = rs.filter((r) => r.location === state.location);
-      return rs;
+    // 套用單位類型以外的所有條件
+    function rowsAllCategories() {
+      return applyFilters(state.rows, filters);
     }
     function renderSpec() {
-      renderSpecificSection(document.getElementById('sd-spec'), rowsInstLoc(), state.specCat);
+      renderSpecificSection(document.getElementById('sd-spec'), rowsAllCategories(), state.specCat);
     }
 
     function filtered() {
-      let rs = state.rows;
-      if (state.category !== 'all') rs = rs.filter((r) => r._category === state.category);
-      if (state.institutionType !== 'all') rs = rs.filter((r) => r.institutionType === state.institutionType);
-      if (state.location !== 'all') rs = rs.filter((r) => r.location === state.location);
-      return rs;
+      const rs = rowsAllCategories();
+      return filters.category.size ? rs.filter((r) => filters.category.has(r._category)) : rs;
     }
 
     function setKpi(id, html, opts = {}) {
@@ -990,17 +942,9 @@
       setKpi('kpi-violence', pctOr(x.violencePct));
     }
 
-    function updateFilterBadge() {
-      const badge = document.getElementById('stat-filter-badge');
-      if (!badge) return;
-      const active = state.category !== 'all' || state.institutionType !== 'all' || state.location !== 'all';
-      badge.hidden = !active;
-    }
-
     function renderAll() {
       const rs = filtered();
       renderKPI();
-      updateFilterBadge();
       const byCat = {};
       CATEGORIES.forEach((c) => { byCat[c.slug] = state.rows.filter((r) => r._category === c.slug).length; });
 
@@ -1015,18 +959,18 @@
       chartLocationDistribution(document.getElementById('chart-location'), rs);
       chartSalaryDistribution(document.getElementById('chart-salary'), rs, document.getElementById('salary-stats'));
       renderYearsDistribution(document.getElementById('sd-years'), rs);
-      renderSalaryTable(document.getElementById('sd-salary-table'), rowsInstLoc());
+      renderSalaryTable(document.getElementById('sd-salary-table'), rowsAllCategories());
       renderLaborChart();
       // 上方只篩一個類別時，專屬題目跟著切到那一類
-      if (state.category !== 'all' && state.category !== state.specCat) { state.specCat = state.category; renderSpecChips(); }
+      const [onlyCat] = filters.category.size === 1 ? filters.category : [];
+      if (onlyCat && onlyCat !== state.specCat) { state.specCat = onlyCat; renderSpecChips(); }
       renderSpec();
     }
 
     try {
       state.rows = await loadAll();
-      renderCatFilter();
-      renderInstFilter();
-      renderLocFilter();
+      ensureShortLoaded().catch(() => {});   // 關鍵字可用醫院簡稱搜尋
+      setupFilters();
       renderLaborChips();
       renderSpecChips();
       renderAll();

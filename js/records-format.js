@@ -83,12 +83,6 @@ export function fineToWan(n) {
   return wan.toFixed(1).replace(/\.0$/, '');
 }
 
-// Debounce
-export function debounce(fn, ms) {
-  let t;
-  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
-}
-
 // 讀 localStorage 拿目前 cache 的筆數（給 records.html 頂部 sub-tab 徽章用）
 // 完全不 fetch、不解析日期，成本極低
 export function getCachedCount(storageKey) {
@@ -103,4 +97,4 @@ export function getCachedCount(storageKey) {
 
 // HTML escape（給 modal 內文字用）
 // 與全站共用同一份（含引號跳脫）；其他模組仍可從這裡 import
-export { escapeHtml } from './moderation.js?v=4242565208';
+export { escapeHtml } from './moderation.js?v=564061d590';

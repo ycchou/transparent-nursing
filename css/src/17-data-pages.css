@@ -435,31 +435,7 @@ a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowr
 .nurse-compliance-explain .status-watch-txt  { color: var(--warning-text); }
 .nurse-compliance-explain .status-danger-txt { color: var(--danger); }
 
-/* 地點篩選：跟合規按鈕同款樣式（不同 data attribute） */
-.nurse-city-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 12px;
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  background: var(--border-soft);
-  color: var(--ink-soft);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
-.nurse-city-filter:hover { border-color: var(--primary); }
-.nurse-city-filter.active {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-}
-.nurse-city-filter.active span { color: rgba(255,255,255,0.85) !important; }
-
-/* 合規篩選按鈕列（多列時排版） */
+/* 切換按鈕列（財務頁的指標切換） */
 .nurse-picker-filter-row {
   display: flex;
   align-items: center;
@@ -472,34 +448,6 @@ a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowr
   font-weight: 600;
   white-space: nowrap;
 }
-.nurse-compliance-filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  font-size: var(--fs-sm);
-  font-weight: 500;
-  background: var(--border-soft);
-  color: var(--ink-soft);
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-family: inherit;
-}
-.nurse-compliance-filter:hover { border-color: var(--primary); }
-.nurse-compliance-filter.active {
-  background: var(--primary);
-  color: white;
-  border-color: var(--primary);
-}
-.nurse-compliance-filter.active .nurse-filter-count { color: rgba(255,255,255,0.85); }
-.nurse-filter-count {
-  color: var(--muted);
-  font-size: var(--fs-2xs);
-  font-variant-numeric: tabular-nums;
-}
-
 /* 合規狀態 dot (chip 上的小點) + badge (詳情頁的標籤) */
 .nurse-compliance-dot {
   display: inline-block;
@@ -585,25 +533,9 @@ a.nurse-hospital-chip { display: block; text-decoration: none; white-space: nowr
 
 /* 篩選 chip 內的計數：原本是 inline 的 0.78em＋opacity .6（約 10px、對比不足） */
 .chip-count { font-size: var(--fs-2xs); color: var(--muted); font-variant-numeric: tabular-nums; }
-.nurse-city-filter.active .chip-count,
 .filter-chip.active .chip-count { color: rgba(255,255,255,0.9) !important; }
 
-/* 縣市篩選：手機改單列橫向捲動。22 顆 chip 折成 8 行會把結果區推到一屏半之後 */
 @media (max-width: 640px) {
-  #city-filter {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    overscroll-behavior-x: contain;
-    flex: 1 1 100%;
-    min-width: 0;
-    padding-right: 24px;
-    mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
-  }
-  #city-filter::-webkit-scrollbar { display: none; }
-  #city-filter .nurse-city-filter { flex-shrink: 0; white-space: nowrap; }
   .nurse-picker-filter-row { min-width: 0; width: 100%; }
 }
 

@@ -5,21 +5,22 @@
 //   - 分享平台：眾包 CSV（data-loader.loadAll），以機構名稱/簡稱比對
 //   - 違規紀錄：勞檢/性平/職安三支 Sheet，以 data/violations-hospital-map.json（名稱→代號）比對
 
-import { HOSP_PAGES } from './hospital-url.js?v=4242565208';
-import { renderIcons } from './icons.js?v=4242565208';
-import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=4242565208';
+import { HOSP_PAGES } from './hospital-url.js?v=564061d590';
+import { renderIcons } from './icons.js?v=564061d590';
+import { getShort, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=564061d590';
 
-import { notePwaIntent } from './pwa-prompt.js?v=4242565208';
+import { notePwaIntent } from './pwa-prompt.js?v=564061d590';
 
-import { skeletonRows } from './skeleton.js?v=4242565208';
-import { escapeHtml } from './moderation.js?v=4242565208';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=4242565208';
-import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=4242565208';
+import { skeletonRows } from './skeleton.js?v=564061d590';
+import { escapeHtml } from './moderation.js?v=564061d590';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
+import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=564061d590';
+import { state, loadBaseData, ensurePlatformRows, ensureViolRows } from './hospital-data.js?v=564061d590';
 
-import { readCodeParam } from './hospital-merges.js?v=4242565208';
-import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=4242565208';
-import { showToast } from './toast.js?v=4242565208';
-import { icon } from './icons.js?v=4242565208';
+import { readCodeParam } from './hospital-merges.js?v=564061d590';
+import { isFollowing, followHospital, unfollowHospital } from './follow.js?v=564061d590';
+import { showToast } from './toast.js?v=564061d590';
+import { icon } from './icons.js?v=564061d590';
 import {
   renderNurseSection,
   renderFinancialsSection,
@@ -29,7 +30,7 @@ import {
   matchPlatformRows,
   matchViolRows,
   copyOrShare,
-} from './hospital-sections.js?v=4242565208';
+} from './hospital-sections.js?v=564061d590';
 
 // ---------- utils ----------
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -68,10 +69,7 @@ function syncCanonical(hosp) {
 }
 
 // ---------- picker ----------
-// 是否已套用任一篩選/搜尋（未套用時預設不列出全部機構）
-function hasActiveFilter() {
-  return state.searchQuery !== '' || state.levelFilter !== 'all' || state.cityFilter !== 'all';
-}
+const filters = createFilters(['level', 'city']);
 
 function renderHospitalList() {
   const container = document.getElementById('hospital-list');
@@ -79,17 +77,17 @@ function renderHospitalList() {
   const countEl = document.getElementById('hospital-count');
 
   // 預設（未篩選）：不顯示整份名單，只給提示
-  if (!hasActiveFilter()) {
+  if (!activeCount(filters)) {
     if (countEl) countEl.textContent = '—';
     container.innerHTML = `<div class="nurse-picker-hint" style="padding:20px;color:var(--muted);line-height:1.7;">
-      請先選擇<strong>層級</strong>或<strong>地點</strong>，或輸入醫院名稱／簡稱／代號來搜尋。</div>`;
+      請輸入醫院名稱／簡稱／代號搜尋，或展開<strong>篩選條件</strong>選擇層級、地點。</div>`;
     return;
   }
 
-  const q = state.searchQuery.toLowerCase();
+  const q = filters.q.toLowerCase();
   const filtered = state.merged.filter((h) => {
-    if (state.levelFilter !== 'all' && h.level !== state.levelFilter) return false;
-    if (state.cityFilter !== 'all' && (h.city || '(未知)') !== state.cityFilter) return false;
+    if (!matches(filters.level, h.level)) return false;
+    if (!matches(filters.city, cityOf(h))) return false;
     if (q) {
       if (h.name.toLowerCase().includes(q)) return true;
       if (h.code.includes(q)) return true;
@@ -317,30 +315,13 @@ function renderFollowButton(hosp) {
   };
 }
 
-function setupSearch() {
-  const search = document.getElementById('hospital-search');
-  if (!search) return;
-  let timer;
-  search.addEventListener('input', () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      state.searchQuery = (search.value || '').trim();
-      renderHospitalList();
-    }, 200);
+function setupFilters() {
+  mountFilterPanel(document.getElementById('filter-panel'), {
+    state: filters,
+    groups: [levelGroup(), cityGroup(state.merged)],
+    searchInput: document.getElementById('hospital-search'),
+    onChange: renderHospitalList,
   });
-}
-
-// 地點篩選：依機構數 desc 列出縣市（(未知) 殿後），mirror 護病比頁
-// 地點篩選：依醫院數由多到少，(未知) 殿後（共用 js/picker-filters.js）
-function renderCityFilter() {
-  mountCityFilter(document.getElementById('city-filter'), state.merged, (city) => {
-    state.cityFilter = city;
-    renderHospitalList();
-  });
-}
-
-function setupLevelFilter() {
-  bindChipGroup('.nurse-level-filter', 'level', (lv) => { state.levelFilter = lv; renderHospitalList(); });
 }
 
 // ---------- init ----------
@@ -351,9 +332,7 @@ export async function initHospital() {
     await Promise.all([loadBaseData(), ensureShortLoaded().catch(() => {})]);
     setupHospitalTabs();
     if (!STATIC_CODE) {
-      setupSearch();
-      setupLevelFilter();
-      renderCityFilter();
+      setupFilters();
       renderHospitalList();
       // 簡稱載完後重繪清單（顯示簡稱）
       window.addEventListener('hospitalShortNamesReady', () => renderHospitalList(), { once: true });

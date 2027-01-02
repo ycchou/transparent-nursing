@@ -46,15 +46,16 @@ const FLOWS = [
       const count0 = $('#records-count')?.textContent;
       const first0 = $('.viol-row')?.dataset.id;
       expect($$('.viol-row').length > 0, '列表沒有資料');
-      const chip = $$('#records-loc-filter .filter-chip')[1];
+      const chip = $$('.filter-chip[data-key="location"]')[0];
       if (expect(chip, '找不到地點篩選 chip')) {
-        const slug = chip.dataset.slug;
+        const value = chip.dataset.value;
         chip.click();
         await wait(400);
         expect($('#records-count')?.textContent !== count0, '篩選地點後筆數沒有改變');
-        // chip 會重新產生，要重新找
-        expect($('#records-loc-filter .filter-chip[data-slug="' + slug + '"]')?.classList.contains('active'), '篩選 chip 沒有變成選取狀態');
-        $$('#records-loc-filter .filter-chip')[0].click();   // 還原「全部」
+        expect($('.filter-chip[data-key="location"][data-value="' + value + '"]')?.classList.contains('active'), '篩選 chip 沒有變成選取狀態');
+        $('#filter-reset').click();   // 清除全部條件
+        await wait(300);
+        expect($('#records-count')?.textContent === count0, '清除條件後筆數沒有還原');
         await wait(400);
       }
       const next = $('.pg-next');
@@ -96,16 +97,16 @@ const FLOWS = [
     run: `
       await waitFor(() => $$('.nurse-hospital-chip').length);
       const n0 = $$('.nurse-hospital-chip').length;
-      $$('.nurse-city-filter')[1]?.click(); await wait(300);
+      $('.filter-chip[data-key="city"]')?.click(); await wait(300);
       const n1 = $$('.nurse-hospital-chip').length;
       expect(n1 > 0 && n1 < n0, '縣市篩選後清單沒有變少（' + n0 + ' → ' + n1 + '）');
-      $('.nurse-level-filter[data-level="醫學中心"]')?.click(); await wait(300);
+      $('.filter-chip[data-key="level"][data-value="醫學中心"]')?.click(); await wait(300);
       const n2 = $$('.nurse-hospital-chip').length;
       expect(n2 <= n1, '層級篩選後清單沒有變少');
-      $('.nurse-city-filter[data-city="all"]')?.click();
-      $('.nurse-compliance-filter[data-compliance="C"]')?.click(); await wait(300);
+      $('#filter-reset')?.click();
+      $('.filter-chip[data-key="compliance"][data-value="C"]')?.click(); await wait(300);
       expect($$('.nurse-hospital-chip').length > 0, '合規篩選後沒有醫院');
-      expect($('.nurse-compliance-filter[data-compliance="C"]')?.classList.contains('active'), '合規 chip 沒有變成選取狀態');
+      expect($('.filter-chip[data-key="compliance"][data-value="C"]')?.classList.contains('active'), '合規 chip 沒有變成選取狀態');
       return fails;`,
   },
   {

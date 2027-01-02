@@ -2,26 +2,26 @@
 // 資料：data/personnel-index.json（picker 清單）＋ data/personnel/{code}.json（單院時間序列）
 // 來源：衛福部「醫院醫事人力持續性監測結果」。
 
-import { hospitalHref } from './hospital-url.js?v=4242565208';
-import { renderIcons, icon } from './icons.js?v=4242565208';
-import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=4242565208';
+import { hospitalHref } from './hospital-url.js?v=564061d590';
+import { renderIcons, icon } from './icons.js?v=564061d590';
+import { getShort, getShortByCode, ensureLoaded as ensureShortLoaded } from './hospital-shortname.js?v=564061d590';
 import {
   CAT_COLORS, BED_COLORS, DEFAULT_ON, mLabel, baseLineCfg,
   renderStaffChart, renderBedChart, loadPersonnelHospital, latestMonthTable,
-} from './personnel-view.js?v=4242565208';
-import { renderBedFacilities } from './beds-view.js?v=4242565208';
-import { showToast } from './toast.js?v=4242565208';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=4242565208';
-import { skeletonRows } from './skeleton.js?v=4242565208';
-import { escapeHtml } from './moderation.js?v=4242565208';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=4242565208';
+} from './personnel-view.js?v=564061d590';
+import { renderBedFacilities } from './beds-view.js?v=564061d590';
+import { showToast } from './toast.js?v=564061d590';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=564061d590';
+import { skeletonRows } from './skeleton.js?v=564061d590';
+import { escapeHtml } from './moderation.js?v=564061d590';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
+import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=564061d590';
 
 const INDEX_URL = 'data/personnel-index.json?v=f255d5bf10';   // 帶版本號：改版後不會讀到舊快取（stamp-assets 維護）
 const AGG_URL = 'data/personnel-aggregate.json';
 
 const state = {
   index: [], byId: new Map(),
-  levelFilter: 'all', cityFilter: 'all', searchQuery: '',
   currentId: null,
   staffChart: null, bedChart: null,
   dashStaffChart: null, dashBedChart: null,
@@ -32,26 +32,24 @@ function fetchJson(url) {
   return fetch(url).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status} ${url}`); return r.json(); });
 }
 // ---------- picker ----------
-function hasActiveFilter() {
-  return state.searchQuery !== '' || state.levelFilter !== 'all' || state.cityFilter !== 'all';
-}
+const filters = createFilters(['level', 'city']);
 
 function renderHospitalList() {
   const container = document.getElementById('personnel-list');
   const countEl = document.getElementById('personnel-count');
   if (!container) return;
 
-  if (!hasActiveFilter()) {
+  if (!activeCount(filters)) {
     if (countEl) countEl.textContent = '—';
     container.innerHTML = `<div class="nurse-picker-hint" style="padding:20px;color:var(--muted);line-height:1.7;">
-      請先選擇<strong>層級</strong>或<strong>地點</strong>，或輸入醫院名稱／簡稱／代號來搜尋。</div>`;
+      請輸入醫院名稱／簡稱／代號搜尋，或展開<strong>篩選條件</strong>選擇層級、地點。</div>`;
     return;
   }
 
-  const q = state.searchQuery.toLowerCase();
+  const q = filters.q.toLowerCase();
   const filtered = state.index.filter((h) => {
-    if (state.levelFilter !== 'all' && h.level !== state.levelFilter) return false;
-    if (state.cityFilter !== 'all' && (h.city || '(未知)') !== state.cityFilter) return false;
+    if (!matches(filters.level, h.level)) return false;
+    if (!matches(filters.city, cityOf(h))) return false;
     if (q) {
       if ((h.name || '').toLowerCase().includes(q)) return true;
       if (h.code.includes(q)) return true;
@@ -96,25 +94,12 @@ function renderHospitalList() {
   });
 }
 
-// 地點篩選：依醫院數由多到少，(未知) 殿後（共用 js/picker-filters.js）
-function renderCityFilter() {
-  mountCityFilter(document.getElementById('city-filter'), state.index, (city) => {
-    state.cityFilter = city;
-    renderHospitalList();
-  });
-}
-
-function setupLevelFilter() {
-  bindChipGroup('.nurse-level-filter', 'level', (lv) => { state.levelFilter = lv; renderHospitalList(); });
-}
-
-function setupSearch() {
-  const input = document.getElementById('personnel-search');
-  if (!input) return;
-  let t;
-  input.addEventListener('input', () => {
-    clearTimeout(t);
-    t = setTimeout(() => { state.searchQuery = input.value.trim(); renderHospitalList(); }, 150);
+function setupFilters() {
+  mountFilterPanel(document.getElementById('filter-panel'), {
+    state: filters,
+    groups: [levelGroup(), cityGroup(state.index)],
+    searchInput: document.getElementById('personnel-search'),
+    onChange: renderHospitalList,
   });
 }
 
@@ -276,9 +261,7 @@ export async function initPersonnel() {
 
     if (agg) { renderDashboard(agg); renderIcons(document.getElementById('pm-dash-staff')?.closest('.chart-card')); }
 
-    setupSearch();
-    setupLevelFilter();
-    renderCityFilter();
+    setupFilters();
     renderHospitalList();
     setupShare();
     window.addEventListener('hospitalShortNamesReady', () => renderHospitalList(), { once: true });

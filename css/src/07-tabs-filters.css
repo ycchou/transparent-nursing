@@ -104,8 +104,8 @@
   border-top: 1px solid var(--border-soft);
   padding-top: 16px;
 }
-/* platform.html：收折面板裡塞 renderFilters() 的輸出，移除二重卡片邊框/底色 */
-.stat-filter-panel .stat-filter-body > #filter-panel > .filter-panel {
+/* 收折面板裡塞 js/filter-panel.js 的輸出，移除二重卡片邊框/底色 */
+.stat-filter-body > #filter-panel > .filter-panel {
   background: none;
   border: 0;
   padding: 0;
@@ -132,6 +132,8 @@
 }
 .filter-chip {
   padding: 6px 12px;
+  font-family: inherit;
+  line-height: inherit;
   font-size: var(--fs-sm);
   border-radius: var(--radius-tag);
   background: var(--border-soft);
@@ -148,7 +150,9 @@
 }
 
 
-/* 可折疊的篩選區塊（js/filters.js section()）：手機預設收起、標題旁顯示「已選 N」 */
+/* 可折疊的篩選區塊（js/filter-panel.js）：手機預設收起、標題旁顯示「已選 N」 */
+.filter-reset { width: 100%; margin-top: 8px; }
+.nurse-picker-controls > .stat-filter-panel { flex: 1 1 100%; min-width: 0; box-shadow: none; }
 .fs-collapsible > summary {
   display: flex; align-items: center; gap: 8px;
   list-style: none; cursor: pointer; user-select: none;

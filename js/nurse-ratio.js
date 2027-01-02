@@ -6,10 +6,10 @@
 //     hospitals: [{ id, name, level, history: { "11207": {day, eve, night} } }]
 //   }
 
-import { hospitalHref } from './hospital-url.js?v=4242565208';
-import { renderIcons } from './icons.js?v=4242565208';
-import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=4242565208';
-import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=4242565208';
+import { hospitalHref } from './hospital-url.js?v=564061d590';
+import { renderIcons } from './icons.js?v=564061d590';
+import { registerFormerCodes, readCodeParam } from './hospital-merges.js?v=564061d590';
+import { nurseRatioNoteHtml, unreliableReason } from './nurse-ratio-notes.js?v=564061d590';
 import {
   STANDARDS,
   COMPLIANCE_CLASSES,
@@ -17,10 +17,11 @@ import {
   shiftStatus,
   classifyHospital as classifyHospitalView,
   renderNurseChart,
-} from './nurse-ratio-view.js?v=4242565208';
-import { skeletonRows } from './skeleton.js?v=4242565208';
-import { escapeHtml } from './moderation.js?v=4242565208';
-import { mountCityFilter, bindChipGroup, levelSlug } from './picker-filters.js?v=4242565208';
+} from './nurse-ratio-view.js?v=564061d590';
+import { skeletonRows } from './skeleton.js?v=564061d590';
+import { escapeHtml } from './moderation.js?v=564061d590';
+import { createFilters, mountFilterPanel, activeCount, matches } from './filter-panel.js?v=564061d590';
+import { levelGroup, cityGroup, cityOf, levelSlug } from './picker-filters.js?v=564061d590';
 
 const DATA_URL = 'data/nurse-ratio.json?v=01e06bc301';
 
@@ -33,12 +34,10 @@ const state = {
   data: null,       // parsed nurse-ratio.json
   currentId: null,  // 目前選中的醫院代號
   chart: null,      // Chart.js instance
-  levelFilter: 'all',
-  complianceFilter: 'all',
-  cityFilter: 'all',
-  searchQuery: '',
   complianceMap: {},  // { hospitalId: 'A' | 'B' | 'C' | 'N' } — 載入後計算一次快取
 };
+
+const filters = createFilters(['level', 'compliance', 'city']);
 
 // URL deep-link helpers
 // 舊碼（改制換碼）會轉成新碼並改寫網址
@@ -114,14 +113,11 @@ function renderHospitalList() {
   const container = document.getElementById('hospital-list');
   if (!container) return;
 
-  const q = state.searchQuery.toLowerCase();
+  const q = filters.q.toLowerCase();
   const filtered = state.data.hospitals.filter((h) => {
-    if (state.levelFilter !== 'all' && h.level !== state.levelFilter) return false;
-    if (state.complianceFilter !== 'all' && state.complianceMap[h.id] !== state.complianceFilter) return false;
-    if (state.cityFilter !== 'all') {
-      const c = h.city || '(未知)';
-      if (c !== state.cityFilter) return false;
-    }
+    if (!matches(filters.level, h.level)) return false;
+    if (!matches(filters.compliance, state.complianceMap[h.id])) return false;
+    if (!matches(filters.city, cityOf(h))) return false;
     if (q) {
       const nameL = h.name.toLowerCase();
       const fullL = (h.fullName || '').toLowerCase();
@@ -264,45 +260,33 @@ function renderDetail(hosp) {
 
 // ===== 篩選/搜尋事件 =====
 
-// 地點篩選：依醫院數由多到少，(未知) 殿後（共用 js/picker-filters.js）
-function renderCityFilter() {
-  mountCityFilter(document.getElementById('city-filter'), state.data.hospitals, (city) => {
-    state.cityFilter = city;
-    renderHospitalList();
-  });
+// 合規區塊：A 達標／B 觀察／C 警戒，帶各級家數
+function complianceGroup() {
+  const counts = {};
+  Object.values(state.complianceMap).forEach((c) => { counts[c] = (counts[c] || 0) + 1; });
+  return {
+    key: 'compliance', title: '合規',
+    options: [
+      { value: 'A', label: '達標', title: '三班全部低於標準 5% 以上（人力有餘裕）' },
+      { value: 'B', label: '觀察', title: '至少一班處在標準 -5% 邊界（貼近或剛好等於標準）' },
+      { value: 'C', label: '警戒', title: '至少一班超過標準（不符合法定標準）' },
+    ].map((o) => ({ ...o, dot: o.value, count: counts[o.value] || 0 })),
+  };
 }
 
-function setupFilterControls() {
-  bindChipGroup('.nurse-level-filter', 'level', (lv) => { state.levelFilter = lv; renderHospitalList(); });
-  bindChipGroup('.nurse-compliance-filter', 'compliance', (c) => { state.complianceFilter = c; renderHospitalList(); });
-
-  const search = document.getElementById('hospital-search');
-  if (search) {
-    let timer;
-    search.addEventListener('input', () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => {
-        state.searchQuery = (search.value || '').trim();
-        renderHospitalList();
-      }, 200);
-    });
-  }
+function setupFilters() {
+  mountFilterPanel(document.getElementById('filter-panel'), {
+    state: filters,
+    groups: [levelGroup(), complianceGroup(), cityGroup(state.data.hospitals)],
+    searchInput: document.getElementById('hospital-search'),
+    onChange: renderHospitalList,
+  });
 }
 
 function buildComplianceMap() {
   const map = {};
   state.data.hospitals.forEach((h) => { map[h.id] = classifyHospital(h); });
   state.complianceMap = map;
-  // 各類別統計
-  const counts = { A: 0, B: 0, C: 0, N: 0 };
-  Object.values(map).forEach((v) => { counts[v] = (counts[v] || 0) + 1; });
-  // 更新篩選按鈕上的計數
-  Object.entries(counts).forEach(([k, v]) => {
-    const el = document.querySelector(`.nurse-compliance-filter[data-compliance="${k}"] .nurse-filter-count`);
-    if (el) el.textContent = v.toLocaleString();
-  });
-  const totalEl = document.querySelector('.nurse-compliance-filter[data-compliance="all"] .nurse-filter-count');
-  if (totalEl) totalEl.textContent = state.data.hospitals.length.toLocaleString();
 }
 
 // ===== 合規總覽儀表板 =====
@@ -416,8 +400,7 @@ export async function initNurseRatio() {
     }
     buildComplianceMap();
     renderOverview();
-    renderCityFilter();
-    setupFilterControls();
+    setupFilters();
     renderHospitalList();
 
     // 更新最後更新時間顯示
